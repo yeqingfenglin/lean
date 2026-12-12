@@ -1,0 +1,27 @@
+Lean 4.33.1
+lake build
+Build completed successfully (2781 jobs).
+lake env lean Audit.lean
+
+Checked 270 declarations across 16 project modules.
+HessianEstimates.Endpoint.laplacian_potential verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Endpoint.mass verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Endpoint.square_lower verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Endpoint.no_strong_endpoint verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Boundary.admissible_weight verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Boundary.exp_counterexample verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.S_one verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.nonpositive verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.ComparisonData.capacity_bound verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.ComparisonData.weak_bound verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.ComparisonData.brezis_merle verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.subcritical verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.critical verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.de_giorgi verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.shift_region verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.abp_of_barriers verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.G_mono verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.MeanField.functional_identity verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.MeanField.uniform_energy verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.concentration verified with [propext, Classical.choice, Quot.sound]
+HessianEstimates.Classical.MeanField.energy_of_partition_bound verified with [propext, Classical.choice, Quot.sound]
