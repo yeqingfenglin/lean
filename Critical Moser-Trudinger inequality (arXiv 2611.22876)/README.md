@@ -2,7 +2,7 @@
 
 This Lean 4 project proves the critical exponential inequality, sharpness of its exponent and coefficient on the ball, and the volume–capacity inequality from [Jie Deng, Xu-jia Wang and Bin Zhou, *Moser–Trudinger inequalities and the complex Monge–Ampère mean field equation*](https://arxiv.org/abs/2611.22876v2). It also proves a sublevel volume estimate for decreasing approximations with uniformly bounded mass.
 
-Start with [CriticalMT.lean](CriticalMT.lean) for the theorem statements or [Verification.txt](Verification.txt) for the build and axiom audit. The project uses Lean 4.33.1 and a [pinned revision of KE-ball-symmetry-lean](https://github.com/HongyuChern/KE-ball-symmetry-lean/tree/5f23b1b07ac8da97b5d6bf0ad2c609c007bcb2d8). Lake fetches that library and its dependencies. The main file imports the upstream solution. See [NOTICE.md](NOTICE.md) for attribution.
+Start with [CriticalMT.lean](CriticalMT.lean) and [DomainLimit.lean](CriticalMT/DomainLimit.lean) for the theorem statements or [Verification.txt](Verification.txt) for the build and axiom audit. The project uses Lean 4.33.1 and a [pinned revision of KE-ball-symmetry-lean](https://github.com/HongyuChern/KE-ball-symmetry-lean/tree/5f23b1b07ac8da97b5d6bf0ad2c609c007bcb2d8). Lake fetches that library and its dependencies. The main file imports the upstream solution. See [NOTICE.md](NOTICE.md) for attribution.
 
 ## Main theorem
 
@@ -28,6 +28,8 @@ Here $dV$ is Euclidean volume. No symmetry assumption is imposed. The general-do
 | --- | --- |
 | [critical_moser_trudinger](CriticalMT.lean) | Smooth nonzero potentials with zero boundary data |
 | [critical_domain](CriticalMT.lean) | The same estimate for $\mathcal E_0$ on bounded open sets |
+| [critical_domain_real](CriticalMT/DomainLimit.lean) | Integrability and the ordinary real-valued integral inequality for $\mathcal E^1$ on bounded open sets |
+| [critical_domain_energy](CriticalMT/DomainLimit.lean) | The normalized critical inequality for any nonzero $\mathcal E^1$ potential on a bounded open set |
 | [critical_ball](CriticalMT.lean) | The unit energy sublevel of $\mathcal E^1$ on the unit ball |
 | [paper_sharp_euclidean](CriticalMT/PowerSharp.lean) | Smooth examples on the unit ball exceeding any proposed bound when the coefficient is larger than $\alpha_n$ |
 | [paper_power_sharp](CriticalMT/PowerSharp.lean) | Failure for every power $r>(n+1)/n$ and every positive coefficient |
@@ -60,6 +62,12 @@ The proof retains the logarithmic estimate, sublevel sets, obstacle envelopes, c
 5. **Limits and general domains.** [Extension](CriticalMT/Extension.lean) uses scaling, smooth approximation and Fatou's lemma on the ball. [Domain](CriticalMT/Domain.lean) uses the envelope of the zero extension to subextend an $\mathcal E_0$ potential to the unit ball without increasing its energy.
 6. **Sharpness.** [SharpReduction](CriticalMT/SharpReduction.lean) turns a hypothetical supercritical bound into a logarithmic estimate with a smaller energy coefficient. Radial smooth examples contradict this estimate. [PaperSharp](CriticalMT/PaperSharp.lean) restores the paper's normalization. [PowerSharp](CriticalMT/PowerSharp.lean) uses domination at infinity by larger powers. The examples establish sharpness on the unit ball, hence also for the class of domains considered here. Transferring examples to every fixed domain, the flow arguments, the mean field equation and the extremizer problem are outside this formalization.
 
+## Finite energy on a bounded open set
+
+Import `CriticalMT.DomainLimit` to use the extension to $\mathcal E^1(\Omega)$. The definition of `domainEnergy` takes the supremum of the energies of bounded $\mathcal E_0$ majorants. The supremum agrees with the limit along every decreasing finite-energy approximation. The proof compares a fixed majorant to shifted maxima and uses Bedford–Taylor continuity. On the unit ball this definition agrees with the integral energy in the KE-ball library. For bounded potentials it equals the bounded energy on every bounded open set. For singular potentials on general domains, identifying the energy with an integral against a singular Monge–Ampère measure remains a separate problem.
+
+The proof of `critical_domain_energy` uses extended-real values. At a pole the exponential is infinite. The integral estimate implies that the pole set has zero volume. The theorem `critical_domain_real` also gives the ordinary Lebesgue integral and integrability after passing to real values almost everywhere. Nonzero potentials are normalized using the same constants as in the smooth statement.
+
 ## Capacity and mass
 
 For compact $K\subset B$, with relative capacity in the $i\partial\bar\partial$ convention and normalized volume $\mu$, the result is
@@ -84,8 +92,8 @@ Run these commands in this directory.
 
 ```sh
 lake exe cache get
-lake build +CriticalMT
+lake build +CriticalMT.DomainLimit
 lake env lean AuditMT.lean
 ```
 
-The first command is optional if the mathlib cache is already present. An initial build also compiles the KE-ball dependencies. [AuditMT.lean](AuditMT.lean) checks transitive dependencies of the principal theorems and fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+The first command is optional if the mathlib cache is already present. An initial build also compiles the KE-ball dependencies. [AuditMT.lean](AuditMT.lean) checks transitive dependencies of every declaration in the project library and fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
