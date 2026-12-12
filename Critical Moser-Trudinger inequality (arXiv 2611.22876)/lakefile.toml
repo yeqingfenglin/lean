@@ -1,0 +1,12 @@
+name = "criticalMoserTrudinger"
+version = "0.1.0"
+defaultTargets = ["CriticalMT"]
+
+[[require]]
+name = "keBallProbe"
+git = "https://github.com/HongyuChern/KE-ball-symmetry-lean"
+rev = "5f23b1b07ac8da97b5d6bf0ad2c609c007bcb2d8"
+
+[[lean_lib]]
+name = "CriticalMT"
+globs = ["CriticalMT", "CriticalMT.+"]
