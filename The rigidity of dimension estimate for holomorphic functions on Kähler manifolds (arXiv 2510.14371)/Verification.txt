@@ -1,0 +1,20 @@
+Lean 4.33.1
+lake build
+Build completed successfully (2945 jobs).
+lake env lean Audit.lean
+
+Checked 300 declarations across 19 project modules.
+KahlerRigidity.polynomial_of_growth verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.harmonic_dimension verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.exists_extremal_coefficient verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.iterate_splitting verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.affine_of_holomorphic_lift verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.affine_deck_bound verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.flat_cover_simply_connected verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.first_rigidity verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.biholomorphic_isometry verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.compactFactorEquiv verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.harmonic_space_bound verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.volume_growth_of_limit_alternative verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.second_rigidity_of_limit_alternative verified with [propext, Classical.choice, Quot.sound]
+KahlerRigidity.weighted_dimension verified with [propext, Classical.choice, Quot.sound]
