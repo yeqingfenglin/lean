@@ -1,0 +1,18 @@
+Lean 4.33.1
+lake build +CriticalMT
+Build completed successfully (5084 jobs).
+lake env lean AuditMT.lean
+
+CriticalMT.critical_moser_trudinger verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_domain verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_ball verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_disc verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.volume_capacity verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.ballCapacity_lt_top verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.sublevel_volume verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.paper_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.paper_sharp_euclidean verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.paper_power_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.supercritical_unbounded_of_pos verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.energy_increment verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.endpoint_of_twoLevels verified with [propext, Classical.choice, Quot.sound]
