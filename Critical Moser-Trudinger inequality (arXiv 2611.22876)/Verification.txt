@@ -1,8 +1,9 @@
 Lean 4.33.1
-lake build +CriticalMT
-Build completed successfully (5084 jobs).
+lake build +CriticalMT.DomainLimit
+Build completed successfully (5085 jobs).
 lake env lean AuditMT.lean
 
+Checked 381 declarations across 49 project modules.
 CriticalMT.critical_moser_trudinger verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.critical_domain verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.critical_ball verified with [propext, Classical.choice, Quot.sound]
@@ -16,3 +17,10 @@ CriticalMT.paper_power_sharp verified with [propext, Classical.choice, Quot.soun
 CriticalMT.supercritical_unbounded_of_pos verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.energy_increment verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.endpoint_of_twoLevels verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domainEnergy_ball verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domainEnergy_eq_iSup verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.tendsto_boundedEnergy verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_domain_sublevel verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_domain_energy verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.E1_ae_ne_bot verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_domain_real verified with [propext, Classical.choice, Quot.sound]
