@@ -1,0 +1,12 @@
+name = "interiorCMA"
+version = "0.1.0"
+defaultTargets = ["InteriorCMA"]
+
+[[require]]
+name = "PshLines"
+git = "https://github.com/MingchenXia/pshd-lean"
+rev = "0f659d78f788b34592f4df1d951174ecdc3d88e4"
+
+[[lean_lib]]
+name = "InteriorCMA"
+globs = ["InteriorCMA", "InteriorCMA.+"]
