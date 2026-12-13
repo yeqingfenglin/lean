@@ -1,6 +1,6 @@
 name = "criticalMoserTrudinger"
 version = "0.1.0"
-defaultTargets = ["CriticalMT"]
+defaultTargets = ["CriticalMT", "PDEWeak", "PaperAudit"]
 
 [[require]]
 name = "keBallProbe"
@@ -10,3 +10,12 @@ rev = "5f23b1b07ac8da97b5d6bf0ad2c609c007bcb2d8"
 [[lean_lib]]
 name = "CriticalMT"
 globs = ["CriticalMT", "CriticalMT.+"]
+
+[[lean_lib]]
+name = "PDEWeak"
+globs = ["PDEWeak.+"]
+
+[[lean_lib]]
+name = "PaperAudit"
+srcDir = "PaperAudit"
+roots = ["Boundary", "Compact", "ComplexDivergence", "DefiningFunction", "DirichletApprox", "DirichletEnergy", "DiscBridge", "DiscConsequences", "DiscPlane", "DiscRadial", "DiscSlide", "Domain", "HalfLine", "LimitRay", "LogDomainAll", "LogReduction", "MeanFieldAll", "Moment", "Moser", "MoserInterval", "MoserLevels", "PolarBase", "PolarCut", "PolarDerivative", "PolarMirror", "PolarStep", "PolarSymmetry", "Profile", "RadialClassification", "RadialFinish", "RadialODE", "RadialProfile", "RayAverage", "RayEstimate", "Rearrange", "WeakApprox", "WeakBase", "WeakFinish", "WeakProfile", "WeakRadial", "WeakRadialUnique", "WeakSlide", "PaperResults"]

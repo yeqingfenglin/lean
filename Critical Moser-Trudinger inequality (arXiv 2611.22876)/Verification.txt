@@ -1,9 +1,15 @@
+Critical Moser–Trudinger inequality (arXiv 2611.22876v2)
 Lean 4.33.1
-lake build +CriticalMT.DomainLimit
-Build completed successfully (5085 jobs).
-lake env lean AuditMT.lean
+KE-ball-symmetry-lean 5f23b1b07ac8da97b5d6bf0ad2c609c007bcb2d8
 
-Checked 381 declarations across 49 project modules.
+Build summary with cached dependencies
+$ lake build
+Build completed successfully (5256 jobs).
+
+Audit of axioms and elliptic proof dependencies
+$ lake env lean -j1 AuditMT.lean
+Checked 1659 declarations across 201 project modules.
+The regularity, existence, classification and uniqueness proofs use the elliptic estimates and bootstrap. No listed parabolic smoothing input occurs in their local dependencies.
 CriticalMT.critical_moser_trudinger verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.critical_domain verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.critical_ball verified with [propext, Classical.choice, Quot.sound]
@@ -24,3 +30,144 @@ CriticalMT.critical_domain_sublevel verified with [propext, Classical.choice, Qu
 CriticalMT.critical_domain_energy verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.E1_ae_ne_bot verified with [propext, Classical.choice, Quot.sound]
 CriticalMT.critical_domain_real verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domainEnergy_eq_integral verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domainEnergy_real verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domainMA_ball verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.tendsto_domainMA verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.tendsto_weighted_domainMA verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_domain_integral verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_E1_any_center verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.critical_smooth_any_center verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domain_coefficient_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domain_power_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.domain_log_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.uniform_iff verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.volume_capacity_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.compact_weighted_comparison verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.tendsto_wt verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.dense_tests verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.tendsto_measures verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.no_boundary_loss verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.IsF.tendsto_MA verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.IsF.MA_eq_domainMA verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.IsF.sublevel verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.FiniteMass.sublevel_sharp verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.log_endpoint verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.log_additive_iff verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.log_finite_energy verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.disc_deficit verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.disc_additive_lower verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.disc_log_bound verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.sharp_log_coefficient verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.explicit_solution verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.mass_eq verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.existence_iff verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.classification verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.uniqueness verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.tail_extinction verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.uniform_extinction verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.capacity_le_tail verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.tail_volume verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.rhsTail_tendsto verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.tail_bound verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.bounded verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.real_valued verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.MA_eq_bounded verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.layer_comparison verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.barrier_exists verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.barrier_le verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.boundary_control verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.mem_E0 verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.boundary_zero verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.smooth_to_weak verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.explicit_weak_solution verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Z_pos verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Solution.mass_eq verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Solution.of_smooth verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.explicit_solution verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.add_ge verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.near_test verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.gap_volume verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.stability verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.continuous_of_density verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Solution.interior verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Solution.continuous verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Solution.agrees verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.Z_antitone verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.ratio_ordered verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.ordered_le verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.uniqueness_of_depth verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.Weak.classification_of_depth verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.disc_first_moment verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.disc_second_moment verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.disc_deficit verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.disc_necessary verified with [propext, Classical.choice, Quot.sound]
+CriticalMT.MeanField.existence_iff_of_pos verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.fullLog verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_log verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.moser_lemma verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.log_domain verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.log_domain_smooth verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.log_domain_smooth_sharp_of_collar verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.uniform_iff_all_neighbourhoods verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.smooth_existence_unique_iff verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.smooth_classification verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.smooth_boundary_normal verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.complex_divergence verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_boundary_mass verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_approx verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_weak_regularity verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_weak_existence_iff verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_weak_classification verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_weak_unique verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_bounded_unique verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_bounded_regular verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_bounded_existence_iff verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.disc_weak_uniform_positivity verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.weakClassification_iff verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.weak_classification_after_smoothing verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.weak_classification_after_slice verified with [propext, Classical.choice, Quot.sound]
+PDEWeak.BoundedSolution.closed_smooth verified with [propext, Classical.choice, Quot.sound]
+PDEWeak.BoundedSolution.regular verified with [propext, Classical.choice, Quot.sound]
+PDEWeak.weak_regular verified with [propext, Classical.choice, Quot.sound]
+PDEWeak.weak_do_smoothing verified with [propext, Classical.choice, Quot.sound]
+PDEWeak.weak_existence_iff_unconditional verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.weak_classification_all verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.weak_unique_all verified with [propext, Classical.choice, Quot.sound]
+PaperAudit.bounded_unique_all verified with [propext, Classical.choice, Quot.sound]
+def PaperAudit.WeakClassification : ℕ → Prop :=
+fun n =>
+  ∀ (Λ : ℝ) (u : PshLines.FirstPass.ComplexModel n → EReal),
+    CriticalMT.Weak.Solution Λ u →
+      0 < Λ ∧
+        Λ < CriticalMT.MeanField.criticalMass n ∧
+          Set.EqOn u
+            (KEBall.MoserTrudinger.realModelPotential (KEBall.radialPotential n (CriticalMT.MeanField.parameter n Λ)))
+            ↑(KEBall.BedfordTaylor.complexUnitBall n)
+PDEWeak.BoundedSolution.regular {n : ℕ} {Λ : ℝ} {u : PshLines.FirstPass.ComplexModel n → ℝ}
+  (h : PDEWeak.BoundedSolution Λ u) (hn : 0 < n) :
+  ∃ v,
+    CriticalMT.MeanField.Solution Λ v ∧
+      (∀ x ∈ KEBall.unitBall n, v x = u ((KEBall.complexCoordinates n) x)) ∧
+        ∃ l, 0 < l ∧ ∀ x ∈ KEBall.closedUnitBall n, ∀ (z : KEBall.E n), l * ‖z‖ ^ 2 ≤ KEBall.realMetricForm v x z z
+PDEWeak.weak_regular {n : ℕ} {Λ : ℝ} {u : PshLines.FirstPass.ComplexModel n → EReal} (hn : 0 < n)
+  (h : CriticalMT.Weak.Solution Λ u) :
+  ∃ v,
+    CriticalMT.MeanField.Solution Λ v ∧
+      Set.EqOn u (KEBall.MoserTrudinger.realModelPotential v) ↑(KEBall.BedfordTaylor.complexUnitBall n) ∧
+        ∃ l, 0 < l ∧ ∀ x ∈ KEBall.closedUnitBall n, ∀ (z : KEBall.E n), l * ‖z‖ ^ 2 ≤ KEBall.realMetricForm v x z z
+PDEWeak.weak_existence_iff_unconditional {n : ℕ} {Λ : ℝ} (hn : 0 < n) :
+  (∃ u, CriticalMT.Weak.Solution Λ u) ↔ 0 < Λ ∧ Λ < CriticalMT.MeanField.criticalMass n
+PaperAudit.weak_classification_all {n : ℕ} (hn : 0 < n) : PaperAudit.WeakClassification n
+PaperAudit.weak_unique_all {n : ℕ} {Λ : ℝ} (hn : 0 < n) {u v : PshLines.FirstPass.ComplexModel n → EReal}
+  (hu : CriticalMT.Weak.Solution Λ u) (hv : CriticalMT.Weak.Solution Λ v) :
+  Set.EqOn u v ↑(KEBall.BedfordTaylor.complexUnitBall n)
+PaperAudit.bounded_unique_all {n : ℕ} {Λ : ℝ} (hn : 0 < n) {u v : PshLines.FirstPass.ComplexModel n → ℝ}
+  (hu : PDEWeak.BoundedSolution Λ u) (hv : PDEWeak.BoundedSolution Λ v) :
+  Set.EqOn u v ↑(KEBall.BedfordTaylor.complexUnitBall n)
+
+Kernel replay
+$ lake env lean -j1 --run Replay.lean
+Kernel replay passed for 1658 distinct declarations across 201 local library modules.
+Identical repeated theorem declarations: 1.
+Proofs also present in external imports and rechecked under fresh names: 3.
