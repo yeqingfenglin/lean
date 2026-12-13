@@ -234,7 +234,7 @@ open scoped Distributions
 /- The compactly supported comparison argument from
 `KEBall.CegrellBoundedEnergy` is local to that file. We record it here
 for use with two different approximating sequences. -/
-private theorem compact_comparison {u v : ComplexModel n → ℝ} (hu : IsE0 Ω u) (hv : IsE0 Ω v)
+theorem compact_comparison {u v : ComplexModel n → ℝ} (hu : IsE0 Ω u) (hv : IsE0 Ω v)
     (hle : ∀ x ∈ Ω, u x ≤ v x)
     {K : Set (ComplexModel n)} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (he : EqOn u v (Ω \ K)) :

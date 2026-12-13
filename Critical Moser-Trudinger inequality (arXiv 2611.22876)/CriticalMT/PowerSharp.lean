@@ -42,7 +42,7 @@ theorem paper_sharp_euclidean (hn : 0 < n) {a : ℝ} (ha : paperAlpha n < a) (M 
     ENNReal.ofReal_mul (by unfold c; positivity)]
   exact mul_le_mul_right (hmap.trans_le h) _
 
-private theorem power_exponent_le {p r a b : ℝ} (hp : 0 < p) (hr : p < r)
+theorem power_exponent_le {p r a b : ℝ} (hp : 0 < p) (hr : p < r)
     (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     a * |x| ^ p ≤ a * ((a / b) ^ (r-p)⁻¹) ^ p + b * |x| ^ r := by
   let K := (a/b) ^ (r-p)⁻¹
