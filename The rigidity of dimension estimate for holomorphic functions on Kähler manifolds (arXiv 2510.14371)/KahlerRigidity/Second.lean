@@ -1,5 +1,5 @@
 import KahlerRigidity.Growth
-import KahlerRigidity.Harmonic
+import KahlerRigidity.RealLaplacian
 import KahlerRigidity.Jets
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.MetricSpace.Algebra
@@ -21,10 +21,6 @@ namespace KahlerRigidity
 open MvPolynomial Filter MeasureTheory
 
 variable {X : Type*} [PseudoMetricSpace X]
-
-/-- A mixed domain with real coordinates indexed by s. -/
-def mixedDomain {σ : Type*} (s : Finset σ) : Set (σ → ℂ) :=
-  {x | ∀ i ∈ s, (x i).im = 0}
 
 /-- Local uniform convergence along the same sequence of comparison maps. -/
 def Approximates {σ : Type*} (s : Finset σ) (u : ℕ → (σ → ℂ) → X)
@@ -58,11 +54,18 @@ structure LiuLimit (A : Subalgebra ℂ (X → ℂ)) (p : X) (n d : ℕ) where
   bounded : ∀ P ∈ V, P.totalDegree ≤ d
   approximated : ∀ P ∈ V, ∃ f : ℕ → X → ℂ, (∀ i, f i ∈ growthSpace A p d) ∧
     Approximates realVars sample f P
-  harmonic : ∀ j : ℕ, j = d ∨ j = 2*d → ∀ (f : ℕ → X → ℂ),
+  harmonicLimit : ∀ j : ℕ, j = d ∨ j = 2*d → ∀ (f : ℕ → X → ℂ),
     (∀ i, f i ∈ growthSpace A p j) → ∀ P,
-    Approximates realVars sample f P → lap realVars P = 0
+    Approximates realVars sample f P →
+    ∀ z ∈ mixedDomain realVars, euclideanLap realVars (fun w => eval w P) z = 0
 
 variable {A : Subalgebra ℂ (X → ℂ)} {p : X} {n d : ℕ}
+
+/-- Convert classical harmonicity to the polynomial identity used below. -/
+theorem LiuLimit.harmonic (L : LiuLimit A p n d) (j : ℕ) (hj : j = d ∨ j = 2*d)
+    (f : ℕ → X → ℂ) (hf : ∀ i, f i ∈ growthSpace A p j) (P)
+    (ha : Approximates L.realVars L.sample f P) : lap L.realVars P = 0 :=
+  (lap_eq_zero_iff L.realVars P).mpr (L.harmonicLimit j hj f hf P ha)
 
 /-- Lemma 4.3, with the degree of a squared function changed to 2d. -/
 theorem LiuLimit.harmonic_square (L : LiuLimit A p n d) :
@@ -102,4 +105,3 @@ theorem volume_growth_of_limit_alternative {μ : Measure X}
   exact (Nat.not_succ_le_self _) (hdim.trans L.dimension_bound)
 
 end KahlerRigidity
-

@@ -63,7 +63,9 @@ theorem local_distance_eq {π : X → Y} (hcov : IsCoveringMap π)
   rw [hi hzw hbw hz] at he
   exact he.symm
 
-private theorem flat_metric {π : X → Y} (hcov : IsCoveringMap π)
+/-- The local bounds in ordinary complex coordinates induced by a Euclidean
+cover with exact distance lifting. -/
+theorem flat_metric {π : X → Y} (hcov : IsCoveringMap π)
     (hπ : ∀ a b, dist (π a) (π b) ≤ dist a b) (hr : RealizesDistances π)
     (e : EuclideanSpace ℂ (Fin n) ≃ X) (he : Isometry e) :
     let p := fun z : Fin n → ℂ => π (e (WithLp.toLp 2 z))
@@ -96,42 +98,33 @@ private theorem flat_metric {π : X → Y} (hcov : IsCoveringMap π)
   rw [he.dist_eq]
   simpa using h₂.dist_le_mul (L a) (L c)
 
-/-- Theorem 1.6, given the geometric results on the universal cover.
-The metric and holomorphic conclusions are expressed by an isometric
-equivalence and analyticity of pullbacks of the algebra on the base. -/
-theorem first_rigidity {π : X → Y} (hcov : IsCoveringMap π)
+/-- A chosen full product chart suffices for the quotient argument. -/
+theorem flat_quotient {π : X → Y} (hcov : IsCoveringMap π)
     (hπ : ∀ a b, dist (π a) (π b) ≤ dist a b) (hr : RealizesDistances π)
     {A : Subalgebra ℂ (Y → ℂ)} {B : Subalgebra ℂ (X → ℂ)}
     (hh : ∀ f ∈ A, f ∘ π ∈ B)
-    {q : X} (hn : 0 < n) (hd : 1 ≤ d)
-    {T : (Fin n →₀ ℕ) → B →ₗ[ℂ] ℂ} (hT : OrderBound q T)
-    (split : ∀ k < n, ∀ C : ProductCoordinates B q n k, C.HasExtremal →
-      Nonempty (ProductCoordinates B q n (k+1)))
-    (htr : ∀ C : ProductCoordinates B q n n,
+    {q : X} (hd : 1 ≤ d) (C : ProductCoordinates B q n n)
+    (htr :
       let p := fun z : Fin n → ℂ => π (C.chart (C.y₀, WithLp.toLp 2 z))
       ∀ τ : (Fin n → ℂ) → (Fin n → ℂ), Continuous τ → p ∘ τ = p →
         Differentiable ℂ τ)
     (hdim : N₂ n d + 1 ≤ Module.finrank ℂ (growthSpace A (π q) d)) :
     ∃ E : EuclideanSpace ℂ (Fin n) ≃ᵢ Y, E 0 = π q ∧
-      (∀ f ∈ A, AnalyticOnNhd ℂ (fun z : Fin n → ℂ => f (E (WithLp.toLp 2 z))) Set.univ) ∧
-      ∃ C : ProductCoordinates B q n n, ∀ z, E z = π (C.chart (C.y₀,z)) := by
+      (∀ f ∈ A, Differentiable ℂ (fun z : Fin n → ℂ => f (E (WithLp.toLp 2 z)))) ∧
+      ∀ z, E z = π (C.chart (C.y₀,z)) := by
   have hs : Function.Surjective π := fun y => by
     obtain ⟨z,hz,_⟩ := hr q y
     exact ⟨z,hz⟩
-  let := hT.finite d
-  have hB : N₂ n d + 1 ≤ Module.finrank ℂ (growthSpace B q d) :=
-    hdim.trans (LinearMap.finrank_le_finrank_of_injective
-      (pullback_injective A B π (π q) q d rfl (hπ q) hh hs))
-  obtain ⟨C⟩ := iterate_splitting hd hB hn hT split
   obtain ⟨e, he, heq, hef, hea⟩ := flat_chart_of_full_splitting C
   let p := fun z : Fin n → ℂ => π (e (WithLp.toLp 2 z))
   obtain ⟨hc, hps, K, hb, hl⟩ := flat_metric hcov hπ hr e he
   have h0 : p 0 = π q := by simp [p, heq]
-  have ha : ∀ f ∈ growthSpace A (π q) d, AnalyticOnNhd ℂ (f ∘ p) Set.univ :=
-    fun f hf => hea _ (hh f hf.1)
   have hg : ∀ f ∈ growthSpace A (π q) d, HasGrowth (p 0) d f := by
     rw [h0]
     exact fun _ hf => hf.2
+  have ha : ∀ f ∈ growthSpace A (π q) d, AnalyticOnNhd ℂ (f ∘ p) Set.univ :=
+    fun f hf => analytic_of_differentiable_growth (hea _ (hh f hf.1))
+      (growth_under_lipschitz (hg _ hf) hl)
   have hdim' : (Fintype.card (Fin n) + d).choose d -
       (Fintype.card (Fin n) + d - 1).choose (d-1) + 1 ≤
       Module.finrank ℂ (growthSpace A (π q) d) := by
@@ -143,7 +136,7 @@ theorem first_rigidity {π : X → Y} (hcov : IsCoveringMap π)
       Differentiable ℂ τ := by
     unfold p
     simp_rw [hef]
-    exact htr C
+    exact htr
   have hinj : Function.Injective p := flat_cover_injective hc hps hb hl
     hch hd _ ha hg hdim'
   have hpi : Function.Injective π := by
@@ -161,6 +154,36 @@ theorem first_rigidity {π : X → Y} (hcov : IsCoveringMap π)
     exact he'.symm
   let E : EuclideanSpace ℂ (Fin n) ≃ᵢ Y :=
     ⟨e.trans (Equiv.ofBijective π ⟨hpi,hs⟩), hi.comp he⟩
-  exact ⟨E, congrArg π heq, (fun f hf => hea _ (hh _ hf)), C, fun z => congrArg π (hef z)⟩
+  exact ⟨E, congrArg π heq, (fun f hf => hea _ (hh _ hf)), fun z => congrArg π (hef z)⟩
+
+/-- Theorem 1.6, given the geometric results on the universal cover.
+The metric and holomorphic conclusions are expressed by an isometric
+equivalence and complex differentiability of pullbacks of the algebra on the base. -/
+theorem first_rigidity {π : X → Y} (hcov : IsCoveringMap π)
+    (hπ : ∀ a b, dist (π a) (π b) ≤ dist a b) (hr : RealizesDistances π)
+    {A : Subalgebra ℂ (Y → ℂ)} {B : Subalgebra ℂ (X → ℂ)}
+    (hh : ∀ f ∈ A, f ∘ π ∈ B)
+    {q : X} (hn : 0 < n) (hd : 1 ≤ d)
+    {T : (Fin n →₀ ℕ) → B →ₗ[ℂ] ℂ} (hT : OrderBound q T)
+    (split : ∀ k < n, ∀ C : ProductCoordinates B q n k, C.HasExtremal →
+      Nonempty (ProductCoordinates B q n (k+1)))
+    (htr : ∀ C : ProductCoordinates B q n n,
+      let p := fun z : Fin n → ℂ => π (C.chart (C.y₀, WithLp.toLp 2 z))
+      ∀ τ : (Fin n → ℂ) → (Fin n → ℂ), Continuous τ → p ∘ τ = p →
+        Differentiable ℂ τ)
+    (hdim : N₂ n d + 1 ≤ Module.finrank ℂ (growthSpace A (π q) d)) :
+    ∃ E : EuclideanSpace ℂ (Fin n) ≃ᵢ Y, E 0 = π q ∧
+      (∀ f ∈ A, Differentiable ℂ (fun z : Fin n → ℂ => f (E (WithLp.toLp 2 z)))) ∧
+      ∃ C : ProductCoordinates B q n n, ∀ z, E z = π (C.chart (C.y₀,z)) := by
+  have hs : Function.Surjective π := fun y => by
+    obtain ⟨z,hz,_⟩ := hr q y
+    exact ⟨z,hz⟩
+  let := hT.finite d
+  have hB : N₂ n d + 1 ≤ Module.finrank ℂ (growthSpace B q d) :=
+    hdim.trans (LinearMap.finrank_le_finrank_of_injective
+      (pullback_injective A B π (π q) q d rfl (hπ q) hh hs))
+  obtain ⟨C⟩ := iterate_splitting hd hB hn hT split
+  obtain ⟨E,hE,hA,hC⟩ := flat_quotient hcov hπ hr hh hd C (htr C) hdim
+  exact ⟨E,hE,hA,C,hC⟩
 
 end KahlerRigidity

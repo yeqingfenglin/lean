@@ -32,8 +32,8 @@ structure ProductCoordinates (A : Subalgebra ℂ (X → ℂ)) (p : X) (n k : ℕ
   center : chart (y₀, 0) = p
   baseDist : ∀ y, dist (chart (y₀, 0)) (chart (y, 0)) = dist y₀ y
   fiberDist : ∀ y z w, dist (chart (y,z)) (chart (y,w)) = dist z w
-  fiberAnalytic : ∀ f ∈ A, ∀ y, AnalyticOnNhd ℂ
-    (fun z : Fin k → ℂ => f (chart (y, WithLp.toLp 2 z))) Set.univ
+  fiberDifferentiable : ∀ f ∈ A, ∀ y, Differentiable ℂ
+    (fun z : Fin k → ℂ => f (chart (y, WithLp.toLp 2 z)))
   baseHolomorphic : ∀ f ∈ A, ∀ z, (fun y => f (chart (y,z))) ∈ B
   zeroDimensional : k = n → Subsingleton Y
 
@@ -59,9 +59,9 @@ def initial (hn : 0 < n) {T : (Fin n →₀ ℕ) → A →ₗ[ℂ] ℂ} (hT : Or
   fiberDist _ z w := by
     rw [Subsingleton.elim z w]
     simp
-  fiberAnalytic f _ y := by
-    change AnalyticOnNhd ℂ (fun _ : Fin 0 → ℂ => f y) Set.univ
-    exact fun _ _ => analyticAt_const
+  fiberDifferentiable f _ y := by
+    change Differentiable ℂ (fun _ : Fin 0 → ℂ => f y)
+    exact differentiable_const _
   baseHolomorphic _ hf _ := hf
   zeroDimensional h := by
     omega
@@ -89,7 +89,7 @@ theorem joint_bound (f : growthSpace A p d) :
 theorem polynomial_fiber (f : growthSpace A p d) (y : C.Y) :
     ∃ P : MvPolynomial (Fin k) ℂ, P.totalDegree ≤ d ∧
       ∀ z, eval z P = f.val (C.chart (y, WithLp.toLp 2 z)) := by
-  apply polynomial_of_growth (C.fiberAnalytic f.val f.property.1 y)
+  apply polynomial_of_differentiable_growth (C.fiberDifferentiable f.val f.property.1 y)
   obtain ⟨M, hM, hf⟩ := C.joint_bound f
   refine ⟨M * (1 + dist C.y₀ y)^d, by positivity, fun z => (hf y z).trans ?_⟩
   rw [dist_zero_left, mul_assoc, ← mul_pow]
@@ -173,7 +173,7 @@ theorem iterate_splitting (hd : 1 ≤ d)
 /-- An n-fold splitting gives a Euclidean isometry, with entire pullbacks. -/
 theorem flat_chart_of_full_splitting (C : ProductCoordinates A p n n) :
     ∃ e : EuclideanSpace ℂ (Fin n) ≃ X, Isometry e ∧ e 0 = p ∧ (∀ z, e z = C.chart (C.y₀,z)) ∧
-      ∀ f ∈ A, AnalyticOnNhd ℂ (fun z : Fin n → ℂ => f (e (WithLp.toLp 2 z))) Set.univ := by
+      ∀ f ∈ A, Differentiable ℂ (fun z : Fin n → ℂ => f (e (WithLp.toLp 2 z))) := by
   have := C.zeroDimensional rfl
   let e : EuclideanSpace ℂ (Fin n) ≃ X :=
     { toFun := fun z => C.chart (C.y₀,z)
@@ -183,8 +183,6 @@ theorem flat_chart_of_full_splitting (C : ProductCoordinates A p n n) :
         change C.chart (C.y₀, (C.chart.symm x).2) = x
         rw [Subsingleton.elim C.y₀ (C.chart.symm x).1, Prod.mk.eta, Equiv.apply_symm_apply] }
   exact ⟨e, Isometry.of_dist_eq (C.fiberDist C.y₀), C.center, (fun _ => rfl),
-    fun f hf => C.fiberAnalytic f hf C.y₀⟩
+    fun f hf => C.fiberDifferentiable f hf C.y₀⟩
 
 end KahlerRigidity
-
-
