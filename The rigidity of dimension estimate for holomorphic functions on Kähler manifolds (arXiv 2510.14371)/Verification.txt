@@ -1,20 +1,199 @@
-Lean 4.33.1
-lake build
-Build completed successfully (2945 jobs).
-lake env lean Audit.lean
+The rigidity of dimension estimate for holomorphic functions on Kähler manifolds (arXiv 2510.14371)
+Local check on 2026-12-14 (Asia/Shanghai)
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PoincareConjecture 62db01af9388dc1d9b56b66d6674f4c09b2318a2
 
-Checked 300 declarations across 19 project modules.
-KahlerRigidity.polynomial_of_growth verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.harmonic_dimension verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.exists_extremal_coefficient verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.iterate_splitting verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.affine_of_holomorphic_lift verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.affine_deck_bound verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.flat_cover_simply_connected verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.first_rigidity verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.biholomorphic_isometry verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.compactFactorEquiv verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.harmonic_space_bound verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.volume_growth_of_limit_alternative verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.second_rigidity_of_limit_alternative verified with [propext, Classical.choice, Quot.sound]
-KahlerRigidity.weighted_dimension verified with [propext, Classical.choice, Quot.sound]
+The paper includes conditional results. Theorem 1.9 for general d still
+requires uniformization. See the theorem signatures and README.md.
+
+Lake used the pinned local dependency cache and a single worker.
+Unchanged modules were reused from the local build cache.
+The build summary omits dependency warnings and routine progress output.
+The audit checks transitive dependencies of private, generated and public
+declarations with their explicit hypotheses. Counts include definitions.
+
+$ lake build
+Build completed successfully (3876 jobs).
+
+$ lake env lean -j1 Audit.lean
+Checked 1809 declarations across 154 local modules.
+KahlerRigidity.CheegerColding contains 809 declarations across 93 modules.
+Allowed axioms are propext, Classical.choice and Quot.sound.
+'KahlerRigidity.CheegerColding.exists_radial_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.exponentialVolume_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.exponentialVolume_dilation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.radial_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.measureContraction_of_ricci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.BlowDown.weakVolume_of_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.distance_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.BlowDown.quadratic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.quadratic_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.sphere_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.distributional_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.mean_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.euclidean_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CheegerColding.full_source_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.regular_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.holomorphic_image_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.thick_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.complex_image_volume_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.limit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.BlowDown.separating_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.full_limit_noncollapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.volume_growth_of_euclidean_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.volume_growth_of_line_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.squared_distance_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.peak_radial_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.no_peak_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.no_zero_near_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.weighted_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.growth_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.small_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.holomorphic_sampling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.maximal_volume_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.collapsed_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.second_rigidity_of_uniformization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.noncompact_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.uniform_volume_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.euclidean_volume_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_uniformization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CheegerColding.biholomorphic_of_proper_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CheegerColding.exists_affine_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_gradient_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CheegerColding.bijective_regular_of_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_growth_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  MaximalVolumeGrowth g.volumeMeasure n
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_linear.{u_1} {m n : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : n + 1 ≤ Module.finrank ℂ ↥(O n p 1)) : BiholomorphicToSpace n X
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_uniformization.{u_1} {m n d : ℕ} {X : Type u_1}
+  [MetricSpace X] [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (uniformization : MaximalVolumeGrowth g.volumeMeasure n → BiholomorphicToSpace n X)
+  (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) : BiholomorphicToSpace n X
+KahlerRigidity.Liu.ParallelComplexStructure.dimension_le.{u_1} {n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (↑⊤) X] {g : PoincareMT.RiemannianMetric n X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) [ChartedSpace (Fin d → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin d → ℂ)) 1 X] [NoncompactSpace X] (ha : K.AtlasCompatible d)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hsec :
+    ∀ (x : X) (u : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) x),
+      u ≠ 0 → 0 ≤ D.sectionalCurvature x u ((K.J x) u))
+  (p : X) (j : ℕ) : Module.finrank ℂ ↥(O d p j) ≤ N₁ d j
+KahlerRigidity.dimension_gap.{u_1} {X : Type u_1} [MetricSpace X] {n d : ℕ} {P : (m : ℕ) → Factor m → Prop}
+  {F : Factor n} (hP : P n F) (split : SplitsLine P) [ChartedSpace (Fin n → ℂ) X] {π : F.X → X} (hcov : IsCoveringMap π)
+  (hl : LocallyPreservesDistances π) (hF : KahlerRigidity.HasSegments F.X) (hX : KahlerRigidity.HasSegments X)
+  (hh : MDiff π) (hs : HasHolomorphicSheets n π) (hn : 1 ≤ n) (hd : 1 ≤ d) :
+  Module.finrank ℂ ↥(O n (π F.p) d) ≤ N₁ n d ∧
+    (Module.finrank ℂ ↥(O n (π F.p) d) = N₁ n d ↔ FlatAt n (π F.p)) ∧
+      (¬FlatAt n (π F.p) → Module.finrank ℂ ↥(O n (π F.p) d) ≤ N₂ n d)
+KahlerRigidity.flat_cover_rigidity.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MetricSpace X] [MetricSpace Y] {n d : ℕ}
+  [ChartedSpace (Fin n → ℂ) X] [ChartedSpace (Fin n → ℂ) Y] {π : X → Y} {x : X} (hx : FlatAt n x)
+  (hcov : IsCoveringMap π) (hloc : LocallyPreservesDistances π) (hY : KahlerRigidity.HasSegments Y) (hh : MDiff π)
+  (hs : HasHolomorphicSheets n π) (hn : 1 ≤ n) (hd : 1 ≤ d) (hdim : N₃ n d + 1 ≤ Module.finrank ℂ ↥(O n (π x) d)) :
+  SimplyConnectedSpace Y ∧ FlatAt n (π x)
+'KahlerRigidity.Liu.ParallelComplexStructure.dimension_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.polynomial_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.harmonic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.exists_extremal_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.iterate_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.affine_of_holomorphic_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.affine_deck_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.flat_cover_simply_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.first_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.biholomorphic_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.compactFactorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.harmonic_space_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.volume_growth_of_limit_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.second_rigidity_of_limit_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.weighted_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.polynomial_of_differentiable_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.euclidean_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.compact_factor_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.unitary_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ThreeCircle.order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.AnalyticCoordinates.orderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.AnalyticCoordinates.jet_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.AnalyticCoordinates.dimension_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.FlatAt.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.first_dimension_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.geometric_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.first_rigidity_of_line_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.lap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.constant_of_conjugate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.independent_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ThreeCircle.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.degree_of_normalized_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.normalized_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.compactness_of_asymptotic_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Comparison.moving_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Comparison.compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ScalarCompactness.toLiuLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.volume_growth_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.second_rigidity_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.radial_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.productBisectional_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.speed_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.sections_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.product_kahler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.covering_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.centeredCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.dimension_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.flat_cover_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]

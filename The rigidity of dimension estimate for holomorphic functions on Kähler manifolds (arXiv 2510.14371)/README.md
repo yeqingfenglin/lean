@@ -1,41 +1,50 @@
-# Dimension rigidity for holomorphic functions of polynomial growth
+# The rigidity of dimension estimate for holomorphic functions on Kähler manifolds
 
-This is a partial Lean formalization of [Chu, Deng, Hao and Li, arXiv:2510.14371v2](https://arxiv.org/abs/2510.14371v2). The numbering follows the [March 2026 paper](https://arxiv.org/pdf/2510.14371v2). The namespace is `KahlerRigidity`.
+Lean 4 formalization of parts of the [paper by Jianchun Chu, Jie Deng, Zihang Hao and Jian Li](https://arxiv.org/abs/2510.14371v2). Numbering follows v2.
 
-**The main geometric theorems remain conditional.** The project proves the analytic, algebraic and covering arguments below. It does not derive the required geometric inputs from completeness and nonnegative holomorphic bisectional curvature.
+**Theorem 1.8 is proved under the geometric hypotheses stated below. Theorem 1.9 is proved for linear growth.** The general case of Theorem 1.9 and the first rigidity theorem still have additional hypotheses. Start with the [theorem statements](KahlerRigidity/CheegerColding/DimensionRigidity.lean) or the [proof guide](ProofGuide.md).
 
-The main entry points are [Biholomorphic.lean](KahlerRigidity/Biholomorphic.lean), [Manifold.lean](KahlerRigidity/Manifold.lean) and [Sharpness.lean](KahlerRigidity/Sharpness.lean).
+## Results and hypotheses
 
-## Results checked in Lean
+Write $O_d(X)$ for the [holomorphic functions of growth at most $d$](KahlerRigidity/Manifold.lean). For integral $d\ge 1$ the [three thresholds](KahlerRigidity/Jets.lean) are
 
-| Paper | Lean declarations | Scope |
+$$
+N_1=\binom{n+d}{d},\qquad
+N_2=N_1-\binom{n+d-2}{d-1},\qquad
+N_3=\binom{n-1+d}{d}.
+$$
+
+| Paper | Lean result | Scope |
 | --- | --- | --- |
-| Definition 1.4, Lemma 2.6 | `O`, `growthSpace`, `pullbackMap`, `pullback_injective`, `lift_invariant` | Integer-order polynomial growth, deck invariance, growth preservation and injective lift under a surjective nonexpanding projection preserving the function algebras. |
-| Section 1.2 | `compactFactorEquiv` | A compact preconnected complex manifold factor leaves the growth space unchanged for the max product metric. |
-| Theorem 2.7 | `polynomial_of_growth` | Every entire function on finite-dimensional complex coordinate space with growth at most d is a multivariate polynomial of total degree at most d. The proof uses Cauchy estimates along lines and expands the multilinear derivatives in a coordinate basis. |
-| Lemma 2.9 | `laplace_surjective`, `harmonic_dimension`, `lap_zero_of_degree_lt_two` | Exact dimension of the kernel of the formal partial Laplacian when at least one real variable is present. This restriction matters because the Laplacian with no real variables is zero. |
-| Theorem 3.1 | `exists_vanishing_jet`, `coefficient_growth`, `exists_extremal_coefficient`, `ProductCoordinates.hasExtremal_of_dim` | The large dimension gives a common kernel vector for the lower and pure flat jets. Evaluation functionals and dilation give the sharp coefficient growth bound. Under the Taylor order estimate on the residual factor, the resulting nonzero function has positive order equal to the infimum of its real growth exponents. |
-| Theorem 2.8 and Theorem 3.3 | `affine_of_holomorphic_lift`, `affine_deck_bound`, `flat_cover_injective`, `flat_cover_simply_connected` | For a covering by complex coordinate space with the stated analytic and metric bounds, the dimension threshold forces singleton fibres. Liouville’s theorem on translation differences gives the affine description of each lift. |
-| Section 3.2 | `HasHolomorphicSheets`, `holomorphic_lift` | A continuous lift through a projection admitting local holomorphic inverse branches is holomorphic whenever its projection is holomorphic. |
-| Lemma 4.3 and Section 4.2 | `Approximates.square`, `LiuLimit.harmonic_square`, `harmonic_space_bound` | Passing to squares doubles the growth order. If each polynomial and its square are harmonic in the real variables, restriction to one real coordinate hyperplane is injective. This proves the sharp dimension bound directly, without the case split or the conjugation argument in Lemmas 4.4 and 4.5. |
-| Proposition 5.1(ii) | `weightedEquiv`, `weighted_dimension` | For $(d-1)/d < λ < 1$, the entire functions with growth bounded by a constant times $\max(1, |z_1|^λ, \lVert z'\rVert_\infty)^d$ have dimension $N_2$. The proof identifies the full function space with the permitted monomial support. |
+| Theorems 1.5 and 2.4 | [`dimension_le`, `orderBound`](KahlerRigidity/LiuThreeCircle.lean) | The noncompact geometric case gives the sharp upper bound $N_1$ via the three-circle inequality and jets. The curvature assumption here is nonnegative holomorphic sectional curvature. |
+| Theorems 1.5–1.6, Corollary 3.2 | [`dimension_gap`](KahlerRigidity/CoverMetric.lean), [`first_rigidity_of_line_splitting`](KahlerRigidity/LineSplitting.lean) | With covering and splitting data, equality at $N_1$ characterizes a biholomorphic isometry with $\mathbb C^n$. The threshold $N_2+1$ already forces this isometry. |
+| Theorem 3.3 | [`flat_cover_rigidity`](KahlerRigidity/CoverMetric.lean) | Given a holomorphic locally isometric covering with total space biholomorphically isometric to $\mathbb C^n$, local holomorphic sheets and minimizing segments on the base, the $N_3+1$ threshold forces the base to be simply connected and biholomorphically isometric to $\mathbb C^n$. |
+| Theorem 1.8 | [`theorem_1_8`, `uniform_volume_lower`](KahlerRigidity/CheegerColding/DimensionRigidity.lean) | From $\dim_{\mathbb C} O_d(X)\ge N_3+1$ one obtains a single $c>0$ with $\operatorname{Vol}_g B(q,r)\ge c r^{2n}$ for every center and positive radius. The proof uses [sampling on a fixed ball](KahlerRigidity/CheegerColding/MaximalVolume.lean). |
+| Theorem 1.9 | [`theorem_1_9_linear`](KahlerRigidity/CheegerColding/LinearUniformization.lean), [`theorem_1_9_of_uniformization`](KahlerRigidity/CheegerColding/DimensionRigidity.lean) | For $d=1$ the threshold is $n+1$ and Lean constructs a biholomorphism with $\mathbb C^n$. The second declaration handles arbitrary $d$ given a uniformization implication. |
+| Proposition 5.1 | [`sections_dimension`](KahlerRigidity/ExampleManifold.lean), [`productBisectional_nonneg`](KahlerRigidity/ExampleCurvature.lean) | The complete product length metric has growth-space dimension $N_2$ for $(d-1)/d<\lambda<1$. The curvature calculation uses product coordinates. |
 
-## Geometric inputs still required
+The geometric statements for Theorems 1.8 and 1.9 use a connected manifold of real dimension $m+1=2n$ with a complete smooth Riemannian metric, its Levi-Civita connection, a parallel orthogonal complex structure and a compatible complex atlas. The distance agrees with the intrinsic distance. The holomorphic bisectional curvature is nonnegative. Volume refers to the Borel volume of this same metric. Noncompactness follows from the dimension threshold.
 
-* **Theorem 1.6 and Corollary 3.2.** `iterate_splitting` and `first_rigidity` use a chosen covering, its quotient metric properties, function algebras, Taylor coefficient maps satisfying `OrderBound` (Theorem 2.4), and the geometric splitting step (Theorem 2.5). The result of `first_rigidity` is a Euclidean isometry with analytic pullbacks of the given algebra. The stronger result `biholomorphic_isometry` works with the full holomorphic algebra. Assuming the projection and the charts supplied by the final splitting are locally biholomorphic, it proves that the same isometry and its inverse are holomorphic. The deck transformations are derived in the proof.
-* **Theorems 1.8 and 1.9.** `volume_growth_of_limit_alternative` and `second_rigidity_of_limit_alternative` assume that failure of maximal volume growth supplies `LiuLimit`. This includes same-dimension polynomial limits, common comparison maps and harmonicity of limits at orders d and 2d. Cheeger–Colding convergence and the geometric limit theorem in Lemma 4.1 are external. The biholomorphic conclusion also uses the Liu or Lee–Tam uniformization implication. The metric, measure and complex atlas are supplied separately.
-* **Proposition 5.1.** Curvature, completeness and the distance asymptotics for the displayed Kähler metric have not been formalized. The exact dimension result concerns the weighted growth model.
+## What remains unfinished
 
-## Reproduce the checks
+1. **First rigidity and the equality case.** Construct the Riemannian universal cover with the required metric and holomorphic data from the original hypotheses. Derive [`SplitsLine`](KahlerRigidity/LineSplitting.lean) for the residual factors, including preservation of the required factor properties. This is the complex-line splitting step of Theorem 2.5. The iteration and descent are already proved.
+2. **Theorem 1.9 for higher growth orders.** Derive a biholomorphism from maximal volume growth and the curvature assumptions. The argument `uniformization` remains explicit. The [Gang Liu project](../Uniformization%20under%20maximal%20volume%20growth%20%28Gang%20Liu%2C%20arXiv%201606.08958%29/) records a stronger target with polynomial-growth coordinates and identifies the missing constructions.
+3. **The limit-space route in Section 4.** The [bound on a given Euclidean blow-down](KahlerRigidity/CheegerColding/StableLimit.lean) is proved. Producing the model via [`HasRegularPointAtInfinity` or `SplitsResidualLines`](KahlerRigidity/CheegerColding/HolomorphicVolume.lean) remains conditional. The fixed-ball proof of Theorem 1.8 uses neither assumption.
+4. **The example in Section 5.** Identify the product-coordinate curvature calculation with the abstract connection and curvature tensor used in the geometric theorems.
 
-Use Lean 4.33.1 and run these commands from this directory.
+## Organization
+
+The [source index](KahlerRigidity/README.md) covers the paper, including the covering argument and sharpness example. [CheegerColding.md](CheegerColding.md) explains the alternative argument using limits. The historical module path `KahlerRigidity.CheegerColding` contains the comparison tools and Kähler applications for this paper. The [general Cheeger–Colding theory](../Cheeger-Colding%20theory/) is a separate Lean project. This package builds without either sibling. The Liu project imports this package through a relative Lake dependency.
+
+## Verification
+
+Run from this directory with the [pinned toolchain](lean-toolchain) and [dependencies](lake-manifest.json).
 
 ```sh
-lake exe cache get
 lake build
-lake env lean Audit.lean
+lake env lean -j1 Audit.lean
 ```
 
-Lake uses the dependency revisions in [lake-manifest.json](lake-manifest.json). [Audit.lean](Audit.lean) checks the axiom dependencies of every declaration in the local library, including private lemmas. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. It also lists selected results by name. See [Verification.txt](Verification.txt) for the verification record.
+[Audit.lean](Audit.lean) checks transitive axiom dependencies of all declarations in the 154 modules imported by the root, including private and generated declarations. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. [Verification.txt](Verification.txt) includes the signatures of selected results so their hypotheses can be inspected. An axiom check leaves those hypotheses in place.
 
-The formalization was developed with AI assistance. A successful audit checks the formal statements with their stated hypotheses. The connection to the paper and the hypotheses of any conditional result require mathematical review.
+This work was developed with AI assistance. The Lean checks apply to the formal statements. See the [license](licenses/PoincareLib-LICENSE.txt) and [notices](licenses/PoincareLib-NOTICE.txt) for adapted PoincareLib code.

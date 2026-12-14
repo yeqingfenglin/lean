@@ -1,16 +1,16 @@
-import KahlerRigidity.Biholomorphic
-import KahlerRigidity.First
+import KahlerRigidity.CheegerColding.LinearUniformization
+import KahlerRigidity.CoverMetric
+import KahlerRigidity.Collapsed
+import KahlerRigidity.Conjugation
+import KahlerRigidity.ExampleCurvature
+import KahlerRigidity.ExampleManifold
 import KahlerRigidity.HarmonicDimension
-import KahlerRigidity.Manifold
-import KahlerRigidity.Sharpness
-import KahlerRigidity.Sheets
+import KahlerRigidity.LineSplitting
+import KahlerRigidity.Radial
+import KahlerRigidity.Unitary
 
-/-!
-# Rigidity of dimension estimates
+/-! # Holomorphic dimension rigidity
 
-Lean results accompanying arXiv:2510.14371v2.
-The principal geometric implications retain explicit hypotheses.
-See the README for the correspondence with the paper.
+The root imports the paper modules, including the fixed-ball proof of
+Theorem 1.8 and the example in Section 5. See README.md for the hypotheses.
 -/
-
-
