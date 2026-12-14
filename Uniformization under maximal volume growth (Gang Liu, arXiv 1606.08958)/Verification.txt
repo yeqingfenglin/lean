@@ -1,0 +1,145 @@
+Uniformization under maximal volume growth (Gang Liu, arXiv 1606.08958)
+Local check on 2026-12-14 (Asia/Shanghai)
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PoincareConjecture 62db01af9388dc1d9b56b66d6674f4c09b2318a2
+
+Theorem 1.1 remains a target proposition. The audit includes the sibling
+rigidity library. Its 154 modules are shared with the rigidity audit.
+
+Lake used the pinned local dependency cache and a single worker.
+The Liu modules were built against the sibling package via its relative path.
+The build summary omits dependency warnings and routine progress output.
+The audit checks transitive dependencies of private, generated and public
+declarations with their explicit hypotheses. Counts include definitions.
+
+$ lake build
+Build completed successfully (3948 jobs).
+
+$ lake env lean -j1 Audit.lean
+KahlerRigidity: 1809 declarations in 154 modules.
+LiuUniformization: 216 declarations in 26 modules.
+Audited 2025 declarations in 180 modules including the rigidity dependency.
+Allowed axioms: propext, Classical.choice, Quot.sound.
+def KahlerRigidity.Liu.ParallelComplexStructure.LiuTheorem11.{u_1} : {m : ℕ} →
+  {X : Type u_1} →
+    [inst : MetricSpace X] →
+      [inst_1 : MeasurableSpace X] →
+        [BorelSpace X] →
+          [inst_3 : ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X] →
+            [inst_4 : IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] →
+              {g : PoincareMT.RiemannianMetric (m + 1) X} →
+                {D : PoincareMT.LeviCivitaData g} →
+                  ParallelComplexStructure D →
+                    (n : ℕ) →
+                      [ConnectedSpace X] →
+                        [inst_6 : ChartedSpace (Fin n → ℂ) X] →
+                          [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] → Prop :=
+fun {m} {X} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+    [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] {g} {D} K n [ConnectedSpace X]
+    [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] =>
+  K.AtlasCompatible n →
+    m + 1 = 2 * n →
+      PoincareMT.MetricComplete g →
+        (∀ (x y : X), dist x y = (g.edist x y).toReal) →
+          K.NonnegativeBisectional → MaximalVolumeGrowth g.volumeMeasure n → ∀ (p : X), ∃ d, PolynomialChart n p d
+def LiuUniformization.PolynomialChart.{u_2} : (n : ℕ) →
+  {X : Type u_2} → [inst : MetricSpace X] → [ChartedSpace (Fin n → ℂ) X] → X → ℕ → Prop :=
+fun n {X} [MetricSpace X] [ChartedSpace (Fin n → ℂ) X] p d =>
+  ∃ e, MDiff ⇑e ∧ MDiff ⇑e.symm ∧ ∀ (i : Fin n), (fun x => e x i) ∈ O n p d
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_1_of_radial_limit.{u_1, u_2} {m n d N M : ℕ} {X : Type u_1}
+  [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} [ConnectedSpace X] {Y : Type u_2}
+  (ha : K.AtlasCompatible n) (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hvol : MaximalVolumeGrowth g.volumeMeasure n) {f : Fin M → ↥(holomorphicAlgebra n)}
+  {V : Submodule ℂ ↥(holomorphicAlgebra n)} (hf : AffineEmbedding n f) (hs : withConstants f = V)
+  (hg : ∀ u ∈ V, ↑u ∈ O n p d) (b : ℕ → Module.Basis (Option (Fin N)) ℂ ↥V) (h1 : ∀ (k : ℕ), ↑((b k) none) = 1)
+  (L : ℕ → Module.End ℂ ↥V) (ht : ∀ (x : X), ∀ᶠ (k : ℕ) in Filter.atTop, AgreesAt (L k) x) (q : ℕ → Y → X)
+  {v : Option (Fin N) → Y → ℂ} (hv : LinearIndependent ℂ v)
+  (hlim : ∀ (i : Option (Fin N)) (y : Y), Filter.Tendsto (fun k => ↑↑((b k) i) (q k y)) Filter.atTop (nhds (v i y)))
+  (hact :
+    ∀ (i : Fin N) (y : Y),
+      Filter.Tendsto (fun k => ↑↑((L k) ((b k) (some i))) (q k y)) Filter.atTop
+        (nhds (-2 * ↑(sInf (exponents p ↑↑((b 0) (some i)))) * v (some i) y))) :
+  PolynomialChart n p d
+LiuUniformization.chart_of_tangent_action.{u_1} {N n d : ℕ} {X : Type u_1} [MetricSpace X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {p : X} {V : Submodule ℂ ↥(holomorphicAlgebra n)}
+  (hg : ∀ u ∈ V, ↑u ∈ O n p d) {b : Module.Basis (Option (Fin N)) ℂ ↥V} (hb : ↑(b none) = 1)
+  (hf : AffineEmbedding n (LiuUniformization.coordinates b)) {B : Matrix (Fin N) (Fin N) ℂ} {c : Space N}
+  (ht : TangentAction b B c) (hrows : strictlyStableRows B) : PolynomialChart n p d
+KahlerRigidity.Liu.ParallelComplexStructure.quotient_degree.{u_1} {X : Type u_1} [MetricSpace X] {p : X} {f g : X → ℂ}
+  {m n : ℕ} [ConnectedSpace X] [NoncompactSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {G : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData G} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete G) (hd : ∀ (x y : X), dist x y = (G.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hm : 0 < m) (hf : f ∈ holomorphicAlgebra n) (hg : g ∈ holomorphicAlgebra n) (hn' : g ≠ 0)
+  (hpg : (exponents p g).Nonempty) {d : ℝ} (hd' : 0 ≤ d) (hprod : d + sInf (exponents p g) ∈ exponents p (f * g)) :
+  d ∈ exponents p f
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_liu.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [MeasurableSpace X] [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} [ConnectedSpace X]
+  (ha : K.AtlasCompatible n) (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional) (liu : K.LiuTheorem11 n)
+  (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) : ∃ k, PolynomialChart n p k
+'KahlerRigidity.MaximalVolumeGrowth.noncompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.asymptotic_volume_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.maximalVolumeGrowth_iff_positive_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.nonconstant_degree_ge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.finite_growthDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.exists_degree_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.uniform_doubling_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.maxModulus_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.growth_degree_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.growth_of_holomorphic_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.quotient_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.exponent_of_local_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.exponent_of_leibniz_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuUniformization.finite_tangency_space_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.affine_coefficient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.spectral_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.exists_adapted_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.exists_stable_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.exists_derivation_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.semisimple_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.derivation_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.global_chart_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.chart_of_diagonal_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.chart_of_polynomial_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.chart_of_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.chart_of_tangent_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.chart_of_limit_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.finite_uniformization_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.block_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuUniformization.chart_of_radial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_1_of_radial_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.polynomial_chart_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_liu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

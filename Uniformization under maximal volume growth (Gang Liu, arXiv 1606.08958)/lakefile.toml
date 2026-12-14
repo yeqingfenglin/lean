@@ -1,0 +1,11 @@
+name = "liuUniformization"
+version = "0.1.0"
+defaultTargets = ["LiuUniformization"]
+
+[[require]]
+name = "kahlerEstimates"
+path = "../The rigidity of dimension estimate for holomorphic functions on Kähler manifolds (arXiv 2510.14371)"
+
+[[lean_lib]]
+name = "LiuUniformization"
+globs = ["LiuUniformization", "LiuUniformization.+"]
