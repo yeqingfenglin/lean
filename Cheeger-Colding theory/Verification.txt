@@ -1,0 +1,141 @@
+Cheeger-Colding theory
+Local check on 2026-12-14 (Asia/Shanghai)
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PoincareConjecture 62db01af9388dc1d9b56b66d6674f4c09b2318a2
+
+The splitting theorems are reductions with explicit hypotheses.
+See README.md and ProofGuide.md for the remaining steps.
+
+Lake used the pinned local dependency cache and a single worker.
+Unchanged modules were reused from the local build cache.
+The build summary omits dependency warnings and routine progress output.
+The audit checks transitive dependencies of private, generated and public
+declarations with their explicit hypotheses. Counts include definitions.
+
+$ lake build
+Build completed successfully (9228 jobs).
+
+$ lake env lean -j1 Audit.lean
+Checked 456 declarations across 68 local modules.
+Allowed axioms are propext, Classical.choice and Quot.sound.
+'CheegerColding.distance_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.abresch_gromoll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.small_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.abresch_gromoll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.HasExcessComparison.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.iff_ballCorrespondence_of_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CheegerColding.PointedLimit.ricci_ghDist_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.opposite_busemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.line_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.ricci_line_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.measureContraction_of_ricci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.ae_unique_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.ae_segmentIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.segment_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.exists_good_segment_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.poincare_pair_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.harmonic_height_estimate_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.ricci_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.line_of_distant_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.exists_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.TangentAt.line_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.harmonic_gradient_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.exists_test_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.exists_harmonic_smooth_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.exists_harmonic_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.RicciModel.exists_harmonic_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.harmonic_busemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.almost_splitting_of_limit_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.uniform_harmonic_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.local_harmonic_hessian_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.product_ghDist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.PointedLimit.splitting_of_distance_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheegerColding.segment_inequality.{u_1} {n : ℕ} {X : Type u_1} [MetricSpace X] [ConnectedSpace X] [MeasurableSpace X]
+  [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (↑⊤) X] {g : PoincareMT.RiemannianMetric n X}
+  {k R : ℝ} {o : X} {A B : Set X} (D : PoincareMT.LeviCivitaData g) (hn : 1 ≤ n) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hk : 0 ≤ k) (hR : 0 < R)
+  (hric :
+    ∀ x ∈ Metric.ball o (3 * R),
+      ∀ (v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) x),
+        -((↑n - 1) * k ^ 2) * ((g.inner x) v) v ≤ D.ricci x v v)
+  (hA : MeasurableSet A) (hB : MeasurableSet B) (ha : A ⊆ Metric.ball o R) (hb : B ⊆ Metric.ball o R) {f : X → ENNReal}
+  (hf : Continuous f) :
+  ∫⁻ (x : X) in A, ∫⁻ (y : X) in B, segmentIntegral f x y ∂g.volumeMeasure ∂g.volumeMeasure ≤
+    ENNReal.ofReal R * (g.volumeMeasure A + g.volumeMeasure B) * segmentConstant n k R *
+      ∫⁻ (z : X) in Metric.ball o (3 * R), f z ∂g.volumeMeasure
+CheegerColding.poincare_pair_power.{u_1} {n : ℕ} {X : Type u_1} [MetricSpace X] [ConnectedSpace X] [MeasurableSpace X]
+  [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (↑⊤) X] {g : PoincareMT.RiemannianMetric n X}
+  {k R : ℝ} {o : X} (D : PoincareMT.LeviCivitaData g) (hn : 1 ≤ n) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hk : 0 ≤ k) (hR : 0 < R)
+  (hric :
+    ∀ x ∈ Metric.ball o (3 * R),
+      ∀ (v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) x),
+        -((↑n - 1) * k ^ 2) * ((g.inner x) v) v ≤ D.ricci x v v)
+  {f : X → ℝ} (hf : ContMDiff (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (modelWithCornersSelf ℝ ℝ) (↑⊤) f)
+  (p : ℕ) :
+  ∫⁻ (x : X) in Metric.ball o R,
+      ∫⁻ (y : X) in Metric.ball o R, ENNReal.ofReal |f x - f y| ^ p ∂g.volumeMeasure ∂g.volumeMeasure ≤
+    ENNReal.ofReal (2 * R) ^ p *
+      (g.volumeMeasure (Metric.ball o R) * segmentConstant n k R *
+        ∫⁻ (z : X) in Metric.ball o (3 * R), ENNReal.ofReal (g.tangentNorm z (g.gradient f z)) ^ p ∂g.volumeMeasure)
+CheegerColding.PointedLimit.line_through.{u_1, u_2} {m : ℕ} {Y : Type u_1} [MetricSpace Y] {o : Y} {X : ℕ → Type u_2}
+  [(i : ℕ) → MetricSpace (X i)] {p : (i : ℕ) → X i} (L : PointedLimit o X p) {k : ℕ → ℝ} [ProperSpace Y] (hm : 0 < m)
+  (M : (i : ℕ) → RicciModel m (k i) (X i)) (hk : Filter.Tendsto k Filter.atTop (nhds 0)) {γ : ℝ → Y} (hγ : Isometry γ)
+  (x : Y) : ∃ c, Isometry c ∧ c 0 = x ∧ ∀ (t : ℝ), busemann γ (c t) = busemann γ x + t
+CheegerColding.PointedLimit.splitting_of_distance_estimate.{u_1, u_2} {Y : Type u_1} [MetricSpace Y] [ProperSpace Y]
+  {o : Y} {X : ℕ → Type u_2} [(i : ℕ) → MetricSpace (X i)] {p : (i : ℕ) → X i} {m : ℕ} {k : ℕ → ℝ}
+  (L : PointedLimit o X p) (hm : 0 < m) (M : (i : ℕ) → RicciModel m (k i) (X i))
+  (hk : Filter.Tendsto k Filter.atTop (nhds 0)) {γ : ℝ → Y} (hγ : Isometry γ)
+  (h :
+    ∀ (R ε : ℝ),
+      0 < R →
+        0 < ε →
+          ∃ δ T,
+            0 < δ ∧
+              0 < T ∧
+                ∀ (i : ℕ),
+                  k i ≤ δ →
+                    ∀ (a b : X i),
+                      T ≤ dist a (p i) →
+                        T ≤ dist b (p i) →
+                          excess a b (p i) < δ → HasApproxTranslations (fun z => dist (p i) a - dist z a) (p i) R ε) :
+  ∃ e, (∀ (y : Y), (e y).fst = busemann γ y) ∧ ∀ (z : ZeroLevel (busemann γ)), e ↑z = WithLp.toLp 2 (0, z)
+CheegerColding.ricci_compactness.{u_1} {m : ℕ} {X : ℕ → Type u_1} [(i : ℕ) → MetricSpace (X i)] {k : ℕ → ℝ}
+  (p : (i : ℕ) → X i) (M : (i : ℕ) → RicciModel m (k i) (X i)) {K : ℝ} (hk : ∀ (i : ℕ), k i ≤ K) :
+  ∃ φ Y x o,
+    StrictMono φ ∧ ProperSpace Y ∧ HasSegments Y ∧ Nonempty (PointedLimit o (fun i => X (φ i)) fun i => p (φ i))
+CheegerColding.PointedLimit.exists_tangent.{u_1, u_2} {X : ℕ → Type u_1} [(i : ℕ) → MetricSpace (X i)]
+  {p : (i : ℕ) → X i} {m : ℕ} {k : ℕ → ℝ} {Y : Type u_2} [MetricSpace Y] {o : Y} (L : PointedLimit o X p)
+  [ProperSpace Y] (M : (i : ℕ) → RicciModel m (k i) (X i)) {K : ℝ} (hk : ∀ (i : ℕ), k i ≤ K) (z : Y) :
+  ∃ T x v, ProperSpace T ∧ HasSegments T ∧ Nonempty (TangentAt z v)
+CheegerColding.PointedLimit.harmonic_busemann.{u_1, u_2} {m : ℕ} {X : ℕ → Type u_1} [(i : ℕ) → MetricSpace (X i)]
+  {p : (i : ℕ) → X i} {k : ℕ → ℝ} {Y : Type u_2} [MetricSpace Y] {o : Y} (L : PointedLimit o X p) (hm : 0 < m)
+  (M : (i : ℕ) → RicciModel m (k i) (X i)) (hk : Filter.Tendsto k Filter.atTop (nhds 0)) {γ : ℝ → Y} (hγ : Isometry γ) :
+  ∃ H,
+    (∀ (i : ℕ), Continuous (H i)) ∧
+      (∀ (R : ℝ),
+          0 < R →
+            ∀ᶠ (i : ℕ) in Filter.atTop,
+              (M i).IsHarmonicOn (H i) (Metric.ball (p i) R) ∧
+                ∀ x ∈ Metric.closedBall (p i) R, (M i).gradientSq (H i) x ≤ 128 * (4 * ↑m + 24)) ∧
+        ∀ (K : Set Y),
+          IsCompact K →
+            TendstoUniformlyOn (fun i y => H i (L.sample i y)) (fun y => busemann γ y - busemann γ o) Filter.atTop K
+CheegerColding.almost_splitting_of_limit_splitting.{u} {m : ℕ}
+  (hsplit :
+    ∀ {X : ℕ → Type u} [inst : (i : ℕ) → MetricSpace (X i)] {p : (i : ℕ) → X i} {k : ℕ → ℝ}
+      (a : (i : ℕ) → RicciModel m (k i) (X i)),
+      Filter.Tendsto k Filter.atTop (nhds 0) →
+        ∀ {Y : Type} [inst_1 : MetricSpace Y] [ProperSpace Y] {o : Y} (a : PointedLimit o X p) (γ : ℝ → Y),
+          Isometry γ → γ 0 = o → ∃ Z x, Nonempty (Y ≃ᵢ WithLp 2 (ℝ × Z)))
+  {R ε : ℝ} (hR : 0 < R) (hε : 0 < ε) :
+  ∃ δ T,
+    0 < δ ∧
+      0 < T ∧
+        ∀ {Y : Type u} [inst : MetricSpace Y] {k : ℝ} (a : RicciModel m k Y),
+          k ≤ δ → ∀ (p a b : Y), T ≤ dist a p → T ≤ dist b p → excess a b p < δ → HasProductBall p R ε
