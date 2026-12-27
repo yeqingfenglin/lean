@@ -1,43 +1,938 @@
-Lean 4.33.1
-lake build
-Build completed successfully (3735 jobs).
-lake env lean Audit.lean
-
-Checked 507 declarations across 27 project modules.
-InteriorCMA.trace_comparison verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.mixed_trace_det verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.StrictComparison.to_lower verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.GreenLaws.scales verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.RootBound.of_holder verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.green_taylor_upper verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.sphere_taylor_upper verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.holder_interior verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.quadratic_interior verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.holder_green_error verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.quadratic_green_error verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.interpolated_gradient verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.gradient_gain verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.error_zoom verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.iterate_gradient verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.reach_high_exponent verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.green_real_smoothing verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.holder_iteration verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.quadratic_unit_ball verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.holder_unit_ball verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.RootMeanData.toBall verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.ball_quadratic_average verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.tendsto_green_second_complex verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.integral_green_quotient_symm verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.green_quotient_distribution verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.interior_laplacian verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.psh_interior_laplacian verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.cofactor_lower verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.GreenLaws.cofactor verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.annular_estimate verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.dyadic_summable verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.newton_kernel verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.potential_hessian verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.hessian_cutoffs verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.hessian_principal_value verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.uniform_newton verified with [propext, Classical.choice, Quot.sound]
-InteriorCMA.Annuli.uniform_principal_value verified with [propext, Classical.choice, Quot.sound]
+Checked 3702 declaration entries with 3681 distinct names across 311 project modules.
+Included 65 InteriorCMA modules, 245 PDEWeak modules and InteriorRough.
+Kernel replay passed for 3681 distinct declarations across 311 project modules.
+Checked 3702 declaration entries including 21 identical generated copies.
+Build completed successfully (5145 jobs).
+'InteriorExample.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryExample.second_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryExample.no_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryExample.interior_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundaryExample.interior_only :
+  IsConnected ↑BoundaryExample.Ω ∧
+    (BTSolution BoundaryExample.Ω BoundaryExample.u fun x => 1) ∧
+      ContDiffOn ℝ 1 BoundaryExample.u ↑BoundaryExample.Ω ∧
+        (∃ U, 0 < U ∧ c1HolderNorm BoundaryExample.u (↑BoundaryExample.Ω) (9 / 10) ≤ ENNReal.ofReal U) ∧
+          c0HolderNorm (fun x => 1) (↑BoundaryExample.Ω) (1 / 2) ≤ ENNReal.ofReal 1 ∧
+            (∀ (s : Set (ComplexModel 2)),
+                IsCompact (closure s) →
+                  closure s ⊆ ↑BoundaryExample.Ω →
+                    ∃ C, 0 < C ∧ c2HolderNorm BoundaryExample.u s (1 / 2) ≤ ENNReal.ofReal C) ∧
+              c2HolderNorm BoundaryExample.u (↑BoundaryExample.Ω) (1 / 2) = ∞
+'PaperExample.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperExample.corollary_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperExample.theorem_1_1 {n : ℕ} (hn : 2 ≤ n) (α β U m M : ℝ) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hβ : 0 < β)
+  (hβ1 : β < 1) (hU : 0 ≤ U) (hM : 0 ≤ M) (hm : 0 < m) :
+  ∃ C,
+    0 < C ∧
+      ∀ (u f : X → ℝ) (hu : ContDiffOn ℝ 1 u (ball 0 2)) (hp : PlurisubharmonicOn (fun z => ↑(u z)) (ball 0 2)),
+        ((⨆ z, ‖u ↑z‖ₑ) + ⨆ z, ‖fderiv ℝ u ↑z‖ₑ) + eHolderNorm α.toNNReal ((ball 0 2).domRestrict (fderiv ℝ u)) ≤
+            ENNReal.ofReal U →
+          (∀ (s : Set X),
+              MeasurableSet s → ↑((topMeasure ⋯) s) = ↑(↑n.factorial / Real.pi ^ n * ∫ (z : X) in s ∩ ball 0 2, f z)) →
+            (⨆ z, ‖f ↑z‖ₑ) + eHolderNorm β.toNNReal ((ball 0 2).domRestrict f) ≤ ENNReal.ofReal M →
+              m ≤ ⨅ z, f ↑z →
+                ContDiffOn ℝ 2 u (ball 0 1) ∧
+                  (((⨆ z, ‖u ↑z‖ₑ) + ⨆ z, ‖fderiv ℝ u ↑z‖ₑ) + ⨆ z, ‖fderiv ℝ (fderiv ℝ u) ↑z‖ₑ) +
+                      eHolderNorm β.toNNReal ((ball 0 1).domRestrict (fderiv ℝ (fderiv ℝ u))) ≤
+                    ENNReal.ofReal C
+PaperExample.corollary_1_1 {n : ℕ} (hn : 2 ≤ n) (α : ℝ) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1)
+  (Ω : TopologicalSpace.Opens X) (u f : X → ℝ) (hu : ContDiffOn ℝ 1 u ↑Ω) (hp : PlurisubharmonicOn (fun z => ↑(u z)) ↑Ω)
+  (hg : ∃ K, HolderOnWith K α.toNNReal (fderiv ℝ u) ↑Ω) (hf : ContDiffOn ℝ ∞ f ↑Ω) (hpos : ∀ z ∈ Ω, 0 < f z)
+  (he : topMeasure ⋯ = (volume.restrict ↑Ω).withDensity fun z => ENNReal.ofReal (↑n.factorial / Real.pi ^ n * f z)) :
+  ContDiffOn ℝ ∞ u ↑Ω
+'PaperExample.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperExample.theorem_1_2 {n : ℕ} (hn : 2 ≤ n) (α U m L M : ℝ) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hU : 0 ≤ U)
+  (hm : 0 < m) (hL : 0 ≤ L) :
+  ∃ C,
+    0 < C ∧
+      ∀ (u f : X → ℝ) (hu : ContDiffOn ℝ 1 u (ball 0 2)) (hp : PlurisubharmonicOn (fun z => ↑(u z)) (ball 0 2)),
+        ((⨆ z, ‖u ↑z‖ₑ) + ⨆ z, ‖fderiv ℝ u ↑z‖ₑ) + eHolderNorm α.toNNReal ((ball 0 2).domRestrict (fderiv ℝ u)) ≤
+            ENNReal.ofReal U →
+          (∀ (s : Set X),
+              MeasurableSet s → ↑((topMeasure ⋯) s) = ↑(↑n.factorial / Real.pi ^ n * ∫ (z : X) in s ∩ ball 0 2, f z)) →
+            IntegrableOn f (ball 0 2) volume →
+              (∀ᵐ (z : X) ∂volume.restrict (ball 0 2), m ≤ f z ^ (↑n)⁻¹) →
+                (∀ (φ : X → ℝ),
+                    ContDiff ℝ ∞ φ →
+                      HasCompactSupport φ →
+                        tsupport φ ⊆ ball 0 2 →
+                          (∀ (z : X), 0 ≤ φ z) →
+                            -L * ∫ (z : X) in ball 0 2, φ z ≤ ∫ (z : X) in ball 0 2, f z ^ (↑n)⁻¹ * Δ φ z) →
+                  ⨍ (z : X) in ball 0 2, f z ^ (↑n)⁻¹ ≤ M →
+                    ContDiffOn ℝ 1 u (ball 0 1) ∧
+                      ((⨆ z, ‖u ↑z‖ₑ) + ⨆ z, ‖fderiv ℝ u ↑z‖ₑ) +
+                            eHolderNorm (Real.toNNReal 1) ((ball 0 1).domRestrict (fderiv ℝ u)) ≤
+                          ENNReal.ofReal C ∧
+                        ∀ x ∈ ball 0 1, ∀ y ∈ ball 0 1, ‖fderiv ℝ u y - fderiv ℝ u x‖ ≤ C * dist y x
+The gradient iteration uses no declarations from HolderConclusion, LLZ*, LiLiZhang or InteriorSmooth.
+Verified proof dependencies of PDEWeak.proposition_3_1 including [InteriorCMA.holder_local, InteriorCMA.two_scale].
+Verified proof dependencies of PDEWeak.proposition_3_2 including [InteriorCMA.holder_interior,
+ InteriorCMA.weighted_absorption,
+ InteriorCMA.two_scale].
+Verified proof dependencies of PDEWeak.lemma_A_1_sup including [PDEWeak.lemma_A_1,
+ PDEWeak.GreenGradient.green_gradient_uniform,
+ PDEWeak.GreenGradient.sum_scales,
+ InteriorCMA.Regularity.GG_commute,
+ InteriorCMA.Regularity.GG_bounds].
+Verified proof dependencies of PDEWeak.holder_from_BT including [InteriorCMA.Sharp.holder_iteration,
+ InteriorCMA.Sharp.loss_step,
+ PDEWeak.GreenGradient.green_gradient_uniform,
+ InteriorCMA.holder_local,
+ InteriorCMA.weighted_absorption].
+Verified proof dependencies of PDEWeak.holder_arbitrary_from_BT including [InteriorCMA.Sharp.holder_iteration,
+ InteriorCMA.Sharp.loss_step,
+ InteriorCMA.sharp_gradient_gain,
+ InteriorCMA.holder_green_error,
+ PDEWeak.GreenGradient.green_gradient_uniform].
+Verified proof dependencies of PDEWeak.interior_c11_theorem_1_2 including [PDEWeak.btSolution_iff_determinant_density,
+ PDEWeak.interior_c11_full_norm,
+ PDEWeak.interior_c11_rough,
+ PDEWeak.rough_real_hessian,
+ PDEWeak.rough_laplacian_harnack,
+ PDEWeak.BTSolution.mixed_data,
+ PDEWeak.RoughMixed.correction,
+ PDEWeak.RoughMixed.top_add,
+ PDEWeak.RoughMixed.Subsolution.ellipsoid_lower,
+ PDEWeak.RoughMixed.ellipsoid_limit,
+ PDEWeak.RoughMixed.Subsolution.distribution,
+ PDEWeak.RoughMixed.bounded_distribution,
+ PDEWeak.BTSolution.mixed_distribution_of_root_integrable,
+ PDEWeak.RoughMixed.green_test,
+ PDEWeak.RoughMixed.trace_pair,
+ PDEWeak.RoughMixed.green_dual,
+ PDEWeak.RoughMixed.of_distribution,
+ PDEWeak.RoughMixed.radial_integrable_of_green_le,
+ PDEWeak.RoughMixed.average_distribution,
+ PDEWeak.BTSolution.mixed_with_integrability,
+ PDEWeak.RoughContact.Bounds.scales,
+ PDEWeak.RoughContact.radius,
+ PDEWeak.RoughContact.Bounds.unit,
+ PDEWeak.RoughContact.touching_matrix,
+ PDEWeak.RoughContact.trace_sandwich,
+ PDEWeak.RoughContact.trace_upper,
+ PDEWeak.RoughContact.at_contact,
+ PDEWeak.RoughContact.scaled_cost,
+ PDEWeak.RoughContact.Bounds.rescale,
+ PDEWeak.RoughContact.Bounds.center,
+ PDEWeak.RoughContact.laplacian_density_interior,
+ PDEWeak.RoughContact.mass_zoom,
+ PDEWeak.RoughContact.zoom_data,
+ PDEWeak.rough_interior_laplacian,
+ PDEWeak.rough_sobolev_matrix,
+ PDEWeak.RoughPoisson.defect,
+ PDEWeak.RoughPoisson.weak_entry,
+ PDEWeak.RoughPoisson.harmonic_mean,
+ PDEWeak.RoughPoisson.bmo,
+ PDEWeak.RoughPoisson.moments,
+ PDEWeak.RoughPoisson.interior_W2p,
+ PDEWeak.RoughPoisson.W2p.normalized_radius,
+ PDEWeak.RoughPoisson.W2p.real_approximation,
+ PDEWeak.Rough.approx_tendsto_L2,
+ PDEWeak.Rough.sobolev_mollification,
+ PDEWeak.Rough.WeakComplexHessian.unique,
+ PDEWeak.BTSolution.rough_matrix_Lp,
+ PDEWeak.Rough.identify,
+ PDEWeak.Rough.explicit_bounds,
+ PDEWeak.Rough.MatrixApproximation.linearization,
+ PDEWeak.Rough.MatrixApproximation.weak_error,
+ PDEWeak.Rough.weak_linearization,
+ PDEWeak.Rough.piola_integral,
+ PDEWeak.Rough.BoundedLimit.tendsto_eLpNorm,
+ PDEWeak.rough_harnack,
+ PDEWeak.RoughHarnack.full,
+ PDEWeak.RoughHarnack.quarter,
+ PDEWeak.RoughHarnack.real_estimate,
+ PDEWeak.RoughNewton.inner_bound,
+ PDEWeak.RoughNewton.hessian_bound,
+ PDEWeak.RoughNewton.weak_hessian_limit,
+ PDEWeak.RoughNewton.Represents.green_limit,
+ PDEWeak.RoughNewton.Represents.potential_limit,
+ PDEWeak.RoughNewton.BoundedHessian.limit,
+ PDEWeak.RoughNewton.hessian_from_newton,
+ PDEWeak.RoughNewton.Represents.harmonic_on,
+ PDEWeak.RoughNewton.Represents.fundamental_harmonic,
+ PDEWeak.RoughNewton.harmonic_hessian,
+ PDEWeak.RoughNewton.BoundedHessian.add_smooth,
+ PDEWeak.RoughNewton.BoundedHessian.gradient,
+ InteriorCMA.StrictComparison.lower_test,
+ InteriorCMA.weighted_absorption,
+ InteriorCMA.laplacian_density,
+ InteriorCMA.integral_green_quotient_symm,
+ InteriorCMA.Annuli.hessian_cutoffs,
+ InteriorCMA.Annuli.annular_estimate,
+ InteriorCMA.Annuli.telescoping].
+Verified proof dependencies of PDEWeak.BTSolution.mixed_distribution including [PDEWeak.RoughMixed.perturbations,
+ PDEWeak.RoughMixed.top_add,
+ PDEWeak.RoughMixed.ellipsoid_limit,
+ PDEWeak.RoughMixed.Subsolution.ellipsoid_lower,
+ PDEWeak.RoughMixed.Subsolution.distribution,
+ PDEWeak.RoughMixed.bounded_distribution].
+Verified proof dependencies of PDEWeak.RoughContact.unitBallConstantDependence including [PDEWeak.RoughContact.Bounds.unit,
+ PDEWeak.RoughContact.root_unit_sup,
+ PDEWeak.RoughContact.representative_closed_le,
+ PDEWeak.RoughContact.cost_power].
+Verified proof dependencies of PDEWeak.Rough.MatrixApproximation.uncorrected including [PDEWeak.Rough.MatrixApproximation.weak_error,
+ PDEWeak.Rough.MatrixApproximation.source_bounds,
+ PDEWeak.Rough.MatrixApproximation.linearization].
+Verified proof dependencies of PDEWeak.rough_real_matrix including [PDEWeak.rough_real_hessian,
+ PDEWeak.RoughNewton.BoundedHessian.matrix].
+Verified proof dependencies of PDEWeak.RoughContact.rough_green_lemma including [PDEWeak.RoughContact.determinantTraceMinimum,
+ PDEWeak.RoughContact.green_psh,
+ PDEWeak.RoughContact.Bounds.green_matrix].
+Verified proof dependencies of PDEWeak.RoughContact.proposition_4_1 including [PDEWeak.RoughContact.cost_power,
+ PDEWeak.RoughContact.Bounds.unit,
+ PDEWeak.RoughContact.le_open_sup].
+Verified proof dependencies of PDEWeak.RoughContact.proposition_4_2 including [PDEWeak.RoughContact.Bounds.rescale,
+ PDEWeak.RoughContact.Bounds.large,
+ PDEWeak.RoughContact.scaled_cost].
+Verified proof dependencies of PDEWeak.RoughContact.proposition_4_3 including [PDEWeak.RoughContact.origin,
+ PDEWeak.RoughContact.small_scales,
+ InteriorCMA.weighted_absorption,
+ InteriorCMA.laplacian_density].
+Verified proof dependencies of PDEWeak.BTSolution.rough_interior_W2p including [PDEWeak.rough_interior_laplacian,
+ PDEWeak.RoughPoisson.hessianLp_of_laplacian,
+ PDEWeak.RoughPoisson.moments,
+ PDEWeak.RoughPoisson.defect].
+Verified proof dependencies of PDEWeak.Rough.MatrixApproximation.ellipticity including [PDEWeak.Rough.cofactor_bounds,
+ InteriorCMA.trace_floor].
+Verified proof dependencies of PDEWeak.RoughNewton.fundamental_normalized_matrix_bound including [PDEWeak.RoughNewton.potential_hessian_bound,
+ PDEWeak.RoughNewton.weak_hessian_limit,
+ PDEWeak.RoughNewton.BoundedHessian.matrix].
+Verified proof dependencies of PDEWeak.RoughNewton.fundamental_laplacian_matrix_bound including [PDEWeak.RoughNewton.laplacian_potential_bound,
+ PDEWeak.RoughNewton.BoundedHessian.limit,
+ PDEWeak.RoughNewton.BoundedHessian.matrix].
+Verified proof dependencies of PDEWeak.RoughNewton.annularKernelEstimate including [PDEWeak.RoughNewton.fundamental_cancel,
+ PDEWeak.RoughNewton.fundamental_hessian,
+ InteriorCMA.Annuli.annular_estimate].
+Verified proof dependencies of PDEWeak.RoughModel.logarithmic_example including [PDEWeak.RoughModel.solution_measure,
+ PDEWeak.RoughModel.solution_initial,
+ PDEWeak.RoughModel.root_lower,
+ PDEWeak.RoughModel.model_c11,
+ PDEWeak.RoughModel.density_seminorm_top,
+ PDEWeak.RoughModel.root_seminorm_top,
+ PDEWeak.RoughModel.solution_c2HolderNorm_top,
+ PDEWeak.interior_c11_theorem_1_2].
+Verified proof dependencies of PDEWeak.interior_c11_with_equation including [PDEWeak.interior_c11_theorem_1_2,
+ PDEWeak.BTSolution.rough_hessian_identity,
+ PDEWeak.rough_classical_ellipticity,
+ PDEWeak.hessian_zoom,
+ PDEWeak.RoughSobolev.LocalW2p.complex_entry,
+ PDEWeak.RoughSobolev.LocalW2p.actual_entry,
+ PDEWeak.Rough.WeakComplexHessian.unique,
+ PDEWeak.Rough.MatrixApproximation.ellipticity].
+Verified proof dependencies of PDEWeak.li_li_zhang_boundary_distance including [PDEWeak.ball_margin_iff_frontier_distance,
+ PDEWeak.li_li_zhang_top_measure,
+ PDEWeak.local_measure_iff_top_measure,
+ PDEWeak.li_li_zhang_full_norm].
+Verified proof dependencies of PDEWeak.li_li_zhang_full_norm including [PDEWeak.holder_arbitrary_from_BT,
+ PDEWeak.llz_localization,
+ KEBall.exists_smoothNear_dirichlet_prescribed_density,
+ PDEWeak.Calabi.bochner,
+ PDEWeak.Calabi.local_energy,
+ PDEWeak.llz_initial,
+ PDEWeak.llz_endpoint,
+ PDEWeak.li_li_zhang_one].
+Verified proof dependencies of PDEWeak.interior_c2beta_from_BT including [PDEWeak.interior_c2beta_of_li_li_zhang,
+ PDEWeak.li_li_zhang_interior].
+Verified proof dependencies of PDEWeak.interior_c2beta_full_norm including [PDEWeak.holder_from_BT,
+ InteriorCMA.Sharp.holder_iteration,
+ InteriorCMA.sharp_gradient_gain,
+ PDEWeak.GreenGradient.sum_scales,
+ PDEWeak.li_li_zhang_of_approx,
+ PDEWeak.llz_calabi].
+Verified proof dependencies of PDEWeak.interior_smooth including [PDEWeak.interior_c2beta_domain,
+ PDEWeak.BTSolution.classical_at,
+ KEBall.contDiffAt_infty_of_positive_determinant_smooth_density].
+Verified the geometric gradient iteration with the original density exponent.
+Verified the independence of the rough estimate from the Hölder route and the order of the mixed, Sobolev and Hessian estimates.
+'InteriorCMA.holder_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.strict_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.mixed_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.green_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.holder_arbitrary_from_BT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_c2beta_of_li_li_zhang' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PDEWeak.C2BetaBound {n : ℕ} (u : PshLines.FirstPass.ComplexModel n → ℝ)
+  (s : Set (PshLines.FirstPass.ComplexModel n)) (β C : ℝ) : Prop
+number of parameters: 5
+fields:
+  PDEWeak.C2BetaBound.smooth : ContDiffOn ℝ 2 u s
+  PDEWeak.C2BetaBound.size : ∀ x ∈ s, |u x| + ‖fderiv ℝ u x‖ + ‖fderiv ℝ (fderiv ℝ u) x‖ ≤ C
+  PDEWeak.C2BetaBound.holder : ∀ x ∈ s, ∀ y ∈ s, ‖fderiv ℝ (fderiv ℝ u) y - fderiv ℝ (fderiv ℝ u) x‖ ≤ C * dist y x ^ β
+constructor:
+  PDEWeak.C2BetaBound.mk {n : ℕ} {u : PshLines.FirstPass.ComplexModel n → ℝ}
+    {s : Set (PshLines.FirstPass.ComplexModel n)} {β C : ℝ} (smooth : ContDiffOn ℝ 2 u s)
+    (size : ∀ x ∈ s, |u x| + ‖fderiv ℝ u x‖ + ‖fderiv ℝ (fderiv ℝ u) x‖ ≤ C)
+    (holder : ∀ x ∈ s, ∀ y ∈ s, ‖fderiv ℝ (fderiv ℝ u) y - fderiv ℝ (fderiv ℝ u) x‖ ≤ C * dist y x ^ β) :
+    PDEWeak.C2BetaBound u s β C
+def PDEWeak.LiLiZhangInterior : {n : ℕ} → PshLines.FirstPass.ComplexModel n → ℝ → Prop :=
+fun {n} o β =>
+  ∀ (η : ℝ),
+    1 - β / (↑n * (2 + β) - 1) < η →
+      η < 1 →
+        ∀ (D m M L U : ℝ),
+          0 < D →
+            0 < m →
+              0 ≤ L →
+                0 ≤ U →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+                        PDEWeak.BTSolution { carrier := Metric.ball o (3 / 2), is_open' := ⋯ } u f →
+                          (∀ x ∈ Metric.ball o (3 / 2), |u x| + ‖fderiv ℝ u x‖ ≤ U) →
+                            InteriorCMA.GradientBound u (Metric.ball o (3 / 2)) η D →
+                              (∀ z ∈ Metric.ball o (3 / 2), m ≤ f z ∧ f z ≤ M) →
+                                (∀ x ∈ Metric.ball o (3 / 2),
+                                    ∀ y ∈ Metric.ball o (3 / 2), |f x - f y| ≤ L * dist y x ^ β) →
+                                  ContDiffOn ℝ 2 u (Metric.ball o 1) ∧
+                                    ∀ x ∈ Metric.ball o 1,
+                                      ∀ y ∈ Metric.ball o 1,
+                                        ‖fderiv ℝ (fderiv ℝ u) y - fderiv ℝ (fderiv ℝ u) x‖ ≤ C * dist y x ^ β
+'PDEWeak.Calabi.bochner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.Calabi.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_calabi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_reference_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.llz_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_c2beta_from_BT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_c2beta_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PDEWeak.BTSolution {n : ℕ} (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n))
+  (u f : PshLines.FirstPass.ComplexModel n → ℝ) : Prop
+number of parameters: 4
+fields:
+  PDEWeak.BTSolution.nonnegative : ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict ↑Ω, 0 ≤ f z
+  PDEWeak.BTSolution.measurable : AEMeasurable f (MeasureTheory.volume.restrict ↑Ω)
+  PDEWeak.BTSolution.equation : PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u
+      (PDEWeak.determinantMeasure Ω f)
+constructor:
+  PDEWeak.BTSolution.mk {n : ℕ} {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)}
+    {u f : PshLines.FirstPass.ComplexModel n → ℝ}
+    (nonnegative : ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict ↑Ω, 0 ≤ f z)
+    (measurable : AEMeasurable f (MeasureTheory.volume.restrict ↑Ω))
+    (equation : PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f)) :
+    PDEWeak.BTSolution Ω u f
+structure PDEWeak.InteriorData {n : ℕ} (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n))
+  (u f : PshLines.FirstPass.ComplexModel n → ℝ) (α β K m M L U : ℝ) : Prop
+number of parameters: 11
+fields:
+  PDEWeak.InteriorData.equation : PDEWeak.BTSolution Ω u f
+  PDEWeak.InteriorData.size : ∀ z ∈ Ω, |u z| + ‖fderiv ℝ u z‖ ≤ U
+  PDEWeak.InteriorData.gradient : InteriorCMA.GradientBound u (↑Ω) α K
+  PDEWeak.InteriorData.bounds : ∀ z ∈ Ω, m ≤ f z ∧ f z ≤ M
+  PDEWeak.InteriorData.holder : ∀ x ∈ Ω, ∀ y ∈ Ω, |f x - f y| ≤ L * dist y x ^ β
+constructor:
+  PDEWeak.InteriorData.mk {n : ℕ} {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)}
+    {u f : PshLines.FirstPass.ComplexModel n → ℝ} {α β K m M L U : ℝ} (equation : PDEWeak.BTSolution Ω u f)
+    (size : ∀ z ∈ Ω, |u z| + ‖fderiv ℝ u z‖ ≤ U) (gradient : InteriorCMA.GradientBound u (↑Ω) α K)
+    (bounds : ∀ z ∈ Ω, m ≤ f z ∧ f z ≤ M) (holder : ∀ x ∈ Ω, ∀ y ∈ Ω, |f x - f y| ≤ L * dist y x ^ β) :
+    PDEWeak.InteriorData Ω u f α β K m M L U
+def PDEWeak.DomainEstimate : ℕ → ℝ → ℝ → Prop :=
+fun n α β =>
+  ∀ (K m M L U : ℝ),
+    0 ≤ K →
+      0 < m →
+        0 ≤ L →
+          0 ≤ U →
+            (∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n))
+                (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+                PDEWeak.InteriorData Ω u f α β K m M L U → ContDiffOn ℝ 2 u ↑Ω) ∧
+              (∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n))
+                  (s : Set (PshLines.FirstPass.ComplexModel n)),
+                  IsCompact (closure s) →
+                    closure s ⊆ ↑Ω →
+                      ∃ C,
+                        0 < C ∧
+                          ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+                            PDEWeak.InteriorData Ω u f α β K m M L U → PDEWeak.C2BetaBound u s β C) ∧
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    ∃ C,
+                      0 < C ∧
+                        ∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n))
+                          (s : Set (PshLines.FirstPass.ComplexModel n)),
+                          (∀ p ∈ s, Metric.ball p δ ⊆ ↑Ω) →
+                            ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+                              PDEWeak.InteriorData Ω u f α β K m M L U → PDEWeak.C2BetaBound u s β C
+def PDEWeak.LLZCalabi : ℕ → Prop :=
+fun n =>
+  ∃ C,
+    1 ≤ C ∧
+      ∃ N,
+        ∀ (M b : ℝ),
+          1 ≤ M →
+            ∀ (v : PshLines.FirstPass.ComplexModel n → ℝ),
+              ContDiff ℝ (↑⊤) v →
+                (∀ x ∈ Metric.ball 0 (1 / 4),
+                    (PshLines.FirstPass.MongeAmpere.complexHessian v x).PosDef ∧
+                      (PshLines.FirstPass.MongeAmpere.complexHessian v x).det.re = b) →
+                  (∀ x ∈ Metric.closedBall 0 (1 / 8),
+                      (PshLines.FirstPass.MongeAmpere.complexHessian v x).trace.re ≤ M ∧
+                        (PshLines.FirstPass.MongeAmpere.complexHessian v x)⁻¹.trace.re ≤ M) →
+                    (∀ x ∈ Metric.closedBall 0 (1 / 16),
+                        |Laplacian.laplacian v x - Laplacian.laplacian v 0| ≤ C * M ^ N * ‖x‖) ∧
+                      |Laplacian.laplacian v 0| ≤ C * M ^ N
+def PDEWeak.LLZApproximation : {n : ℕ} → PshLines.FirstPass.ComplexModel n → ℝ → Prop :=
+fun {n} o β =>
+  ∀ (η : ℝ),
+    1 - β / (↑n * (2 + β) - 1) < η →
+      η < 1 →
+        ∀ (D m M L U : ℝ),
+          0 < D →
+            0 < m →
+              0 ≤ L →
+                0 ≤ U →
+                  ∃ K R,
+                    1 ≤ K ∧
+                      0 < R ∧
+                        ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+                          PDEWeak.BTSolution { carrier := Metric.ball o (3 / 2), is_open' := ⋯ } u f →
+                            (∀ x ∈ Metric.ball o (3 / 2), |u x| + ‖fderiv ℝ u x‖ ≤ U) →
+                              InteriorCMA.GradientBound u (Metric.ball o (3 / 2)) η D →
+                                (∀ z ∈ Metric.ball o (3 / 2), m ≤ f z ∧ f z ≤ M) →
+                                  (∀ x ∈ Metric.ball o (3 / 2),
+                                      ∀ y ∈ Metric.ball o (3 / 2), |f x - f y| ≤ L * dist y x ^ β) →
+                                    ∀ p ∈ Metric.ball o (9 / 8),
+                                      ∀ (r : ℝ),
+                                        0 < r →
+                                          r ≤ R →
+                                            ∃ v c L,
+                                              ContDiff ℝ (↑⊤) v ∧
+                                                (∀ x ∈ Metric.closedBall 0 (1 / 16),
+                                                    |InteriorCMA.zoom p r u x - v x| ≤ K * r ^ β) ∧
+                                                  (∀ x ∈ Metric.closedBall 0 (1 / 16),
+                                                      |v x - (c + L x)| ≤ K * r ^ (-(β / 64))) ∧
+                                                    (∀ x ∈ Metric.closedBall 0 (1 / 16),
+                                                        |Laplacian.laplacian v x - Laplacian.laplacian v 0| ≤
+                                                          K * r ^ (-(β / 64)) * ‖x‖) ∧
+                                                      |Laplacian.laplacian v 0| ≤ K * r ^ (-(β / 64))
+PDEWeak.llz_calabi {n : ℕ} (hn : 0 < n) : PDEWeak.LLZCalabi n
+PDEWeak.llz_approximation {n : ℕ} {β : ℝ} (o : PshLines.FirstPass.ComplexModel n) (hn : 2 ≤ n) (hβ : 0 < β)
+  (hβ1 : β < 1) : PDEWeak.LLZApproximation o β
+PDEWeak.li_li_zhang_interior {n : ℕ} {β : ℝ} (o : PshLines.FirstPass.ComplexModel n) (hn : 0 < n) (hβ : 0 < β)
+  (hβ1 : β < 1) : PDEWeak.LiLiZhangInterior o β
+PDEWeak.li_li_zhang_domain {n : ℕ} {α β : ℝ} (hn : 0 < n) (hα : 1 - β / (↑n * (2 + β) - 1) < α) (hα1 : α < 1)
+  (hβ : 0 < β) (hβ1 : β < 1) : PDEWeak.DomainEstimate n α β
+PDEWeak.li_li_zhang_theorem_1_2 {n : ℕ} {α β K m L U δ : ℝ} (hn : 0 < n) (hα : 0 < α) (hα1 : α < 1)
+  (hβ : 1 - α / (↑n * (2 + α) - 1) < β) (hβ1 : β < 1) (hK : 0 ≤ K) (hm : 0 < m) (M : ℝ) (hL : 0 ≤ L) (hU : 0 ≤ U)
+  (hδ : 0 < δ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)) (s : Set (PshLines.FirstPass.ComplexModel n)),
+        (∀ p ∈ s, Metric.ball p δ ⊆ ↑Ω) →
+          ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+            PDEWeak.BTSolution Ω u f →
+              (∀ z ∈ Ω, |u z| + ‖fderiv ℝ u z‖ ≤ U) →
+                InteriorCMA.GradientBound u (↑Ω) β K →
+                  (∀ z ∈ Ω, m ≤ f z ∧ f z ≤ M) →
+                    (∀ x ∈ Ω, ∀ y ∈ Ω, |f x - f y| ≤ L * dist y x ^ α) →
+                      ContDiffOn ℝ 2 u ↑Ω ∧ PDEWeak.C2BetaBound u s α C
+PDEWeak.interior_c2beta_from_BT {n : ℕ} {α β K m L U : ℝ} (o : PshLines.FirstPass.ComplexModel n) (hn : 2 ≤ n)
+  (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hβ : 0 < β) (hβ1 : β < 1) (hK : 0 ≤ K) (hm : 0 < m) (M : ℝ) (hL : 0 ≤ L)
+  (hU : 0 ≤ U) :
+  ∃ C,
+    0 < C ∧
+      ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PDEWeak.BTSolution (PDEWeak.interiorBall o) u f →
+          (∀ z ∈ Metric.ball o 2, |u z| + ‖fderiv ℝ u z‖ ≤ U) →
+            InteriorCMA.GradientBound u (Metric.ball o 2) α K →
+              (∀ z ∈ Metric.ball o 2, m ≤ f z ∧ f z ≤ M) →
+                (∀ x ∈ Metric.ball o 2, ∀ y ∈ Metric.ball o 2, |f x - f y| ≤ L * dist y x ^ β) →
+                  PDEWeak.C2BetaBound u (Metric.ball o 1) β C
+PDEWeak.interior_c2beta_domain {n : ℕ} {α β : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hβ : 0 < β)
+  (hβ1 : β < 1) : PDEWeak.DomainEstimate n α β
+'PDEWeak.locally_bounded_psh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.local_measure_iff_top_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_top_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.ball_margin_iff_frontier_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_boundary_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PDEWeak.local_measure_iff_top_measure {n : ℕ} {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} (hp : PshLines.FirstPass.MongeAmpere.IsLocallyBoundedPshOn Ω u) :
+  PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f) ↔
+    KEBall.BedfordTaylor.topMeasure hp = PDEWeak.determinantMeasure Ω f
+PDEWeak.li_li_zhang_top_measure {n : ℕ} {α β m U M δ : ℝ} (hn : 0 < n) (hα : 0 < α) (hα1 : α < 1)
+  (hβ : 1 - α / (↑n * (2 + α) - 1) < β) (hβ1 : β < 1) (hU : 0 ≤ U) (hM : 0 ≤ M) (hm : 0 < m) (hδ : 0 < δ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)) (s : Set (PshLines.FirstPass.ComplexModel n)),
+        (∀ p ∈ s, Metric.ball p δ ⊆ ↑Ω) →
+          ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ) (hu : ContDiffOn ℝ 1 u ↑Ω)
+            (hp : PshLines.PlurisubharmonicOn (fun z => ↑(u z)) ↑Ω),
+            KEBall.BedfordTaylor.topMeasure ⋯ = PDEWeak.determinantMeasure Ω f →
+              PDEWeak.c1HolderNorm u (↑Ω) β ≤ ENNReal.ofReal U →
+                PDEWeak.c0HolderNorm f (↑Ω) α ≤ ENNReal.ofReal M →
+                  (∀ z ∈ Ω, m ≤ f z) → ContDiffOn ℝ 2 u ↑Ω ∧ PDEWeak.c2HolderNorm u s α ≤ ENNReal.ofReal C
+PDEWeak.ball_margin_iff_frontier_distance {n : ℕ} {δ : ℝ}
+  {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)} {s : Set (PshLines.FirstPass.ComplexModel n)}
+  (hδ : 0 < δ) : (∀ p ∈ s, Metric.ball p δ ⊆ ↑Ω) ↔ s ⊆ ↑Ω ∧ ENNReal.ofReal δ ≤ ⨅ p, Metric.infEDist (↑p) (frontier ↑Ω)
+PDEWeak.li_li_zhang_boundary_distance {n : ℕ} {α β m U M δ : ℝ} (hn : 0 < n) (hα : 0 < α) (hα1 : α < 1)
+  (hβ : 1 - α / (↑n * (2 + α) - 1) < β) (hβ1 : β < 1) (hU : 0 ≤ U) (hM : 0 ≤ M) (hm : 0 < m) (hδ : 0 < δ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)),
+        ∀ s ⊆ ↑Ω,
+          ENNReal.ofReal δ ≤ ⨅ p, Metric.infEDist (↑p) (frontier ↑Ω) →
+            ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ) (hu : ContDiffOn ℝ 1 u ↑Ω)
+              (hp : PshLines.PlurisubharmonicOn (fun z => ↑(u z)) ↑Ω),
+              KEBall.BedfordTaylor.topMeasure ⋯ = PDEWeak.determinantMeasure Ω f →
+                PDEWeak.c1HolderNorm u (↑Ω) β ≤ ENNReal.ofReal U →
+                  PDEWeak.c0HolderNorm f (↑Ω) α ≤ ENNReal.ofReal M →
+                    (∀ z ∈ Ω, m ≤ f z) → ContDiffOn ℝ 2 u ↑Ω ∧ PDEWeak.c2HolderNorm u s α ≤ ENNReal.ofReal C
+'PDEWeak.BTSolution.classical_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.C2BetaBound.full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.InteriorData.of_full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_on_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_c2beta_full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.DomainEstimate.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.li_li_zhang_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.smooth_at_of_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_smooth_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PDEWeak.determinantMeasure : {n : ℕ} →
+  TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n) →
+    (PshLines.FirstPass.ComplexModel n → ℝ) → MeasureTheory.Measure (PshLines.FirstPass.ComplexModel n) :=
+fun {n} Ω f => (MeasureTheory.volume.restrict ↑Ω).withDensity fun z => ENNReal.ofReal (↑n.factorial / Real.pi ^ n * f z)
+def PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure : {n : ℕ} →
+  TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n) →
+    (PshLines.FirstPass.ComplexModel n → ℝ) → MeasureTheory.Measure (PshLines.FirstPass.ComplexModel n) → Prop :=
+fun {n} Ω u μ =>
+  PshLines.FirstPass.MongeAmpere.IsLocallyBoundedPshOn Ω u ∧
+    μ (↑Ω)ᶜ = 0 ∧
+      (∀ (K : Set (PshLines.FirstPass.ComplexModel n)), IsCompact K → K ⊆ ↑Ω → μ K < ⊤) ∧
+        ∀ (U : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)),
+          PshLines.FirstPass.MongeAmpere.RelativelyCompactIn U Ω →
+            (∃ f, PshLines.FirstPass.MongeAmpere.IsDecreasingApproximation U u f) ∧
+              ∀ (f : ℕ → PshLines.FirstPass.ComplexModel n → ℝ)
+                (hf : PshLines.FirstPass.MongeAmpere.IsDecreasingApproximation U u f),
+                PshLines.FirstPass.MongeAmpere.WeaklyTendsTo U f ⋯ μ
+structure InteriorCMA.GradientBound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (u : E → ℝ)
+  (S : Set E) (α K : ℝ) : Prop
+number of parameters: 7
+fields:
+  InteriorCMA.GradientBound.diff : ∀ z ∈ S, DifferentiableAt ℝ u z
+  InteriorCMA.GradientBound.holder : ∀ x ∈ S, ∀ y ∈ S, ‖fderiv ℝ u y - fderiv ℝ u x‖ ≤ K * dist y x ^ α
+constructor:
+  InteriorCMA.GradientBound.mk.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {u : E → ℝ} {S : Set E}
+    {α K : ℝ} (diff : ∀ z ∈ S, DifferentiableAt ℝ u z)
+    (holder : ∀ x ∈ S, ∀ y ∈ S, ‖fderiv ℝ u y - fderiv ℝ u x‖ ≤ K * dist y x ^ α) : InteriorCMA.GradientBound u S α K
+def PDEWeak.supNormOn.{u_1, u_2} : {E : Type u_1} →
+  {F : Type u_2} → [NormedAddCommGroup F] → (E → F) → Set E → ENNReal :=
+fun {E} {F} [NormedAddCommGroup F] g s => ⨆ x, ‖g ↑x‖ₑ
+def PDEWeak.holderSeminormOn.{u_1, u_2} : {E : Type u_1} →
+  {F : Type u_2} → [NormedAddCommGroup E] → [NormedAddCommGroup F] → (E → F) → Set E → ℝ → ENNReal :=
+fun {E} {F} [NormedAddCommGroup E] [NormedAddCommGroup F] g s α => eHolderNorm α.toNNReal (s.domRestrict g)
+def PDEWeak.c0HolderNorm.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → Set E → ℝ → ENNReal :=
+fun {E} [NormedAddCommGroup E] f s β => PDEWeak.supNormOn f s + PDEWeak.holderSeminormOn f s β
+def PDEWeak.c1HolderNorm.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → ℝ) → Set E → ℝ → ENNReal :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] u s α =>
+  PDEWeak.supNormOn u s + PDEWeak.supNormOn (fderiv ℝ u) s + PDEWeak.holderSeminormOn (fderiv ℝ u) s α
+def PDEWeak.c2HolderNorm.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → ℝ) → Set E → ℝ → ENNReal :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] u s β =>
+  PDEWeak.supNormOn u s + PDEWeak.supNormOn (fderiv ℝ u) s + PDEWeak.supNormOn (fderiv ℝ (fderiv ℝ u)) s +
+    PDEWeak.holderSeminormOn (fderiv ℝ (fderiv ℝ u)) s β
+PDEWeak.li_li_zhang_full_norm {n : ℕ} {α β m U M δ : ℝ} (hn : 0 < n) (hα : 0 < α) (hα1 : α < 1)
+  (hβ : 1 - α / (↑n * (2 + α) - 1) < β) (hβ1 : β < 1) (hU : 0 ≤ U) (hM : 0 ≤ M) (hm : 0 < m) (hδ : 0 < δ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)) (s : Set (PshLines.FirstPass.ComplexModel n)),
+        (∀ p ∈ s, Metric.ball p δ ⊆ ↑Ω) →
+          ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+            PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f) →
+              ContDiffOn ℝ 1 u ↑Ω →
+                PDEWeak.c1HolderNorm u (↑Ω) β ≤ ENNReal.ofReal U →
+                  PDEWeak.c0HolderNorm f (↑Ω) α ≤ ENNReal.ofReal M →
+                    (∀ z ∈ Ω, m ≤ f z) → ContDiffOn ℝ 2 u ↑Ω ∧ PDEWeak.c2HolderNorm u s α ≤ ENNReal.ofReal C
+PDEWeak.li_li_zhang_on_compact {n : ℕ} {α β m U M : ℝ} (hn : 0 < n) (hα : 0 < α) (hα1 : α < 1)
+  (hβ : 1 - α / (↑n * (2 + α) - 1) < β) (hβ1 : β < 1) (hU : 0 ≤ U) (hM : 0 ≤ M) (hm : 0 < m)
+  (Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)) (s : Set (PshLines.FirstPass.ComplexModel n))
+  (hc : IsCompact (closure s)) (hs : closure s ⊆ ↑Ω) :
+  ∃ C,
+    0 < C ∧
+      ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f) →
+          ContDiffOn ℝ 1 u ↑Ω →
+            PDEWeak.c1HolderNorm u (↑Ω) β ≤ ENNReal.ofReal U →
+              PDEWeak.c0HolderNorm f (↑Ω) α ≤ ENNReal.ofReal M →
+                (∀ z ∈ Ω, m ≤ f z) → ContDiffOn ℝ 2 u ↑Ω ∧ PDEWeak.c2HolderNorm u s α ≤ ENNReal.ofReal C
+PDEWeak.li_li_zhang_local {n : ℕ} {α β : ℝ} {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} (hn : 0 < n) (hα : 0 < α) (hα1 : α < 1)
+  (hβ : 1 - α / (↑n * (2 + α) - 1) < β) (hβ1 : β < 1)
+  (he : PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f))
+  (hu : ContDiffOn ℝ 1 u ↑Ω) (hpos : ∀ z ∈ Ω, 0 < f z)
+  (hg : ∀ x ∈ Ω, ∃ K, ∃ s ∈ nhds x, HolderOnWith K β.toNNReal (fderiv ℝ u) s)
+  (hf : ∀ x ∈ Ω, ∃ L, ∃ t ∈ nhds x, HolderOnWith L α.toNNReal f t) (x : PshLines.FirstPass.ComplexModel n) :
+  x ∈ Ω → ∃ r C, 0 < r ∧ 0 < C ∧ Metric.ball x r ⊆ ↑Ω ∧ PDEWeak.C2BetaBound u (Metric.ball x r) α C
+PDEWeak.interior_c2beta_full_norm {n : ℕ} {α β m U M : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hβ : 0 < β)
+  (hβ1 : β < 1) (hU : 0 ≤ U) (hM : 0 ≤ M) (hm : 0 < m) :
+  ∃ C,
+    0 < C ∧
+      ∀ (o : PshLines.FirstPass.ComplexModel n) (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure (PDEWeak.interiorBall o) u
+            (PDEWeak.determinantMeasure (PDEWeak.interiorBall o) f) →
+          ContDiffOn ℝ 1 u (Metric.ball o 2) →
+            PDEWeak.c1HolderNorm u (Metric.ball o 2) α ≤ ENNReal.ofReal U →
+              PDEWeak.c0HolderNorm f (Metric.ball o 2) β ≤ ENNReal.ofReal M →
+                m ≤ ⨅ z, f ↑z →
+                  ContDiffOn ℝ 2 u (Metric.ball o 1) ∧ PDEWeak.c2HolderNorm u (Metric.ball o 1) β ≤ ENNReal.ofReal C
+PDEWeak.interior_smooth_local {n : ℕ} {α : ℝ} {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1)
+  (he : PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f))
+  (hu : ContDiffOn ℝ 1 u ↑Ω) (hg : ∀ x ∈ Ω, ∃ K, ∃ s ∈ nhds x, HolderOnWith K α.toNNReal (fderiv ℝ u) s)
+  (hf : ContDiffOn ℝ (↑⊤) f ↑Ω) (hpos : ∀ z ∈ Ω, 0 < f z) : ContDiffOn ℝ (↑⊤) u ↑Ω
+PDEWeak.interior_smooth {n : ℕ} {α : ℝ} {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1)
+  (he : PshLines.FirstPass.MongeAmpere.IsLocalBedfordTaylorMeasure Ω u (PDEWeak.determinantMeasure Ω f))
+  (hu : ContDiffOn ℝ 1 u ↑Ω) (hg : ∃ K, HolderOnWith K α.toNNReal (fderiv ℝ u) ↑Ω) (hf : ContDiffOn ℝ (↑⊤) f ↑Ω)
+  (hpos : ∀ z ∈ Ω, 0 < f z) : ContDiffOn ℝ (↑⊤) u ↑Ω
+'PDEWeak.interior_c11_theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.mixed_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.rough_green_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.proposition_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.proposition_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.rough_interior_W2p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.Rough.MatrixApproximation.ellipticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.fundamental_normalized_matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.fundamental_laplacian_matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.annularKernelEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughModel.logarithmic_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_c11_full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.btSolution_iff_determinant_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.rough_laplacian_harnack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.rough_real_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_rough_sobolev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.mixed_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.fundamental_solution_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.Represents.fundamental_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.Represents.harmonic_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.BoundedHessian.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.fundamental_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughNewton.fundamental_principal_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.Rough.MatrixApproximation.linearization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.Rough.MatrixApproximation.weak_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughModel.solution_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughMixed.Subsolution.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughMixed.bounded_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughMixed.ellipsoid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughMixed.radial_integrable_of_green_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.mixed_with_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughMixed.of_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughMixed.average_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.representative_closed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.unitBallConstantDependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughContact.proposition_4_1_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.Rough.MatrixApproximation.source_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.Rough.MatrixApproximation.uncorrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.rough_real_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughSobolev.LocalW2p.actual_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.RoughSobolev.LocalW2p.complex_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.rough_classical_ellipticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.BTSolution.rough_hessian_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.interior_c11_with_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PDEWeak.HasDeterminantDensity : {n : ℕ} →
+  {Ω : TopologicalSpace.Opens (PshLines.FirstPass.ComplexModel n)} →
+    {u : PshLines.FirstPass.ComplexModel n → ℝ} →
+      PshLines.FirstPass.MongeAmpere.IsLocallyBoundedPshOn Ω u → (PshLines.FirstPass.ComplexModel n → ℝ) → Prop :=
+fun {n} {Ω} {u} hp f =>
+  ∀ (s : Set (PshLines.FirstPass.ComplexModel n)),
+    MeasurableSet s →
+      ↑((KEBall.BedfordTaylor.topMeasure hp) s) =
+        ↑(↑n.factorial / Real.pi ^ n *
+            ∫ (z : PshLines.FirstPass.ComplexModel n) in s, f z ∂MeasureTheory.volume.restrict ↑Ω)
+def InteriorCMA.root : {n : ℕ} → (PshLines.FirstPass.ComplexModel n → ℝ) → PshLines.FirstPass.ComplexModel n → ℝ :=
+fun {n} f x => f x ^ (↑n)⁻¹
+def InteriorCMA.Density.Lower.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] → [inst_3 : MeasurableSpace E] → [BorelSpace E] → E → (E → ℝ) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] o g
+    L =>
+  ∀ (p : E → ℝ),
+    ContDiff ℝ (↑⊤) p →
+      tsupport p ⊆ Metric.ball o 2 →
+        (∀ (z : E), 0 ≤ p z) →
+          -L * ∫ (z : E) in Metric.ball o 2, p z ≤ ∫ (z : E) in Metric.ball o 2, g z * Laplacian.laplacian p z
+def InteriorCMA.LaplacianDensity : {n : ℕ} →
+  PshLines.FirstPass.ComplexModel n → ℝ → (PshLines.FirstPass.ComplexModel n → ℝ) → ℝ → Prop :=
+fun {n} o r u B =>
+  ∃ w,
+    MeasureTheory.MemLp w ⊤ (MeasureTheory.volume.restrict (Metric.ball o r)) ∧
+      (∀ᵐ (x : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o r), 0 ≤ w x ∧ w x ≤ B) ∧
+        ∀ (f : PshLines.FirstPass.ComplexModel n → ℝ),
+          ContDiff ℝ 2 f →
+            Function.support f ⊆ Metric.ball o r →
+              ∫ (x : PshLines.FirstPass.ComplexModel n), u x * Laplacian.laplacian f x =
+                ∫ (x : PshLines.FirstPass.ComplexModel n) in Metric.ball o r, f x * w x
+def PDEWeak.RoughNewton.BoundedHessian : {n : ℕ} →
+  PshLines.FirstPass.ComplexModel n → (PshLines.FirstPass.ComplexModel n → ℝ) → ℝ → Prop :=
+fun {n} o F A =>
+  ∀ (a b : PshLines.FirstPass.ComplexModel n),
+    ‖a‖ = 1 →
+      ‖b‖ = 1 →
+        ∃ G,
+          PDEWeak.RoughPoisson.Entry o 1 F a b G ∧
+            MeasureTheory.MemLp G ⊤ (MeasureTheory.volume.restrict (Metric.ball o 1)) ∧
+              ∀ᵐ (x : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 1), |G x| ≤ A
+structure PDEWeak.RoughPoisson.W2p {n : ℕ} (o : PshLines.FirstPass.ComplexModel n) (r : ℝ)
+  (u : PshLines.FirstPass.ComplexModel n → ℝ) (p : ENNReal) : Prop
+number of parameters: 5
+fields:
+  PDEWeak.RoughPoisson.W2p.regular : ContDiffOn ℝ 1 u (Metric.ball o r)
+  PDEWeak.RoughPoisson.W2p.zero : MeasureTheory.MemLp u p (MeasureTheory.volume.restrict (Metric.ball o r))
+  PDEWeak.RoughPoisson.W2p.one : MeasureTheory.MemLp (fderiv ℝ u) p (MeasureTheory.volume.restrict (Metric.ball o r))
+  PDEWeak.RoughPoisson.W2p.first : ∀ (a : PshLines.FirstPass.ComplexModel n)
+      (φ : PshLines.FirstPass.ComplexModel n → ℝ),
+      ContDiff ℝ (↑⊤) φ →
+        tsupport φ ⊆ Metric.ball o r →
+          ∫ (x : PshLines.FirstPass.ComplexModel n) in Metric.ball o r, φ x * (fderiv ℝ u x) a =
+            -∫ (x : PshLines.FirstPass.ComplexModel n) in Metric.ball o r, (fderiv ℝ φ x) a * u x
+  PDEWeak.RoughPoisson.W2p.second : PDEWeak.RoughPoisson.HessianLp o r u p
+constructor:
+  PDEWeak.RoughPoisson.W2p.mk {n : ℕ} {o : PshLines.FirstPass.ComplexModel n} {r : ℝ}
+    {u : PshLines.FirstPass.ComplexModel n → ℝ} {p : ENNReal} (regular : ContDiffOn ℝ 1 u (Metric.ball o r))
+    (zero : MeasureTheory.MemLp u p (MeasureTheory.volume.restrict (Metric.ball o r)))
+    (one : MeasureTheory.MemLp (fderiv ℝ u) p (MeasureTheory.volume.restrict (Metric.ball o r)))
+    (first :
+      ∀ (a : PshLines.FirstPass.ComplexModel n) (φ : PshLines.FirstPass.ComplexModel n → ℝ),
+        ContDiff ℝ (↑⊤) φ →
+          tsupport φ ⊆ Metric.ball o r →
+            ∫ (x : PshLines.FirstPass.ComplexModel n) in Metric.ball o r, φ x * (fderiv ℝ u x) a =
+              -∫ (x : PshLines.FirstPass.ComplexModel n) in Metric.ball o r, (fderiv ℝ φ x) a * u x)
+    (second : PDEWeak.RoughPoisson.HessianLp o r u p) : PDEWeak.RoughPoisson.W2p o r u p
+PDEWeak.interior_c11_theorem_1_2 {n : ℕ} {α m L U : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hU : 0 ≤ U)
+  (hm : 0 < m) (hL : 0 ≤ L) (M : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (o : PshLines.FirstPass.ComplexModel n) (u f : PshLines.FirstPass.ComplexModel n → ℝ)
+        (hu : ContDiffOn ℝ 1 u (Metric.ball o 2))
+        (hp : PshLines.PlurisubharmonicOn (fun z => ↑(u z)) (Metric.ball o 2)),
+        PDEWeak.c1HolderNorm u (Metric.ball o 2) α ≤ ENNReal.ofReal U →
+          PDEWeak.HasDeterminantDensity ⋯ f →
+            MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume →
+              (∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                  m ≤ InteriorCMA.root f z) →
+                InteriorCMA.Density.Lower o (InteriorCMA.root f) L →
+                  ⨍ (z : PshLines.FirstPass.ComplexModel n) in Metric.ball o 2, InteriorCMA.root f z ≤ M →
+                    ContDiffOn ℝ 1 u (Metric.ball o 1) ∧ PDEWeak.c1HolderNorm u (Metric.ball o 1) 1 ≤ ENNReal.ofReal C
+PDEWeak.interior_c11_full_norm {n : ℕ} {α m L U : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hU : 0 ≤ U)
+  (hm : 0 < m) (hL : 0 ≤ L) (M : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (o : PshLines.FirstPass.ComplexModel n) (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PDEWeak.BTSolution (PDEWeak.interiorBall o) u f →
+          ContDiffOn ℝ 1 u (Metric.ball o 2) →
+            PDEWeak.c1HolderNorm u (Metric.ball o 2) α ≤ ENNReal.ofReal U →
+              MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume →
+                (∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                    m ≤ InteriorCMA.root f z) →
+                  InteriorCMA.Density.Lower o (InteriorCMA.root f) L →
+                    ⨍ (z : PshLines.FirstPass.ComplexModel n) in Metric.ball o 2, InteriorCMA.root f z ≤ M →
+                      ContDiffOn ℝ 1 u (Metric.ball o 1) ∧ PDEWeak.c1HolderNorm u (Metric.ball o 1) 1 ≤ ENNReal.ofReal C
+PDEWeak.RoughContact.proposition_4_3 {n : ℕ} {m L α : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (K : ℝ)
+  (hm : 0 < m) (hL : 0 ≤ L) (M : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (o : PshLines.FirstPass.ComplexModel n) (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PDEWeak.BTSolution (PDEWeak.interiorBall o) u f →
+          InteriorCMA.GradientBound u (Metric.ball o 2) α K →
+            MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume →
+              (∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                  m ≤ InteriorCMA.root f z) →
+                InteriorCMA.Density.Lower o (InteriorCMA.root f) L →
+                  ⨍ (z : PshLines.FirstPass.ComplexModel n) in Metric.ball o 2, InteriorCMA.root f z ≤ M →
+                    (∀ (t : ℝ),
+                        0 < t →
+                          t ≤ 1 / 2 →
+                            ∀ x ∈ Metric.ball o 1,
+                              0 ≤ InteriorCMA.error u (InteriorCMA.green u) t x ∧
+                                InteriorCMA.error u (InteriorCMA.green u) t x ≤ C * t ^ 2) ∧
+                      InteriorCMA.LaplacianDensity o 1 u (8 * (↑n + 1) * C)
+PDEWeak.BTSolution.rough_interior_W2p {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} {α K m L r : ℝ} (hs : PDEWeak.BTSolution (PDEWeak.interiorBall o) u f)
+  (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hK : 0 < K) (hm : 0 < m) (hL : 0 ≤ L)
+  (grad : InteriorCMA.GradientBound u (Metric.ball o 2) α K)
+  (hf : MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume)
+  (hfloor :
+    ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+      m ≤ InteriorCMA.root f z)
+  (hl : InteriorCMA.Density.Lower o (InteriorCMA.root f) L) (hr : 0 < r) (hr' : r < 2) (p : ENNReal) (hp : 1 ≤ p)
+  (hp' : p ≠ ⊤) : PDEWeak.RoughPoisson.W2p o r u p
+PDEWeak.rough_real_hessian {n : ℕ} {α K m L U : ℝ} (o : PshLines.FirstPass.ComplexModel n) (hn : 2 ≤ n)
+  (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hK : 0 < K) (hm : 0 < m) (hL : 0 ≤ L) (hU : 0 ≤ U) (M : ℝ) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PDEWeak.BTSolution (PDEWeak.interiorBall o) u f →
+          (∀ z ∈ Metric.ball o 2, |u z| ≤ U) →
+            InteriorCMA.GradientBound u (Metric.ball o 2) α K →
+              MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume →
+                (∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                    m ≤ InteriorCMA.root f z) →
+                  InteriorCMA.Density.Lower o (InteriorCMA.root f) L →
+                    ⨍ (z : PshLines.FirstPass.ComplexModel n) in Metric.ball o 2, InteriorCMA.root f z ≤ M →
+                      PDEWeak.RoughNewton.BoundedHessian o u C
+PDEWeak.BTSolution.mixed_distribution {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f φ : PshLines.FirstPass.ComplexModel n → ℝ} {M : InteriorCMA.Herm n}
+  (h : PDEWeak.BTSolution (PDEWeak.interiorBall o) u f) (hn : 2 ≤ n) (hd : ContinuousOn u (Metric.ball o 2))
+  (hf : MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume) (hM : Matrix.PosDef M)
+  (hdet : Matrix.det M = 1) (hφ : ContDiff ℝ (↑⊤) φ) (hs : tsupport φ ⊆ Metric.ball o 2)
+  (hnn : ∀ (x : PshLines.FirstPass.ComplexModel n), 0 ≤ φ x) :
+  ↑n * ∫ (z : PshLines.FirstPass.ComplexModel n), InteriorCMA.root f z * φ z ≤
+    ∫ (z : PshLines.FirstPass.ComplexModel n), u z * (M * PshLines.FirstPass.MongeAmpere.complexHessian φ z).trace.re
+PDEWeak.interior_rough_sobolev {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} {α m L U : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1)
+  (hU : 0 ≤ U) (hm : 0 < m) (hL : 0 ≤ L) (hs : PDEWeak.BTSolution (PDEWeak.interiorBall o) u f)
+  (hu : ContDiffOn ℝ 1 u (Metric.ball o 2)) (hsize : PDEWeak.c1HolderNorm u (Metric.ball o 2) α ≤ ENNReal.ofReal U)
+  (hf : MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume)
+  (hfloor :
+    ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+      m ≤ InteriorCMA.root f z)
+  (hl : InteriorCMA.Density.Lower o (InteriorCMA.root f) L) (p : ENNReal) :
+  PDEWeak.RoughSobolev.LocalW2p (Metric.ball o 2) u p
+PDEWeak.RoughModel.logarithmic_example :
+  PDEWeak.HasDeterminantDensity ⋯ PDEWeak.RoughModel.density ∧
+    MeasureTheory.IntegrableOn PDEWeak.RoughModel.density (Metric.ball 0 2) MeasureTheory.volume ∧
+      (∀ z ∈ Metric.ball 0 2, InteriorCMA.root PDEWeak.RoughModel.density z ∈ Set.Icc 1 3) ∧
+        InteriorCMA.Density.Lower 0 (InteriorCMA.root PDEWeak.RoughModel.density) 0 ∧
+          ⨍ (z : PDEWeak.RoughModel.Space) in Metric.ball 0 2, InteriorCMA.root PDEWeak.RoughModel.density z ≤ 3 ∧
+            (∃ C,
+                0 < C ∧
+                  ContDiffOn ℝ 1 PDEWeak.RoughModel.solution (Metric.ball 0 1) ∧
+                    PDEWeak.c1HolderNorm PDEWeak.RoughModel.solution (Metric.ball 0 1) 1 ≤ ENNReal.ofReal C) ∧
+              ∀ (β r : ℝ),
+                0 < β →
+                  0 < r →
+                    (∀ (G : PDEWeak.RoughModel.Space → ℝ),
+                        G =ᵐ[MeasureTheory.volume.restrict (Metric.ball 0 r)] PDEWeak.RoughModel.density →
+                          PDEWeak.holderSeminormOn G (Metric.ball 0 r) β = ⊤) ∧
+                      (∀ (G : PDEWeak.RoughModel.Space → ℝ),
+                          G =ᵐ[MeasureTheory.volume.restrict (Metric.ball 0 r)]
+                              InteriorCMA.root PDEWeak.RoughModel.density →
+                            PDEWeak.holderSeminormOn G (Metric.ball 0 r) β = ⊤) ∧
+                        PDEWeak.c2HolderNorm PDEWeak.RoughModel.solution (Metric.ball 0 r) β = ⊤
+PDEWeak.BTSolution.mixed_with_integrability {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f g : PshLines.FirstPass.ComplexModel n → ℝ} (h : PDEWeak.BTSolution (PDEWeak.interiorBall o) u f) (hn : 2 ≤ n)
+  (hd : ContDiffOn ℝ 1 u (Metric.ball o 2))
+  (hi : MeasureTheory.IntegrableOn (InteriorCMA.root f) (Metric.ball o 2) MeasureTheory.volume)
+  (he : InteriorCMA.root f =ᵐ[MeasureTheory.volume.restrict (Metric.ball o 2)] g) :
+  PDEWeak.MixedEstimate o u g ∧
+    ∀ (t : ℝ),
+      0 < t →
+        ∀ (z : PshLines.FirstPass.ComplexModel n),
+          Metric.closedBall z t ⊆ Metric.ball o 2 →
+            MeasureTheory.IntegrableOn (fun s => s * InteriorCMA.ballMean g s z) (Set.Ioo 0 t) MeasureTheory.volume
+PDEWeak.RoughContact.unitBallConstantDependence {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} {m L K θ α t : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1)
+  (hm : 0 < m) (hL : 0 ≤ L) (hθ : 0 < θ) (hθ' : θ < 1) (hs : PDEWeak.BTSolution (PDEWeak.interiorBall o) u f)
+  (grad : InteriorCMA.GradientBound u (Metric.ball o 2) α K)
+  (hf : MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume)
+  (hflo :
+    ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+      m ≤ InteriorCMA.root f z)
+  (hl : InteriorCMA.Density.Lower o (InteriorCMA.root f) L) (ht : 0 < t) (ht' : t ≤ 1 / 2) :
+  have G := sSup (InteriorCMA.Density.representative o (InteriorCMA.root f) L '' Metric.ball o 1);
+  InteriorCMA.error u (InteriorCMA.green u) t o ≤
+    θ * sSup (InteriorCMA.error u (InteriorCMA.green u) t '' Metric.ball o 1) +
+      max 1 (↑n * K) ^ (2 * (↑n - 1) ^ 2 / (2 - ↑n * (1 - α))) *
+          PDEWeak.RoughContact.cost n (1 - α) m G (PDEWeak.Rough.correction n L) 1 (min 1 (m ^ n)) θ *
+        t ^ 2
+PDEWeak.Rough.MatrixApproximation.uncorrected {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f g : PshLines.FirstPass.ComplexModel n → ℝ} {B t m L : ℝ}
+  {U : PshLines.FirstPass.ComplexModel n → InteriorCMA.Herm n} [NeZero n]
+  (h : PDEWeak.Rough.MatrixApproximation o u f B U) (hc : Continuous u) (hu : ContDiffOn ℝ 1 u (Metric.ball o 2))
+  (hm : 0 < m) (data : InteriorCMA.Density.Data o g m L)
+  (he :
+    ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+      InteriorCMA.Density.representative o g L z ^ n = f z)
+  (mix : PDEWeak.MixedEstimate o u (InteriorCMA.Density.representative o g L)) (ht : 0 < t) (ht' : t ≤ 1 / 8)
+  (hw : PDEWeak.RoughPoisson.W2p o (13 / 8) (InteriorCMA.Annuli.normalized u t) 2) {ψ : KEBall.E n → ℝ}
+  (hψ : ContDiff ℝ (↑⊤) ψ) (hs : HasCompactSupport ψ)
+  (hi : tsupport ψ ⊆ Metric.ball ((KEBall.complexCoordinates n).symm o) (3 / 2)) (hnn : ∀ (x : KEBall.E n), 0 ≤ ψ x) :
+  ∫ (x : KEBall.E n) in Metric.ball ((KEBall.complexCoordinates n).symm o) (3 / 2),
+        inner ℝ
+          ((PDEWeak.Rough.coefficient U x)
+            (gradient (InteriorCMA.Annuli.normalized u t ∘ ⇑(KEBall.complexCoordinates n)) x))
+          (gradient ψ x) ≤
+      ↑n * L / (8 * (↑n + 1)) *
+        ∫ (x : KEBall.E n) in Metric.ball ((KEBall.complexCoordinates n).symm o) (3 / 2),
+          ψ x * g ((KEBall.complexCoordinates n) x) ^ (n - 1) ∧
+    ↑n * L / (8 * (↑n + 1)) *
+        ∫ (x : KEBall.E n) in Metric.ball ((KEBall.complexCoordinates n).symm o) (3 / 2),
+          ψ x * g ((KEBall.complexCoordinates n) x) ^ (n - 1) ≤
+      ↑n * L / (8 * (↑n + 1)) * (B / ↑n) ^ (n - 1) *
+        ∫ (x : KEBall.E n) in Metric.ball ((KEBall.complexCoordinates n).symm o) (3 / 2), ψ x
+PDEWeak.rough_real_matrix {n : ℕ} {α K m L U : ℝ} (o : PshLines.FirstPass.ComplexModel n) (hn : 2 ≤ n)
+  (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hK : 0 < K) (hm : 0 < m) (hL : 0 ≤ L) (hU : 0 ≤ U) (M : ℝ) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (u f : PshLines.FirstPass.ComplexModel n → ℝ),
+        PDEWeak.BTSolution (PDEWeak.interiorBall o) u f →
+          (∀ z ∈ Metric.ball o 2, |u z| ≤ U) →
+            InteriorCMA.GradientBound u (Metric.ball o 2) α K →
+              MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume →
+                (∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                    m ≤ InteriorCMA.root f z) →
+                  InteriorCMA.Density.Lower o (InteriorCMA.root f) L →
+                    ⨍ (z : PshLines.FirstPass.ComplexModel n) in Metric.ball o 2, InteriorCMA.root f z ≤ M →
+                      ∀ (b : OrthonormalBasis (Fin (2 * n)) ℝ (PshLines.FirstPass.ComplexModel n)),
+                        ∃ H,
+                          (∀ (i j : Fin (2 * n)), PDEWeak.RoughPoisson.Entry o 1 u (b i) (b j) fun x => H x i j) ∧
+                            MeasureTheory.MemLp H ⊤ (MeasureTheory.volume.restrict (Metric.ball o 1)) ∧
+                              ∀ᵐ (x :
+                                PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 1),
+                                (H x).IsSymm ∧ ‖H x‖ ≤ C
+PDEWeak.interior_c11_with_equation {n : ℕ} {α m L U : ℝ} (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hU : 0 ≤ U)
+  (hm : 0 < m) (hL : 0 ≤ L) (M : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (o : PshLines.FirstPass.ComplexModel n) (u f : PshLines.FirstPass.ComplexModel n → ℝ)
+        (hu : ContDiffOn ℝ 1 u (Metric.ball o 2))
+        (hp : PshLines.PlurisubharmonicOn (fun z => ↑(u z)) (Metric.ball o 2)),
+        PDEWeak.c1HolderNorm u (Metric.ball o 2) α ≤ ENNReal.ofReal U →
+          PDEWeak.HasDeterminantDensity ⋯ f →
+            MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume →
+              (∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                  m ≤ InteriorCMA.root f z) →
+                InteriorCMA.Density.Lower o (InteriorCMA.root f) L →
+                  ⨍ (z : PshLines.FirstPass.ComplexModel n) in Metric.ball o 2, InteriorCMA.root f z ≤ M →
+                    ContDiffOn ℝ 1 u (Metric.ball o 1) ∧
+                      PDEWeak.c1HolderNorm u (Metric.ball o 1) 1 ≤ ENNReal.ofReal C ∧
+                        LipschitzOnWith C.toNNReal (fderiv ℝ u) (Metric.ball o 1) ∧
+                          ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+                            DifferentiableAt ℝ (fderiv ℝ u) z ∧
+                              IsSymmSndFDerivAt ℝ u z ∧
+                                (PshLines.FirstPass.MongeAmpere.complexHessian u z).PosDef ∧
+                                  (PshLines.FirstPass.MongeAmpere.complexHessian u z).det = ↑(f z) ∧
+                                    (z ∈ Metric.ball o 1 → ‖fderiv ℝ (fderiv ℝ u) z‖ ≤ C)
+PDEWeak.BTSolution.rough_hessian_identity {n : ℕ} {o : PshLines.FirstPass.ComplexModel n}
+  {u f : PshLines.FirstPass.ComplexModel n → ℝ} {α K m L : ℝ} (hs : PDEWeak.BTSolution (PDEWeak.interiorBall o) u f)
+  (hn : 2 ≤ n) (hα : 1 - 2 / ↑n < α) (hα1 : α ≤ 1) (hK : 0 < K) (hm : 0 < m) (hL : 0 ≤ L)
+  (grad : InteriorCMA.GradientBound u (Metric.ball o 2) α K)
+  (hf : MeasureTheory.IntegrableOn f (Metric.ball o 2) MeasureTheory.volume)
+  (hfloor :
+    ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+      m ≤ InteriorCMA.root f z)
+  (hl : InteriorCMA.Density.Lower o (InteriorCMA.root f) L) :
+  ∀ᵐ (z : PshLines.FirstPass.ComplexModel n) ∂MeasureTheory.volume.restrict (Metric.ball o 2),
+    DifferentiableAt ℝ (fderiv ℝ u) z ∧
+      IsSymmSndFDerivAt ℝ u z ∧
+        (PshLines.FirstPass.MongeAmpere.complexHessian u z).PosDef ∧
+          (PshLines.FirstPass.MongeAmpere.complexHessian u z).det = ↑(f z)
+'PDEWeak.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.proposition_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.lemma_A_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.lemma_A_1_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDEWeak.GreenGradient.green_gradient_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCMA.sharp_gradient_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorCMA.Sharp.holder_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]

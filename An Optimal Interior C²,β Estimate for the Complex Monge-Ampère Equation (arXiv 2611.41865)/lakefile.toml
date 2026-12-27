@@ -1,12 +1,19 @@
-name = "interiorCMA"
+name = "InteriorRough"
 version = "0.1.0"
-defaultTargets = ["InteriorCMA"]
+defaultTargets = ["InteriorCMA", "PDEWeak", "InteriorRough"]
 
 [[require]]
-name = "PshLines"
-git = "https://github.com/MingchenXia/pshd-lean"
-rev = "0f659d78f788b34592f4df1d951174ecdc3d88e4"
+name = "keBallProbe"
+git = "https://github.com/HongyuChern/KE-ball-symmetry-lean"
+rev = "5f23b1b07ac8da97b5d6bf0ad2c609c007bcb2d8"
+
+[[lean_lib]]
+name = "InteriorRough"
 
 [[lean_lib]]
 name = "InteriorCMA"
 globs = ["InteriorCMA", "InteriorCMA.+"]
+
+[[lean_lib]]
+name = "PDEWeak"
+globs = ["PDEWeak.+"]

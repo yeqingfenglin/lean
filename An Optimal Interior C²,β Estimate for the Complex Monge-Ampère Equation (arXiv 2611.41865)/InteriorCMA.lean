@@ -1,11 +1,15 @@
 import InteriorCMA.PshSubmean
 import InteriorCMA.Cofactor
 import InteriorCMA.Annuli
+import InteriorCMA.Endpoint
+import InteriorCMA.LaplaceDensity
+import InteriorCMA.OriginalData
+import InteriorCMA.FinalCharts
 
 /-!
 # Interior regularity for the complex Monge–Ampère equation
 
-The conditional gradient and Laplacian estimates use the concrete Green
-averages of arXiv:2611.41865v1. The README identifies the remaining
-potential-theoretic and elliptic inputs to the main theorems.
+This library develops the Green identities and analytic estimates used
+in arXiv:2611.41865v1. Import InteriorRough for the full results, including
+the Bedford–Taylor arguments, the sharp iteration and Appendix A.
 -/
