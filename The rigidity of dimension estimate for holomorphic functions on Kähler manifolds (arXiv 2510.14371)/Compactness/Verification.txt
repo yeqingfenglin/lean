@@ -1,0 +1,49 @@
+Measured compactness and Theorem 1.8
+2026-12-29, Asia/Shanghai
+Lean 4.33.1
+PoincareConjecture 62db01af9388dc1d9b56b66d6674f4c09b2318a2
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+This check ran in Compactness/ with the paper library at the relative
+path `..`. The default target imports 353 geometric modules, 135 paper modules
+and 6 application modules through one entry module. The incremental
+Lake build reused matching dependency artifacts. The kernel replay
+imports only external dependencies at the start and checks the logical
+declarations from both project libraries and the application.
+
+The executable recursion helper is attached to the private recursive
+predicate Vanish in KahlerRigidity.CheegerColding.Restriction.
+The safe definition is replayed. The helper is outside the proof graph.
+Three generated theorems are also present in the external environment.
+Their local proof terms are replayed under fresh names.
+
+Lake reported 76 warnings in the pinned external PoincareLib dependency
+and no warnings in the local modules. The two interface tests cover the
+moving-ball convergence and the exact volume-growth conclusion.
+
+$ pwsh -NoProfile -NonInteractive -File ./Verify.ps1
+Build completed successfully (9745 jobs).
+Checked 4044 entries with 4038 distinct names in 495 modules.
+Allowed axioms are propext, Classical.choice and Quot.sound.
+Compiler recursion helpers outside the proof graph total 1.
+Verified 23 required proof references among 1533 local declarations.
+Excluded the fixed-ball proof and the earlier measured-limit conclusion.
+'CheegerColding.ricci_measured_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheegerColding.BlowDown.compactness_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.collapsed_holomorphic_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CheegerColding.HolomorphicLimitFamily.square_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_via_compactness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Both application statements passed.
+Independently replayed 3 theorems also present in the external environment.
+Replayed 4037 distinct declarations in 495 modules.
+Checked 6 identical theorem copies and excluded 1 executable recursion helpers.
+The audit and kernel replay counts agree.

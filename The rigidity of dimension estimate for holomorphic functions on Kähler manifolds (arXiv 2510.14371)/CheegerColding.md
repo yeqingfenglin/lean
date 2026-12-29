@@ -4,6 +4,10 @@ This Lean 4 development treats the part of Section 4 of [Chu, Deng, Hao and Li, 
 
 This note describes the abstract metric modules and their later specialization to the Kähler setting. See [the project overview](README.md) for the final theorems. The [fixed-ball proof](ProofGuide.md) derives the volume conclusion independently of the existence of any limit model.
 
+## Constructing the model in Section 4
+
+The [Compactness subproject](Compactness/README.md) constructs the geometric inputs from the hypotheses of Theorem 1.8. In that directory, import `RigidityCompactness` to use [`collapsed_measured_limit`](Compactness/Applications/KahlerCompactness.lean#L122) and [`theorem_1_8_via_compactness`](Compactness/Applications/KahlerFamilies.lean#L127). The [interface tests](Compactness/Statement.lean) spell out both the convergence of normalized ball volumes and the final growth conclusion.
+
 ## Dimension estimate on a given model
 
 For a complex n-dimensional chart model, write $O_d$ for the holomorphic functions of growth at most $d$, with $d$ a natural number. Given a stable Euclidean blow-down of real dimension $k$, the bound proved here is
@@ -56,7 +60,7 @@ open KahlerRigidity.CheegerColding
 
 Fix a translation vector $t$ and contract towards a point sampling $t/s$. On bounded sets the intermediate points project close to $(1-s)y+t$ in Euclidean coordinates. First send the blow-down index to infinity for fixed $s$, then send $s$ to zero. [ContractionPoint](KahlerRigidity/CheegerColding/ContractionPoint.lean) proves the metric estimates. [ContractionIntegral](KahlerRigidity/CheegerColding/ContractionIntegral.lean) uses the marginal inequality in both directions to obtain asymptotic translation invariance for positive continuous tests supported strictly inside a fixed ball.
 
-[TranslationIntegral](KahlerRigidity/CheegerColding/TranslationIntegral.lean) applies this invariance to $G(z)F(z-t)$ and integrates over $t$. Fubini gives proportionality of the projected test integrals to Lebesgue integrals up to an error tending to zero. [NormalizeVolume](KahlerRigidity/CheegerColding/NormalizeVolume.lean) determines the constant by squeezing the unit ball between cutoffs. Normalizing by the source unit ball removes the absolute volume scale, so the argument leaves the full-dimensional lower bound open.
+[TranslationIntegral](KahlerRigidity/CheegerColding/TranslationIntegral.lean) applies this invariance to $G(z)F(z-t)$ and integrates over $t$. Fubini gives proportionality of the projected test integrals to Lebesgue integrals up to an error tending to zero. [NormalizeVolume](KahlerRigidity/CheegerColding/NormalizeVolume.lean) determines the constant by squeezing the unit ball between cutoffs. Normalizing by the source unit ball removes the absolute volume scale, so this calculation alone gives no absolute lower bound. The [diagonal argument](Compactness/CheegerColding/CompactnessAtInfinity.lean#L49) uses ordinary Euclidean volume convergence for this step.
 
 ## Why real coordinates suffice
 
@@ -79,11 +83,11 @@ The imported root `KahlerRigidity` provides the following results in addition to
 * [LiuApplications.lean](KahlerRigidity/LiuApplications.lean) derives the three-circle and uniform gradient estimates from the source geometry. The proofs in [LiuRicci.lean](KahlerRigidity/LiuRicci.lean) give the curvature implications for a parallel orthogonal complex structure.
 * [RicciTransport.lean](KahlerRigidity/CheegerColding/RicciTransport.lean) supplies measure contraction for Riemannian volume. The proof uses a polar change of variables, a negligible exceptional set and a radial Jacobian inequality. This gives the normalized weak convergence on a given Euclidean model.
 * [StableLimit.lean](KahlerRigidity/CheegerColding/StableLimit.lean) supplies mean stability for the holomorphic sequences. [QuadraticLimit.lean](KahlerRigidity/CheegerColding/QuadraticLimit.lean) transfers quadratic contact tests from the Euclidean model using pairs of distant poles and source distance barriers. The linear terms from the opposite poles cancel. Approximation of boundary values by harmonic polynomials, comparison with both signs and integration by parts give the distributional equation. This avoids assuming either of the two test packages used in the abstract transport theorem.
-* [HolomorphicVolume.lean](KahlerRigidity/CheegerColding/HolomorphicVolume.lean) proves noncollapse of any full-dimensional Euclidean blow-down under the original dimension threshold. A full-rank limiting polynomial map separates a point from the boundary of a small ball. On the source, a small regular perturbation and a critical-value argument give a fixed ball in the image. A scale-independent Lipschitz bound then gives a positive lower volume ratio. This proof of volume growth still requires the existence of one Euclidean model.
+* [HolomorphicVolume.lean](KahlerRigidity/CheegerColding/HolomorphicVolume.lean) proves noncollapse of any full-dimensional Euclidean blow-down under the original dimension threshold. A full-rank limiting polynomial map separates a point from the boundary of a small ball. On the source, a small regular perturbation and a critical-value argument give a fixed ball in the image. A scale-independent Lipschitz bound then gives a positive lower volume ratio. This implication takes one Euclidean model as input. The compactness proof constructs such a model under failure of maximal volume growth.
 * [DimensionRigidity.lean](KahlerRigidity/CheegerColding/DimensionRigidity.lean) proves the required absolute volume lower bound at every center and scale directly from the threshold. This also gives the earlier `EuclideanVolumeLower` input in the setting of the paper.
 
 ## Remaining scope
 
-The construction of a Euclidean model from a regular point or residual line splitting is conditional on the corresponding metric theorem. The general existence of such points and the splitting of arbitrary residual factors have not been formalized here. The source proof bypasses these steps for Theorem 1.8. It does not assert general harmonic convergence for arbitrary manifolds or arbitrary limit spaces.
+The compactness proof establishes the dimension drop for the Euclidean tangents used in Theorem 1.8. Its scope excludes a Hausdorff dimension bound for the entire collapsed space, the full varying-subspace version of Liu's lemma and the construction of limiting mixed complex coordinates. The higher-order case of Theorem 1.9 still needs uniformization.
 
 For independent checks of theorem types and axioms, use [Audit.lean](Audit.lean) and [Verification.txt](Verification.txt).

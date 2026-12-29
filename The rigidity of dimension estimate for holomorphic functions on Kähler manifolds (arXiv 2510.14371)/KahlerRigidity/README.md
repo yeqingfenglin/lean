@@ -4,7 +4,7 @@ The [project overview](../README.md) gives the hypotheses, theorem numbers and b
 
 ## What remains unfinished
 
-The first threshold still needs covering data and a geometric complex-line splitting theorem. General uniformization is missing at the second threshold. The [limit argument](../CheegerColding.md) needs a Euclidean model, and the example uses a coordinate definition of curvature. The [fixed-ball argument](../ProofGuide.md) proves Theorem 1.8 directly.
+The first threshold still needs covering data and a geometric complex-line splitting theorem. General uniformization is missing at the second threshold. The sharpness example uses a coordinate definition of curvature.
 
 ## Growth spaces, jets and first rigidity
 
@@ -18,6 +18,7 @@ The first threshold still needs covering data and a geometric complex-line split
 * [LiuThreeCircle](LiuThreeCircle.lean) proves the forward three-circle theorem. [ChengYau](ChengYau.lean) and [ChengYauMetric](ChengYauMetric.lean) supply gradient and metric estimates. [LiuApplications](LiuApplications.lean) combines them for the source geometry. The [estimate guide](../Estimates.md) describes the analytic estimates used here and in the sibling uniformization package.
 * [HarmonicDimension](HarmonicDimension.lean) gives the dimension of the partial Laplacian kernel when at least one real coordinate is present. [RealLaplacian](RealLaplacian.lean), [Second](Second.lean) and [Conjugation](Conjugation.lean) relate polynomial identities to the limiting dimension.
 * [Normalized](Normalized.lean), [Ascoli](Ascoli.lean), [LimitDegree](LimitDegree.lean), [Comparison](Comparison.lean), [ScalarLimit](ScalarLimit.lean) and [Collapsed](Collapsed.lean) give the abstract argument from comparison data. The [Euclidean limit modules](CheegerColding.lean) specialize the analysis to the application.
+* The [Compactness subproject](../Compactness/README.md) constructs the Euclidean model in [Section 4](../CheegerColding.md) and proves [Theorem 1.8 via measured limits](../Compactness/Applications/KahlerFamilies.lean#L127).
 * [SourceRank](CheegerColding/SourceRank.lean), [Amplification](CheegerColding/Amplification.lean), [Sampling](CheegerColding/Sampling.lean) and [SamplingVolume](CheegerColding/SamplingVolume.lean) give the direct route to [maximal volume growth](CheegerColding/MaximalVolume.lean).
 
 ## Sharpness in Section 5

@@ -57,6 +57,12 @@ $$
 
 Choose $t$ sufficiently large **after** fixing $R$. The lower bound in step 1 with $\ell=t^2$ gives $t^{2n}/n!\le |S|$. The powers of $t$ cancel. [SamplingVolume.lean](KahlerRigidity/CheegerColding/SamplingVolume.lean) gives a lower bound proportional to $R^{2n}$ with a positive constant independent of $R$. Comparison after changing centers gives a single lower bound for all balls. No uniform injectivity radius is assumed.
 
+## Theorem 1.8 via measured compactness
+
+The [second proof](Compactness/Applications/KahlerFamilies.lean#L127) starts from the same dimension threshold and assumes that maximal volume growth fails. [Compactness at infinity](Compactness/CheegerColding/CompactnessAtInfinity.lean) extracts a pointed measured limit and a regular point. The [diagonal sequence](Compactness/CheegerColding/BlowDownDiagonal.lean) realizes a Euclidean tangent on the original manifold with ordinary volume ratios tending to zero. Full-dimensional Euclidean volume convergence excludes $k=2n$.
+
+The [Euclidean model](Compactness/Applications/KahlerCompactness.lean#L122) is chosen before the growth order. For each $d$, one subsequence gives independent limit polynomials for the entire growth space. [Passing to squares](Compactness/Applications/KahlerLimitSpace.lean) uses the same approximants at order $2d$. The [real-coordinate argument](CheegerColding.md#why-real-coordinates-suffice) bounds the dimension by $\binom{\lfloor k/2\rfloor+d}{d}\le N_3$, contradicting the threshold. The [dependency audit](Compactness/Audit.lean) checks that this proof is independent of the fixed-ball argument.
+
 ## Theorem 1.9 at linear growth
 
 For growth order one, [LinearGradientSlope.lean](KahlerRigidity/CheegerColding/LinearGradientSlope.lean) propagates a local slope bound to all pairs of points by applying three-circle comparison outwards and then inwards at a new center. The Cauchy–Riemann equations identify the infinitesimal Lipschitz constant with the norm of the gradient of the real part. [LinearGradient.lean](KahlerRigidity/CheegerColding/LinearGradient.lean) proves that the latter is constant. The imaginary part has the same gradient length.
