@@ -4,11 +4,13 @@ The command here uses the relative dependency on the parent library.
 The entry point paper_main_results covers Theorems 1.5 through 1.9.
 The proof dependencies for these theorems, uniformization, the two
 greatest dimensions, and the three least thresholds can be inspected
-in Audit.lean and in the parent audit.
+in Audit.lean and in the parent audit. DependencyCheck.lean checks 54
+results for references to 22 conditional reductions. Probe.lean also
+checks the public signatures. Its routine output is omitted.
 
 For this record, Lake.computeTextFileHash and Lake.computeBinFileHash
 were separately applied to every local module source and olean file.
-All 1,158 pairs matched their build traces. This supplementary check
+All 1,166 pairs matched their build traces. This supplementary check
 accounts for artifacts reused across directories and normalizes CRLF
 in the Lean source as Lake does.
 
@@ -32,8 +34,8 @@ are excluded from replay in favor of their logical definitions.
 
 Verification output
 
-Build completed successfully (10654 jobs).
-Checked 15088 entries with 15055 distinct names in 1158 modules.
+Build completed successfully (10662 jobs).
+Checked 15286 entries with 15253 distinct names in 1166 modules.
 Allowed axioms are propext, Classical.choice and Quot.sound.
 Compiler recursion helpers outside the proof graph total 7.
 Verified 25 required proof references among 1536 local declarations.
@@ -58,6 +60,9 @@ Verified 4 proof references for the real growth bound.
 Verified 6 proof references for the exact Euclidean value.
 Verified 13 proof references for the two greatest dimensions.
 Verified 10 proof references for the joint Section 1 statement.
+Verified 7 proof references for the main results from a closed fundamental form.
+Verified 4 proof references for sectional rigidity from a closed fundamental form.
+Verified 4 proof references for the distinction between full sequences and subsequences.
 'CheegerColding.ricci_measured_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CheegerColding.BlowDown.compactness_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit' depends on axioms: [propext,
@@ -119,22 +124,22 @@ Verified 10 proof references for the joint Section 1 statement.
 'KahlerRigidity.Liu.ParallelComplexStructure.sectionalLowerBound_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.question_6_1_order_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.question_6_2_order_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'KahlerRigidity.Liu.ParallelComplexStructure.question_6_3_order_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'KahlerRigidity.Liu.ParallelComplexStructure.question_6_4_order_one' depends on axioms: [propext,
+'KahlerRigidity.Liu.ParallelComplexStructure.question_6_1_curve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'KahlerRigidity.Liu.ParallelComplexStructure.question_6_5_order_one' depends on axioms: [propext,
+'KahlerRigidity.Liu.ParallelComplexStructure.question_6_2_curve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'KahlerRigidity.Liu.ParallelComplexStructure.question_6_3_curve' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'KahlerRigidity.Liu.ParallelComplexStructure.question_6_4_curve' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'KahlerRigidity.Liu.ParallelComplexStructure.question_6_5_curve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'KahlerRigidity.Liu.ParallelComplexStructure.yau_of_maximal_volume_growth' depends on axioms: [propext,
@@ -483,8 +488,264 @@ KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results.{u_1} {m n : ℕ}
 'KahlerRigidity.degree_center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.realGrowth_center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.growthSpectrum_center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 25 application statements passed.
+'KahlerRigidity.PaperSupplement.from_closed_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.from_closed_large_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.from_closed_sectional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.HermitianData.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.HermitianData.closed_of_parallel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.HermitianData.compatible_of_atlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.ComplexCurvature.bisectional_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.ComplexCurvature.sectional_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.maximum_iff_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.covariantVanishing_iff_le_orderAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.theorem_2_4_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.lift_invariant_any_codomain' does not depend on any axioms
+'KahlerRigidity.PaperSupplement.lemma_2_9_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.remark_2_10_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.remark_2_11_i_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.remark_2_11_ii_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.constant_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.no_real_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.positive_order_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.real_variable_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.sharp_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.liu_maximum_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.Alternating.aligned_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.Alternating.square_needs_degree_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.Alternating.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperSupplement.Alternating.no_two_dimensional_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.PaperSupplement.Alternating.subsequence_matters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+All 31 application statements passed.
+Modules 1166, distinct project declarations 15253, theorems 8822, definitions 6079.
+No module among the 11285 other imports imports a project module.
+Conditional entry checked: KahlerRigidity.iterate_splitting
+Conditional entry checked: KahlerRigidity.first_rigidity
+Conditional entry checked: KahlerRigidity.geometric_iteration
+Conditional entry checked: KahlerRigidity.first_rigidity_of_line_splitting
+Conditional entry checked: KahlerRigidity.dimension_gap
+Conditional entry checked: KahlerRigidity.biholomorphic_isometry
+Conditional entry checked: KahlerRigidity.first_dimension_dichotomy
+Conditional entry checked: KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1_of_splitting
+Conditional entry checked: KahlerRigidity.KahlerFactor.flat_of_splitting
+Conditional entry checked: KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_of_splitting
+Conditional entry checked: KahlerRigidity.Liu.ParallelComplexStructure.dimension_gap_of_splitting
+Conditional entry checked: KahlerRigidity.volume_growth_of_comparison
+Conditional entry checked: KahlerRigidity.second_rigidity_of_comparison
+Conditional entry checked: KahlerRigidity.second_rigidity_of_scalar_compactness
+Conditional entry checked: KahlerRigidity.volume_growth_of_limit_alternative
+Conditional entry checked: KahlerRigidity.second_rigidity_of_limit_alternative
+Conditional entry checked: KahlerRigidity.Liu.ParallelComplexStructure.volume_growth
+Conditional entry checked: KahlerRigidity.CheegerColding.second_rigidity_of_cheeger_colding
+Conditional entry checked: KahlerRigidity.CheegerColding.euclidean_of_splitting
+Conditional entry checked: KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_uniformization
+Conditional entry checked: KahlerRigidity.Liu.ParallelComplexStructure.second_rigidity_of_uniformization
+Conditional entry checked: KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_simply_connected_lift
+OK KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results | type and value 5408 | value 5344 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_5 | type and value 495 | value 482 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper | type and value 1232 | value 1212 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions | type and value 2015 | value 1987 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_paper | type and value 2007 | value 1976 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 | type and value 4392 | value 4345 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_6_2_rank | type and value 553 | value 542 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth | type and value 2829 | value 2801 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.lemma_4_1_and_4_3 | type and value 983 | value 958 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.section_four_geometry | type and value 1212 | value 1200 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4_covariant | type and value 313 | value 298 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.ExampleMetric.ProductGeometry.proposition_5_1 | type and value 358 | value 343 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.KahlerFactor.theorem_2_5_covariant | type and value 1058 | value 1049 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1 | type and value 1049 | value 1036 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.KahlerFactor.corollary_3_2 | type and value 1075 | value 1062 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.KahlerLift.theorem_3_3_by_translation | type and value 135 | value 126 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.KahlerLift.lemma_2_6 | type and value 47 | value 43 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.theorem_2_7 | type and value 24 | value 24 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.theorem_2_8 | type and value 12 | value 12 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperMixed.lemma_2_9 | type and value 68 | value 64 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.lemma_3_4 | type and value 61 | value 56 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperMixed.lemma_4_4 | type and value 82 | value 82 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperMixed.lemma_4_5 | type and value 71 | value 71 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.sharp_thresholds | type and value 5642 | value 5571 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.largest_and_second_largest | type and value 1728 | value 1693 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK CheegerColding.ricci_measured_compactness | type and value 777 | value 772 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK CheegerColding.BlowDown.AtInfinity.collapsed_dimension | type and value 889 | value 883 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.from_closed_main | type and value 5473 | value 5408 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.from_closed_large_order | type and value 5473 | value 5408 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.from_closed_sectional | type and value 614 | value 602 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.HermitianData.parallel | type and value 35 | value 34 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.HermitianData.closed_of_parallel | type and value 31 | value 29 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.HermitianData.compatible_of_atlas | type and value 109 | value 105 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.ComplexCurvature.bisectional_iff | type and value 33 | value 32 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.ComplexCurvature.sectional_iff | type and value 32 | value 31 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.maximum_iff_nonzero | type and value 197 | value 196 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.covariantVanishing_iff_le_orderAt | type and value 202 | value 201 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.theorem_2_4_order | type and value 332 | value 317 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.lift_invariant_any_codomain | type and value 1 | value 1 | conditional 0 | axioms []
+OK KahlerRigidity.PaperSupplement.lemma_2_9_all | type and value 69 | value 65 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.remark_2_10_all | type and value 77 | value 73 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.remark_2_11_i_all | type and value 86 | value 82 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.remark_2_11_ii_all | type and value 80 | value 76 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.constant_counterexample | type and value 698 | value 673 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.no_real_variables | type and value 38 | value 36 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.positive_order_needed | type and value 75 | value 71 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.real_variable_needed | type and value 39 | value 37 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.sharp_test | type and value 5812 | value 5739 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.liu_maximum_test | type and value 99 | value 95 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.Alternating.aligned_samples | type and value 235 | value 231 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.Alternating.square_needs_degree_two | type and value 260 | value 249 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.Alternating.measured | type and value 625 | value 599 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.Alternating.no_two_dimensional_limit | type and value 288 | value 277 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+OK KahlerRigidity.PaperSupplement.Alternating.subsequence_matters | type and value 1378 | value 1339 | conditional 0 | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_paper
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_paper
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_6_2_rank
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper -> KahlerRigidity.Liu.ParallelComplexStructure.exists_universal_cover
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.real_dimension_of_atlas
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.orderBound_complete
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_paper -> KahlerRigidity.Liu.ParallelComplexStructure.remark_4_2_via_limits -> KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit_paper -> KahlerRigidity.Liu.ParallelComplexStructure.section_four_geometry
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_paper -> KahlerRigidity.Liu.ParallelComplexStructure.remark_4_2_via_limits -> KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit_paper -> KahlerRigidity.Liu.ParallelComplexStructure.section_four_geometry -> KahlerRigidity.Liu.ParallelComplexStructure.dimension_at_infinity
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_paper -> KahlerRigidity.Liu.ParallelComplexStructure.dimension_bound_via_functions
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_paper -> KahlerRigidity.Liu.ParallelComplexStructure.remark_4_2_via_limits -> KahlerRigidity.Liu.ParallelComplexStructure.dimension_below_liu_threshold -> KahlerRigidity.Liu.ParallelComplexStructure.lemma_4_1_real -> KahlerRigidity.Liu.ParallelComplexStructure.lemma_4_1_and_4_3
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth -> KahlerRigidity.Liu.ParallelComplexStructure.proper_coordinates_of_volume
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth -> KahlerRigidity.Liu.ParallelComplexStructure.jet_control_of_volume
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth -> KahlerRigidity.Liu.ParallelComplexStructure.local_euler_of_vector_solve
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_control_euler
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper -> KahlerRigidity.KahlerFactor.corollary_3_2
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper -> KahlerRigidity.KahlerFactor.corollary_3_2 -> KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper -> KahlerRigidity.KahlerFactor.corollary_3_2 -> KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1 -> KahlerRigidity.KahlerFactor.Decomposition.residual_extremal
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper -> KahlerRigidity.KahlerFactor.corollary_3_2 -> KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1 -> KahlerRigidity.KahlerFactor.theorem_2_5 -> KahlerRigidity.KahlerFactor.split_of_extremal
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper -> KahlerRigidity.KahlerLift.theorem_3_3_by_translation
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_paper -> KahlerRigidity.Liu.ParallelComplexStructure.remark_4_2_via_limits -> KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit_paper -> KahlerRigidity.Liu.ParallelComplexStructure.section_four_geometry -> KahlerRigidity.Liu.ParallelComplexStructure.compactness_at_infinity -> CheegerColding.BlowDown.compactness_at_infinity -> CheegerColding.BlowDown.measured_subsequence -> CheegerColding.ricci_measured_compactness
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_all_dimensions -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_paper -> KahlerRigidity.Liu.ParallelComplexStructure.remark_4_2_via_limits -> KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit_paper -> KahlerRigidity.Liu.ParallelComplexStructure.section_four_geometry -> KahlerRigidity.Liu.ParallelComplexStructure.dimension_at_infinity -> CheegerColding.BlowDown.AtInfinity.collapsed_dimension
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9 -> KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_maximal_volume_growth -> CheegerColding.ConePotential.vector_solve
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_paper -> KahlerRigidity.Liu.ParallelComplexStructure.dimension_bound_via_functions -> KahlerRigidity.PaperMixed.real_space_bound -> KahlerRigidity.PaperMixed.real_intersection_bound -> KahlerRigidity.PaperMixed.lemma_4_4
+PATH KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_by_rank -> KahlerRigidity.Liu.ParallelComplexStructure.rigidity_theorems -> KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_paper -> KahlerRigidity.Liu.ParallelComplexStructure.dimension_bound_via_functions -> KahlerRigidity.PaperMixed.mixed_space_bound -> KahlerRigidity.PaperMixed.mixed_intersection_bound -> KahlerRigidity.PaperMixed.intersection_euclidean -> KahlerRigidity.PaperMixed.lemma_4_5
+Verified 54 roots against 22 conditional entries and traced 27 paths.
+The definitions and theorem signatures in Probe.lean checked.
 Independently replayed 8 theorems also present in the external environment.
-Replayed 15048 distinct declarations in 1158 modules.
+Replayed 15246 distinct declarations in 1166 modules.
 Checked 33 identical theorem copies and excluded 7 executable recursion helpers.
 The combined source, audit and kernel replay counts agree.

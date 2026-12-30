@@ -39,7 +39,7 @@ run_cmd do
       for ax in (← liftCoreM <| Lean.collectAxioms c.name) do
         unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
           throwError "{m} declaration {c.name} depends on {ax}"
-  unless cc == 365 && paper == 665 && apps == 127 && roots == 1 do
+  unless cc == 365 && paper == 665 && apps == 135 && roots == 1 do
     throwError "Unexpected module counts {cc}, {paper}, {apps}, {roots}"
   logInfo m!"Checked {entries} entries with {localDecls.size} distinct names in {cc+paper+apps+roots} modules."
   logInfo "Allowed axioms are propext, Classical.choice and Quot.sound."
@@ -496,6 +496,39 @@ run_cmd do
     unless mainProof.contains n do throwError "Missing Section 1 proof step {n}"
   logInfo m!"Verified {mainSteps.size} proof references for the joint Section 1 statement."
 
+  let closedProof ← walk ``KahlerRigidity.PaperSupplement.from_closed_main true
+  let closedProofSteps := #[
+    ``KahlerRigidity.PaperSupplement.HermitianData.N_zero,
+    ``KahlerRigidity.PaperSupplement.HermitianData.cyclic_identity,
+    ``KahlerRigidity.PaperSupplement.HermitianData.parallel,
+    ``KahlerRigidity.PaperSupplement.HermitianData.toParallel,
+    ``KahlerRigidity.PaperSupplement.ComplexCurvature.bisectional_iff,
+    ``KahlerRigidity.PaperSupplement.intrinsic_main,
+    ``KahlerRigidity.Liu.ParallelComplexStructure.paper_main_results]
+  for n in closedProofSteps do
+    unless closedProof.contains n do throwError "Missing step {n} for the main results from a closed fundamental form"
+  logInfo m!"Verified {closedProofSteps.size} proof references for the main results from a closed fundamental form."
+
+  let sectionalProof ← walk ``KahlerRigidity.PaperSupplement.from_closed_sectional true
+  let sectionalProofSteps := #[
+    ``KahlerRigidity.PaperSupplement.HermitianData.parallel,
+    ``KahlerRigidity.PaperSupplement.ComplexCurvature.sectional_iff,
+    ``KahlerRigidity.PaperSupplement.intrinsic_sectional,
+    ``KahlerRigidity.Liu.ParallelComplexStructure.theorem_6_2_rank]
+  for n in sectionalProofSteps do
+    unless sectionalProof.contains n do throwError "Missing step {n} for sectional rigidity from a closed fundamental form"
+  logInfo m!"Verified {sectionalProofSteps.size} proof references for sectional rigidity from a closed fundamental form."
+
+  let alternatingProof ← walk ``KahlerRigidity.PaperSupplement.Alternating.subsequence_matters true
+  let alternatingProofSteps := #[
+    ``KahlerRigidity.PaperSupplement.Alternating.no_two_dimensional_limit,
+    ``KahlerRigidity.PaperSupplement.Alternating.only_constants,
+    ``KahlerRigidity.PaperSupplement.Alternating.affine_form,
+    ``KahlerRigidity.Liu.ParallelComplexStructure.lemma_4_1_and_4_3]
+  for n in alternatingProofSteps do
+    unless alternatingProof.contains n do throwError "Missing step {n} for the distinction between full sequences and subsequences"
+  logInfo m!"Verified {alternatingProofSteps.size} proof references for the distinction between full sequences and subsequences."
+
 #print axioms CheegerColding.ricci_measured_compactness
 #print axioms CheegerColding.BlowDown.compactness_at_infinity
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.collapsed_measured_limit
@@ -519,12 +552,12 @@ run_cmd do
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_8_paper
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.bisectionalLowerBound_zero
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.sectionalLowerBound_iff
+#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_1_order_one
+#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_2_order_one
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_3_order_one
-#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_4_order_one
-#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_5_order_one
+#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_1_curve
+#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_2_curve
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_3_curve
-#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_4_curve
-#print axioms KahlerRigidity.Liu.ParallelComplexStructure.question_6_5_curve
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.yau_of_maximal_volume_growth
 #print axioms KahlerRigidity.Liu.ParallelComplexStructure.yau_of_dimension
 #print axioms KahlerRigidity.ProjectiveCharts.projective_line_equivalence
@@ -582,3 +615,31 @@ run_cmd do
 #print axioms KahlerRigidity.degree_center_eq
 #print axioms KahlerRigidity.realGrowth_center_eq
 #print axioms KahlerRigidity.growthSpectrum_center_eq
+
+#print axioms KahlerRigidity.PaperSupplement.from_closed_main
+#print axioms KahlerRigidity.PaperSupplement.from_closed_large_order
+#print axioms KahlerRigidity.PaperSupplement.from_closed_sectional
+#print axioms KahlerRigidity.PaperSupplement.HermitianData.parallel
+#print axioms KahlerRigidity.PaperSupplement.HermitianData.closed_of_parallel
+#print axioms KahlerRigidity.PaperSupplement.HermitianData.compatible_of_atlas
+#print axioms KahlerRigidity.PaperSupplement.ComplexCurvature.bisectional_iff
+#print axioms KahlerRigidity.PaperSupplement.ComplexCurvature.sectional_iff
+#print axioms KahlerRigidity.PaperSupplement.maximum_iff_nonzero
+#print axioms KahlerRigidity.PaperSupplement.covariantVanishing_iff_le_orderAt
+#print axioms KahlerRigidity.PaperSupplement.theorem_2_4_order
+#print axioms KahlerRigidity.PaperSupplement.lift_invariant_any_codomain
+#print axioms KahlerRigidity.PaperSupplement.lemma_2_9_all
+#print axioms KahlerRigidity.PaperSupplement.remark_2_10_all
+#print axioms KahlerRigidity.PaperSupplement.remark_2_11_i_all
+#print axioms KahlerRigidity.PaperSupplement.remark_2_11_ii_all
+#print axioms KahlerRigidity.PaperSupplement.constant_counterexample
+#print axioms KahlerRigidity.PaperSupplement.no_real_variables
+#print axioms KahlerRigidity.PaperSupplement.positive_order_needed
+#print axioms KahlerRigidity.PaperSupplement.real_variable_needed
+#print axioms KahlerRigidity.PaperSupplement.sharp_test
+#print axioms KahlerRigidity.PaperSupplement.liu_maximum_test
+#print axioms KahlerRigidity.PaperSupplement.Alternating.aligned_samples
+#print axioms KahlerRigidity.PaperSupplement.Alternating.square_needs_degree_two
+#print axioms KahlerRigidity.PaperSupplement.Alternating.measured
+#print axioms KahlerRigidity.PaperSupplement.Alternating.no_two_dimensional_limit
+#print axioms KahlerRigidity.PaperSupplement.Alternating.subsequence_matters

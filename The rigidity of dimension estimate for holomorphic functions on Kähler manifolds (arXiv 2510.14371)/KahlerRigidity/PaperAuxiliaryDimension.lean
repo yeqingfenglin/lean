@@ -3,8 +3,8 @@ import KahlerRigidity.PaperAuxiliaryMaximum
 /-!
 # Exact dimensions of the mixed harmonic spaces
 
-The map P ↦ Δₓ((1−|x|²)P) is an injective endomorphism of the
-lower-degree space. Surjectivity of the mixed Laplacian follows.
+For q > 0 the map P ↦ Δₓ((1−|x|²)P) is an injective endomorphism
+of the lower-degree space. Surjectivity of the mixed Laplacian follows.
 We include the low degrees, and give the separate answer when there
 are no real variables.
 -/

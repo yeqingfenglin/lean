@@ -125,20 +125,20 @@ variable {m n d : ℕ} {X : Type*} [MetricSpace X] [ConnectedSpace X]
 section Questions
 variable (n d : ℕ) [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) 1 X]
 
-/-- Question 6.3, the first rigidity threshold for sectional curvature. -/
-def Question_6_3 : Prop :=
+/-- Question 6.1, the first rigidity threshold for sectional curvature. -/
+def Question_6_1 : Prop :=
   K.AtlasCompatible n → MetricComplete g → (∀ x y, dist x y = (g.edist x y).toReal) →
     K.SectionalLowerBound 0 → 1 ≤ d → ∀ p : X,
       N₂ n d + 1 ≤ Module.finrank ℂ (O n p d) → FlatAt n p
 
-/-- Question 6.4, the volume threshold for sectional curvature. -/
-def Question_6_4 [MeasurableSpace X] [BorelSpace X] : Prop :=
+/-- Question 6.2, the volume threshold for sectional curvature. -/
+def Question_6_2 [MeasurableSpace X] [BorelSpace X] : Prop :=
   K.AtlasCompatible n → MetricComplete g → (∀ x y, dist x y = (g.edist x y).toReal) →
     K.SectionalLowerBound 0 → 1 ≤ d → ∀ p : X,
       N₃ n d + 1 ≤ Module.finrank ℂ (O n p d) → MaximalVolumeGrowth g.volumeMeasure n
 
-/-- Question 6.5, the second rigidity threshold for sectional curvature. -/
-def Question_6_5 : Prop :=
+/-- Question 6.3, the second rigidity threshold for sectional curvature. -/
+def Question_6_3 : Prop :=
   K.AtlasCompatible n → MetricComplete g → (∀ x y, dist x y = (g.edist x y).toReal) →
     K.SectionalLowerBound 0 → 1 ≤ d → ∀ p : X,
       N₃ n d + 1 ≤ Module.finrank ℂ (O n p d) → BiholomorphicToSpace n X
@@ -150,7 +150,7 @@ section OrderOne
 variable [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) 1 X]
 
 /-- At order one the first threshold already gives equality in Theorem 6.2. -/
-theorem question_6_3_order_one : K.Question_6_3 n 1 := by
+theorem question_6_1_order_one : K.Question_6_1 n 1 := by
   intro ha hc hd hs hd₁ p hsize
   obtain ⟨hle,heq⟩ := K.theorem_6_2 ha (K.real_dimension_of_atlas ha p) hc hd
     ((K.sectionalLowerBound_iff 0).mp hs) hd₁ p
@@ -175,12 +175,12 @@ private theorem bisectional_at_order_one (ha : K.AtlasCompatible n)
   have hz := K.curvature_zero_of_maximal_sectional ha hdim hc hd hsec le_rfl heq
   exact fun x u v => (hz x u (K.J x u) v (K.J x v)).ge
 
-theorem question_6_4_order_one [MeasurableSpace X] [BorelSpace X] :
-    K.Question_6_4 n 1 := by
+theorem question_6_2_order_one [MeasurableSpace X] [BorelSpace X] :
+    K.Question_6_2 n 1 := by
   intro ha hc hd hs _ p hsize
   exact K.theorem_1_8_paper ha hc hd (K.bisectional_at_order_one ha hc hd hs hsize) hsize
 
-theorem question_6_5_order_one : K.Question_6_5 n 1 := by
+theorem question_6_3_order_one : K.Question_6_3 n 1 := by
   intro ha hc hd hs _ p hsize
   exact K.theorem_1_9 ha hc hd (K.bisectional_at_order_one ha hc hd hs hsize) hsize
 
@@ -190,18 +190,18 @@ section Curves
 
 variable [ChartedSpace (Fin 1 → ℂ) X] [IsManifold 𝓘(ℂ, Fin 1 → ℂ) 1 X]
 
-theorem question_6_3_curve (d : ℕ) : K.Question_6_3 1 d := by
+theorem question_6_1_curve (d : ℕ) : K.Question_6_1 1 d := by
   intro ha hc hd hs hpos p hsize
   have hb := K.bisectional_of_sectional_curve (K.real_dimension_of_atlas ha p) hs
   exact (K.theorem_1_6_paper ha hc hd hb le_rfl hpos hsize).2
 
-theorem question_6_4_curve [MeasurableSpace X] [BorelSpace X] (d : ℕ) :
-    K.Question_6_4 1 d := by
+theorem question_6_2_curve [MeasurableSpace X] [BorelSpace X] (d : ℕ) :
+    K.Question_6_2 1 d := by
   intro ha hc hd hs _ p hsize
   have hb := K.bisectional_of_sectional_curve (K.real_dimension_of_atlas ha p) hs
   exact K.theorem_1_8_paper ha hc hd hb hsize
 
-theorem question_6_5_curve (d : ℕ) : K.Question_6_5 1 d := by
+theorem question_6_3_curve (d : ℕ) : K.Question_6_3 1 d := by
   intro ha hc hd hs _ p hsize
   have hb := K.bisectional_of_sectional_curve (K.real_dimension_of_atlas ha p) hs
   exact K.theorem_1_9 ha hc hd hb hsize

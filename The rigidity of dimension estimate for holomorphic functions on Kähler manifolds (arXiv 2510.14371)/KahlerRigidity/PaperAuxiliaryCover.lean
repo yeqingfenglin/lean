@@ -28,8 +28,8 @@ variable {m n d : ℕ} {X : Type*} [MetricSpace X] [PreconnectedSpace X]
   [ChartedSpace (Fin n → ℂ) X] {g : RiemannianMetric m X} {D : LeviCivitaData g}
   {K : ParallelComplexStructure D} (L : KahlerLift n K)
 
-/-- Lemma 2.6. Invariance holds for arbitrary functions. Growth is
-preserved for holomorphic functions at the indicated integral order. -/
+/-- Lemma 2.6. Invariance holds for arbitrary complex-valued functions.
+Growth is preserved for holomorphic functions at the indicated integral order. -/
 theorem lemma_2_6 (hc : MetricComplete g)
     (hd : ∀ x y, dist x y = (g.edist x y).toReal) (q : L.V) (d : ℕ) :
     (∀ f : X → ℂ, ∀ τ : L.V → L.V, L.proj ∘ τ = L.proj →

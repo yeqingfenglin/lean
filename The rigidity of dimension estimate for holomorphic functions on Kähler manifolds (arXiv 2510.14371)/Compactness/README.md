@@ -1,7 +1,8 @@
 # Measured compactness, uniformization and sharp dimension bounds
 
-This project completes the proofs in [Chu, Deng, Hao and Li, arXiv
-2510.14371v2](https://arxiv.org/abs/2510.14371v2). It combines measured
+This project proves the main results of [Chu, Deng, Hao and Li, arXiv
+2510.14371v2](https://arxiv.org/abs/2510.14371v2) with the qualifications
+in [Corrections and scope](../Corrections.md). It combines measured
 compactness, the §4 comparison of growth spaces, uniformization under
 maximal volume growth and the results of the paper library. See the
 [numbered index](../PaperIndex.md) and [RigidityCompactness.lean](RigidityCompactness.lean).
@@ -40,6 +41,12 @@ open KahlerRigidity.Liu.ParallelComplexStructure
 #check KahlerRigidity.largest_and_second_largest
 #check KahlerRigidity.sharp_thresholds
 ```
+
+The [paper supplement](../Corrections.md) includes the [closed fundamental form
+version](Applications/StandardCheck.lean), [order and dimension statements
+including zero](Applications/SectionTwoCorrections.lean), and the
+[alternating comparison maps](Applications/AlternatingCheck.lean) for Lemma 4.1.
+All are imported by `RigidityCompactness`.
 
 [Statement.lean](Statement.lean) tests the public conclusions, including
 the dimension of the entire limit, simultaneous limits, volume bounds, uniformization,
@@ -191,7 +198,7 @@ states both thresholds together. [SharpThresholds.lean](Applications/SharpThresh
 proves minimality of all three integer bounds with the examples in the paper.
 
 [SectionalQuestions.lean](Applications/SectionalQuestions.lean)
-proves the order-one and curve cases of Questions 6.3–6.5. The [sectional
+proves the order-one and curve cases of Questions 6.1–6.3. The [sectional
 null directions](Applications/SectionalNullity.lean) give further necessary
 conditions. The [introductory conjectures](Applications/IntroductoryStatements.lean)
 are formal propositions. The projective target has [affine
@@ -210,6 +217,8 @@ for the recorded results.
 lake build
 lake env lean -j1 Audit.lean
 lake env lean -j1 Statement.lean
+lake env lean -j1 DependencyCheck.lean
+lake env lean -j1 Probe.lean
 lake env lean -j1 --run Replay.lean
 ```
 
@@ -222,6 +231,7 @@ including private ones, and follows dependencies through proof terms.
 The checks include the independent compactness arguments, the simultaneous
 limits, 65 references for Theorem 1.9 and independence of the volume
 uniformization result from both dimension thresholds.
+[DependencyCheck.lean](DependencyCheck.lean) checks transitive references to the earlier conditional reductions and traces the main proof paths. [Probe.lean](Probe.lean) displays the public definitions and hypotheses.
 [Replay.lean](Replay.lean) rebuilds the
 logical declarations in a kernel environment initialized only with the
 external imports. It compares repeated theorem statements and proof

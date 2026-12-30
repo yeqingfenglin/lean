@@ -189,7 +189,7 @@ theorem dimension_le_sectionalNullSpan
   exact lower_jet_detection (K.coordinates ha hd q) ht (K.sectionalNullSpan n q)
     (K.peak_in_sectionalNullSpan ha hc hd hs hpos q)
 
-/-- A necessary condition in Question 6.3. A proper complex span of
+/-- A necessary condition in Question 6.1. A proper complex span of
 the zero directions at even a single point forces the dimension below
 the first rigidity threshold. -/
 theorem sectionalNullSpan_eq_top
@@ -224,7 +224,7 @@ theorem dimension_le_of_positive_sectional_point
   have hb := K.dimension_le_sectionalNullSpan ha hc hd hs hpos p q
   rwa [he,finrank_bot,zero_add,Nat.choose_eq_zero_of_lt (by omega : d-1 < d),add_zero] at hb
 
-/-- In the range d ≤ n the hypotheses in Questions 6.4 and 6.5 already
+/-- In the range d ≤ n the hypotheses in Questions 6.2 and 6.3 already
 force a zero holomorphic sectional direction through every point. -/
 theorem null_direction_of_third_threshold
     (ha : K.AtlasCompatible n) (hc : MetricComplete g)

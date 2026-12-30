@@ -26,8 +26,14 @@ try {
     $statements = @(lean -j1 Statement.lean)
     if ($LASTEXITCODE -ne 0) { $statements; throw 'The application statements did not check.' }
     $examples = @(Select-String -Path 'Statement.lean' -Pattern '^example\b').Count
-    if ($examples -ne 25) { throw 'Unexpected count of application statements.' }
+    if ($examples -ne 31) { throw 'Unexpected count of application statements.' }
     Write-Output "All $examples application statements passed."
+    $paths = @(lean -j1 DependencyCheck.lean)
+    if ($LASTEXITCODE -ne 0) { $paths; throw 'Conditional dependency check failed.' }
+    $paths
+    $signatures = @(lean -j1 Probe.lean)
+    if ($LASTEXITCODE -ne 0) { $signatures; throw 'Public signature inspection failed.' }
+    Write-Output 'The definitions and theorem signatures in Probe.lean checked.'
     $replay = @(lean -j1 --run Replay.lean)
     if ($LASTEXITCODE -ne 0) { $replay; throw 'Kernel replay failed.' }
     $replay

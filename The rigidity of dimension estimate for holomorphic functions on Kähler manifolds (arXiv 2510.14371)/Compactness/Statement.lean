@@ -339,3 +339,51 @@ example {Y : Type*} [MetricSpace Y] (A : Subalgebra ℂ (Y → ℂ)) (q r : Y)
     degree_center_eq q r f,growthSpectrum_center_eq A q r d⟩
 
 end KahlerRigidity.Liu.ParallelComplexStructure
+
+namespace KahlerRigidity.PaperSupplement
+
+open Liu PaperMixed
+
+/- The zero function, the point, and the case of no real variables. -/
+example {m n : ℕ} {X : Type*} [MetricSpace X] [ConnectedSpace X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin m)) X] [IsManifold (𝓡 m) ∞ X]
+    [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) 1 X]
+    {g : RiemannianMetric m X} {D : LeviCivitaData g} (K : ParallelComplexStructure D)
+    (ha : K.AtlasCompatible n) (hd : ∀ x y, dist x y = (g.edist x y).toReal) (p : X) :
+    ∀ k, CovariantVanishing D p (fun _ => 0) k := by
+  intro k
+  apply (covariantVanishing_iff_le_orderAt K ha hd p 0 k).mpr
+  rw [(orderAt_eq_top _ _).mpr rfl]
+  exact le_top
+
+example (p d : ℕ) :
+    Module.finrank ℂ (mixedSpace p 0 d) = (p+d).choose d ∧
+      Module.finrank ℂ (mixedSpace p 0 d) ≤ (d+1)^p := by
+  exact ⟨full_space (.inl rfl),by simpa using remark_2_11_ii_all p 0 d⟩
+
+example (d : ℕ) : Module.finrank ℂ (harmonicSpace 0 d) = 1 := by
+  simp [remark_2_10_all]
+
+example (p q : ℕ) : Module.finrank ℂ (mixedSpace p q 0) = 1 := by
+  rw [full_space (.inr (by decide)),Nat.choose_zero_right]
+
+example : (∃ φ, StrictMono φ ∧ Alternating.twoLimits φ) ∧ ¬ Alternating.twoLimits id :=
+  Alternating.subsequence_matters
+
+/- Direct use of Theorems 1.8 and 1.9 from the closed fundamental form. -/
+example {m n : ℕ} {X : Type*} [TopologicalSpace X] [T3Space X] [ConnectedSpace X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin m)) X] [IsManifold (𝓡 m) ∞ X]
+    [ChartedSpace (Fin n → ℂ) X] [IsManifold 𝓘(ℂ, Fin n → ℂ) 1 X]
+    (g : RiemannianMetric m X) (H : HermitianData g) (ha : H.Compatible n)
+    (hc : H.Closed) (hcomplete : letI := g.toMetricSpace; CompleteSpace X)
+    (hb : nonnegativeBisectional g H) :
+    letI := g.toMetricSpace
+    letI : MeasurableSpace X := borel X
+    letI : BorelSpace X := ⟨rfl⟩
+    (∃ (p : X) (d : ℕ), 1 ≤ d ∧ ↑((n-1+d).choose d + 1) ≤ Module.rank ℂ (O n p d)) →
+      (∃ q : X, ∃ c : ℝ, 0 < c ∧ ∀ r : ℝ, 0 < r →
+        c * r^(2*n) ≤ (g.volumeMeasure (g.ball q r)).toReal) ∧
+      BiholomorphicToSpace n X :=
+  (from_closed_main g H ha hc hcomplete hb).2.2
+
+end KahlerRigidity.PaperSupplement
