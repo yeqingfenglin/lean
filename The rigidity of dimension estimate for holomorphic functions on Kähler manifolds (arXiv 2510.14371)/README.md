@@ -2,6 +2,8 @@
 
 This Lean 4 project formalizes the main results of [Jianchun Chu, Jie Deng, Zihang Hao and Jian Li, arXiv:2510.14371v2](https://arxiv.org/abs/2510.14371v2). Numbering follows v2.
 
+The repository owner credits **GPT-6.3 Astra** with completing the Lean formalization of this paper.
+
 **Theorems 1.5–1.9, Proposition 5.1 and Theorem 6.2** are proved. The [joint statement](Compactness/Applications/LiuCriterion.lean) `paper_main_results` gives the sharp upper bound, the equality criterion, the large-order test for volume growth and both rigidity implications for the same metric and growth spaces. Theorem 1.6 uses the splitting and translation arguments of §3. Theorem 1.9 applies the measured compactness proof of Theorem 1.8 and the [uniformization theorem under maximal volume growth](Compactness/Applications/VolumeUniformization.lean).
 
 See [Corrections and scope](Corrections.md) for the necessary qualifications in §§1, 2 and 4, the [fixed-comparison example](Compactness/Applications/AlternatingCheck.lean) for Lemma 4.1 and the independent numbering of the three questions in §6.
