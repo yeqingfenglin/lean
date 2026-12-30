@@ -94,6 +94,74 @@ theorem inverse_radius_bound [T2Space M]
 /-- For a tail of length L, take the unnormalized terminal velocity and
 its complex rotation. The first second derivative is nonpositive, the
 second is at most L. The radial differential is exactly L. -/
+theorem inverse_radius_gradient_pair [T2Space M] (K : ParallelComplexStructure D)
+    (hsec : RadialParallelNonneg D K.J)
+    {e : EuclideanSpace ℝ (Fin n) → M} {R : ℝ}
+    (he : ContMDiffOn (𝓡 n) (𝓡 n) ∞ e (Metric.ball 0 R))
+    (hnorm : ∀ a b, g.pullbackCoefficients e 0 a b = inner ℝ a b)
+    (hradial : ∀ v ∈ Metric.ball 0 R,
+      g.IsGeodesicOn (fun r : ℝ => e (r • v))
+        {r : ℝ | r • v ∈ Metric.ball 0 R})
+    (B : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) M)
+    (heB : EqOn e B B.source)
+    (hB : ContMDiffOn (𝓡 n) (𝓡 n) ∞ B B.source)
+    (hBi : ContMDiffOn (𝓡 n) (𝓡 n) ∞ B.symm B.target)
+    {v : EuclideanSpace ℝ (Fin n)} (hv : v ∈ Metric.ball 0 R) (hvB : v ∈ B.source)
+    (hv0 : v ≠ 0)
+    (hmin : g.edist (e 0) (e v) = ENNReal.ofReal ‖v‖)
+    (c : ℝ) :
+    let ρ := fun y => c + ‖B.symm y‖
+    ∃ V : TangentSpace (𝓡 n) (e v),
+      g.inner (e v) V V = ‖v‖^2 ∧
+      D.gradient ρ (e v) = ‖v‖⁻¹ • V ∧
+      mvfderiv (𝓡 n) ρ (e v) V = ‖v‖ ∧
+      D.hessian ρ (e v) V V ≤ 0 ∧
+      D.hessian ρ (e v) (K.J (e v) V) (K.J (e v) V) ≤ ‖v‖ := by
+  intro ρ
+  let V := mfderiv (𝓡 n) (𝓡 n) e v v
+  have heq : e =ᶠ[𝓝 v] B :=
+    Filter.eventuallyEq_of_mem (B.open_source.mem_nhds hvB) heB
+  have hg := g.radial_gauss_identity D he hnorm hradial v hv
+  have hV : g.inner (e v) V V = ‖v‖^2 := (hg v).trans (real_inner_self_eq_norm_sq v)
+  have hs := smooth_inverse_branch_radius B hBi (B.map_source hvB)
+    (by simpa only [B.left_inv hvB] using hv0)
+  rw [← heq.self_of_nhds] at hs
+  have hr := norm_pos_iff.mpr hv0
+  have hgrad : D.gradient (fun y => ‖B.symm y‖) (e v) = ‖v‖⁻¹ • V := by
+    unfold V
+    rw [heq.mfderiv_eq, heq.self_of_nhds] at hg ⊢
+    rw [D.gradient_radial_coordinate B hB hBi hvB hv0 hg, map_smul]
+  have hd : mvfderiv (𝓡 n) (fun y => ‖B.symm y‖) (e v) V = ‖v‖ := by
+    rw [← D.inner_gradient]
+    rw [hgrad, map_smul, smul_apply, smul_eq_mul, hV]
+    field_simp
+  refine ⟨V, hV, ?_, ?_, ?_, ?_⟩
+  · rw [← hgrad]
+    apply (g.inner_isInvertible _).injective
+    ext w
+    unfold ρ
+    rw [D.inner_gradient, D.inner_gradient,
+      mvfderiv_fun_add mdifferentiableAt_const (hs.mdifferentiableAt (by simp)),
+      mvfderiv_const, zero_add]
+  · unfold ρ
+    rw [mvfderiv_fun_add mdifferentiableAt_const (hs.mdifferentiableAt (by simp)),
+      mvfderiv_const, zero_add, hd]
+  · have ht := inverse_radius_bound (RadialParallelNonneg.identity D)
+      he hnorm hradial B heB hB hBi hv hvB hv0 hmin V rfl
+    rw [hd, hV] at ht
+    unfold ρ
+    rw [D.hessian_const_add_at hs]
+    exact nonpos_of_mul_nonpos_right (by linarith only [ht] :
+      ‖v‖ * D.hessian (fun y => ‖B.symm y‖) (e v) V V ≤ 0) hr
+  · have ht := inverse_radius_bound hsec
+      he hnorm hradial B heB hB hBi hv hvB hv0 hmin (K.J (e v) V) rfl
+    rw [K.isometry, hV] at ht
+    unfold ρ
+    rw [D.hessian_const_add_at hs]
+    apply (mul_le_mul_iff_of_pos_left hr).mp
+    rw [← sq]
+    exact (le_add_of_nonneg_right (sq_nonneg _)).trans ht
+
 theorem inverse_radius_pair [T2Space M] (K : ParallelComplexStructure D)
     (hsec : RadialParallelNonneg D K.J)
     {e : EuclideanSpace ℝ (Fin n) → M} {R : ℝ}
@@ -115,43 +183,9 @@ theorem inverse_radius_pair [T2Space M] (K : ParallelComplexStructure D)
       mvfderiv (𝓡 n) ρ (e v) V = ‖v‖ ∧
       D.hessian ρ (e v) V V ≤ 0 ∧
       D.hessian ρ (e v) (K.J (e v) V) (K.J (e v) V) ≤ ‖v‖ := by
-  intro ρ
-  let V := mfderiv (𝓡 n) (𝓡 n) e v v
-  have heq : e =ᶠ[𝓝 v] B :=
-    Filter.eventuallyEq_of_mem (B.open_source.mem_nhds hvB) heB
-  have hg := g.radial_gauss_identity D he hnorm hradial v hv
-  have hV : g.inner (e v) V V = ‖v‖^2 := (hg v).trans (real_inner_self_eq_norm_sq v)
-  have hs := smooth_inverse_branch_radius B hBi (B.map_source hvB)
-    (by simpa only [B.left_inv hvB] using hv0)
-  rw [← heq.self_of_nhds] at hs
-  have hr := norm_pos_iff.mpr hv0
-  have hd : mvfderiv (𝓡 n) (fun y => ‖B.symm y‖) (e v) V = ‖v‖ := by
-    rw [← D.inner_gradient]
-    have hgrad : D.gradient (fun y => ‖B.symm y‖) (e v) = ‖v‖⁻¹ • V := by
-      unfold V
-      rw [heq.mfderiv_eq, heq.self_of_nhds] at hg ⊢
-      rw [D.gradient_radial_coordinate B hB hBi hvB hv0 hg, map_smul]
-    rw [hgrad, map_smul, smul_apply, smul_eq_mul, hV]
-    field_simp
-  refine ⟨V, ?_, ?_, ?_⟩
-  · unfold ρ
-    rw [mvfderiv_fun_add mdifferentiableAt_const (hs.mdifferentiableAt (by simp)),
-      mvfderiv_const, zero_add, hd]
-  · have ht := inverse_radius_bound (RadialParallelNonneg.identity D)
-      he hnorm hradial B heB hB hBi hv hvB hv0 hmin V rfl
-    rw [hd, hV] at ht
-    unfold ρ
-    rw [D.hessian_const_add_at hs]
-    exact nonpos_of_mul_nonpos_right (by linarith only [ht] :
-      ‖v‖ * D.hessian (fun y => ‖B.symm y‖) (e v) V V ≤ 0) hr
-  · have ht := inverse_radius_bound hsec
-      he hnorm hradial B heB hB hBi hv hvB hv0 hmin (K.J (e v) V) rfl
-    rw [K.isometry, hV] at ht
-    unfold ρ
-    rw [D.hessian_const_add_at hs]
-    apply (mul_le_mul_iff_of_pos_left hr).mp
-    rw [← sq]
-    exact (le_add_of_nonneg_right (sq_nonneg _)).trans ht
+  obtain ⟨V, _, _, h⟩ := inverse_radius_gradient_pair K hsec he hnorm hradial B
+    heB hB hBi hv hvB hv0 hmin c
+  exact ⟨V, h⟩
 
 set_option maxHeartbeats 1200000 in
 /-- Calabi's trick. Shift the pole by half of ε, so the tail is strictly

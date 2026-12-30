@@ -25,7 +25,9 @@ try {
     $audit
     $statements = @(lean -j1 Statement.lean)
     if ($LASTEXITCODE -ne 0) { $statements; throw 'The application statements did not check.' }
-    Write-Output 'Both application statements passed.'
+    $examples = @(Select-String -Path 'Statement.lean' -Pattern '^example\b').Count
+    if ($examples -ne 25) { throw 'Unexpected count of application statements.' }
+    Write-Output "All $examples application statements passed."
     $replay = @(lean -j1 --run Replay.lean)
     if ($LASTEXITCODE -ne 0) { $replay; throw 'Kernel replay failed.' }
     $replay
@@ -41,12 +43,13 @@ try {
     $copies = [int]$Matches[1]
     $helpers = [int]$Matches[2]
     $replayed = $count - $helpers
-    if ($entries -ne ($count + $copies) -or
+    $sources = 2 + @(Get-ChildItem -LiteralPath 'CheegerColding', 'Applications', '../KahlerRigidity' -Recurse -File -Filter '*.lean').Count
+    if ($modules -ne $sources -or $entries -ne ($count + $copies) -or
         $replay -notcontains "Replayed $replayed distinct declarations in $modules modules." -or
         $audit -notcontains "Compiler recursion helpers outside the proof graph total $helpers.") {
-        throw 'The audit and the kernel replay disagree on coverage.'
+        throw 'The combined source, audit and kernel replay counts disagree.'
     }
-    Write-Output 'The audit and kernel replay counts agree.'
+    Write-Output 'The combined source, audit and kernel replay counts agree.'
 } finally {
     $env:LEAN_NUM_THREADS = $threads
     Pop-Location

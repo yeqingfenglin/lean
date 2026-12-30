@@ -1,6 +1,6 @@
 # Three-circle and gradient estimates
 
-This guide describes the source estimates used in the [rigidity paper](README.md) and the [uniformization project](../Uniformization%20under%20maximal%20volume%20growth%20%28Gang%20Liu%2C%20arXiv%201606.08958%29/). The [compactness proof](Compactness/README.md) constructs the Euclidean model used in [the limit argument](CheegerColding.md).
+This guide describes the source estimates used in the [rigidity paper](README.md) and the [uniformization argument](Compactness/Applications/VolumeUniformization.lean). The [compactness proof](Compactness/README.md) constructs the Euclidean model used in [the limit argument](CheegerColding.md).
 
 ## Using both estimates
 

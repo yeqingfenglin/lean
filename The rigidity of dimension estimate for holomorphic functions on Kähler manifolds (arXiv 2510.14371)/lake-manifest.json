@@ -15,6 +15,18 @@
       "configFile": "lakefile.toml"
     },
     {
+      "url": "https://github.com/MingchenXia/pshd-lean",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "0f659d78f788b34592f4df1d951174ecdc3d88e4",
+      "name": "PshLines",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "0f659d78f788b34592f4df1d951174ecdc3d88e4",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover/comparator",
       "type": "git",
       "subDir": null,

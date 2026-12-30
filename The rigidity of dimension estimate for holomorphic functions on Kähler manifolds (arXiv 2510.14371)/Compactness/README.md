@@ -1,9 +1,10 @@
-# Measured compactness for Kähler dimension rigidity
+# Measured compactness, uniformization and sharp dimension bounds
 
-This project checks the compactness step in Section 4 of *The rigidity of
-dimension estimate for holomorphic functions on Kähler manifolds*
-([arXiv 2510.14371v2](https://arxiv.org/abs/2510.14371v2)) and its application
-to Theorem 1.8. The entry point is [RigidityCompactness.lean](RigidityCompactness.lean).
+This project completes the proofs in [Chu, Deng, Hao and Li, arXiv
+2510.14371v2](https://arxiv.org/abs/2510.14371v2). It combines measured
+compactness, the §4 comparison of growth spaces, uniformization under
+maximal volume growth and the results of the paper library. See the
+[numbered index](../PaperIndex.md) and [RigidityCompactness.lean](RigidityCompactness.lean).
 This directory is a separate Lake project. It uses the [parent paper
 library](../README.md) through the relative dependency `..`. Keep the
 parent directory when checking out this project. The parent package
@@ -18,14 +19,38 @@ import RigidityCompactness
 #check CheegerColding.BlowDown.compactness_at_infinity
 open KahlerRigidity.Liu.ParallelComplexStructure
 #check compactness_at_infinity
+#check dimension_at_infinity
+#check section_four_geometry
 #check collapsed_measured_limit
 #check collapsed_holomorphic_limit
 #check theorem_1_8_via_compactness
+#check mixed_polynomial_limit
+#check theorem_1_8_section_four
+#check lemma_4_1_and_4_3
+#check theorem_1_7_paper
+#check theorem_1_8_paper
+#check uniformization_of_maximal_volume_growth
+#check theorem_1_9
+#check paper_main_results
+#check KahlerRigidity.liu_criterion_iff
+#check rigidity_theorems
+#check rigidity_by_rank
+#check theorem_6_2_rank
+#check KahlerRigidity.euclidean_real_growth_eq
+#check KahlerRigidity.largest_and_second_largest
+#check KahlerRigidity.sharp_thresholds
 ```
 
-[Statement.lean](Statement.lean) contains two checked uses of the interface.
-The first spells out the moving-ball limit. The second writes the conclusion
-of Theorem 1.8 directly as a positive lower bound on ball volumes.
+[Statement.lean](Statement.lean) tests the public conclusions, including
+the dimension of the entire limit, simultaneous limits, volume bounds, uniformization,
+the joint rigidity theorem, cardinal ranks and optimality.
+[GrowthRank.lean](Applications/GrowthRank.lean) proves that the relevant
+spaces are finite dimensional even on compact manifolds and at real orders.
+The two integer thresholds in `rigidity_by_rank` are compared directly
+with `Module.rank`. [AttainedDimensions.lean](Applications/AttainedDimensions.lean)
+constructs witnesses for the two greatest attainable dimensions.
+[LiuCriterion.lean](Applications/LiuCriterion.lean) states Theorems 1.5–1.9
+together and gives the exact fixed-order test for the volume implication.
 
 ## Geometric input
 
@@ -93,16 +118,86 @@ finrank ℂ (O n p d) ≤ choose (j/2+d) d ≤ choose (n-1+d) d.
 Here `j/2` denotes integer division. The last inequality contradicts the
 threshold. The conclusion is maximal volume growth.
 
-### Scope
+### The comparison of polynomial spaces
 
-The argument directly proves the dimension drop for the Euclidean
-tangents it uses. It makes no assertion about the Hausdorff dimension of
-the whole collapsed limit. The real-coordinate count replaces the paper's
-three cases in mixed coordinates. The function argument concerns the
-whole fixed growth space as used for Theorem 1.8. Arbitrarily varying
-subspaces in the full statement of Liu's lemma, a general mixed complex
-coordinate theorem, and uniformization for Theorem 1.9 are outside this
-package.
+[MixedLimitBridge.lean](Applications/MixedLimitBridge.lean) treats
+varying subspaces on rescalings of the same manifold. The flat frame
+and the parallel complex structure give a single compression of
+multiplication by $i$. For $n+1\le k<2n$ one orthogonal identification
+of $\mathbb R^k$ with $\mathbb C^{k-n}\times\mathbb R^{2n-k}$ works
+at every order on the given subsequence. Restriction to real coordinates
+and holomorphic continuation give explicit polynomials of the same
+degree with harmonic real slices.
+
+[SectionFour.lean](Applications/SectionFour.lean) applies the same
+compression to each limit and its square. The [analytic Hessian computation](../KahlerRigidity/MixedLaplacian.lean)
+identifies the formal Laplacians. With a single real variable, the square
+identity kills its derivative. With two or more, the [intersection with
+the conjugate space](../KahlerRigidity/ConjugateSpace.lean) is independent
+of all real variables. The harmonic dimension formula bounds the sum
+of the two spaces. The resulting dimension is at most $N_3$.
+This argument includes $k\le n$ and the zero-dimensional limit.
+
+### The proofs in Sections 4.1 and 4.2
+
+[SectionFourIdentification.lean](Applications/SectionFourIdentification.lean)
+extracts one limit space for a sequence of subspaces of equal dimension.
+Each limit has an approximating sequence in the prescribed subspaces.
+It converges on every compact set in the limit coordinates and on bounded
+balls on the source. Squaring that same sequence realizes the square at
+order $2d$. When $n<k<2n$, one orthogonal identification gives the mixed
+description of the entire space and its squares. The convergence and both
+descriptions use one subsequence.
+
+[SectionFourFunctions.lean](Applications/SectionFourFunctions.lean) and
+[SectionFourPaper.lean](Applications/SectionFourPaper.lean) use these
+limits in two ways.
+
+* In §4.1, Lemma 2.9 and Remark 2.11 give a bound of order $d^{n-1}$.
+  This yields Theorem 1.7 for a single large integral order.
+  [Remark 4.2](../KahlerRigidity/PaperLiuThreshold.lean) specifies
+  exactly which bound is exceeded.
+* In §4.2, the [conjugation lemmas](../KahlerRigidity/PaperConjugation.lean)
+  and [coefficient induction](../KahlerRigidity/PaperCoefficientInduction.lean)
+  handle the intersections with the conjugate spaces. The [dimension
+  count](../KahlerRigidity/PaperIntersection.lean) gives the sharp bound
+  $N_3$ in the real case, the one-real-variable case and the mixed case with
+  at least two real variables. This proves Theorem 1.8.
+
+[SectionFourDimension.lean](Applications/SectionFourDimension.lean)
+proves that the whole limit has Hausdorff dimension at most $2n-1$.
+The proof finds a regular point in each nonempty open set and excludes
+a full-dimensional Euclidean tangent by the dimension bound. See the
+[geometric proof](../CheegerColding.md#dimension-of-the-entire-collapsed-limit)
+and [CollapsedDimension.lean](CheegerColding/CollapsedDimension.lean).
+
+## From volume growth to Theorem 1.9
+
+[VolumeUniformization.lean](Applications/VolumeUniformization.lean)
+assumes maximal volume growth. The scalar theory in [VolumeJets.lean](Applications/VolumeJets.lean)
+gives a proper tuple and holomorphic functions with prescribed first jets.
+[RadialFrequency.lean](Applications/RadialFrequency.lean),
+[ConeVectorSolve.lean](Applications/ConeVectorSolve.lean) and
+[ConeEuler.lean](Applications/ConeEuler.lean) give local Euler actions.
+The [global derivation](../KahlerRigidity/UniformEuler.lean) and its
+[dynamics](../KahlerRigidity/UniformDynamics.lean) give holomorphic
+coordinates with a holomorphic inverse. The [proof guide](../ProofGuide.md)
+details these steps.
+
+[SecondRigidity.lean](Applications/SecondRigidity.lean) obtains the volume
+hypothesis from Theorem 1.8, using the compatible atlas to determine the
+real dimension. [RigidityTheorems.lean](Applications/RigidityTheorems.lean)
+states both thresholds together. [SharpThresholds.lean](Applications/SharpThresholds.lean)
+proves minimality of all three integer bounds with the examples in the paper.
+
+[SectionalQuestions.lean](Applications/SectionalQuestions.lean)
+proves the order-one and curve cases of Questions 6.3–6.5. The [sectional
+null directions](Applications/SectionalNullity.lean) give further necessary
+conditions. The [introductory conjectures](Applications/IntroductoryStatements.lean)
+are formal propositions. The projective target has [affine
+charts](Applications/ProjectiveCharts.lean), a [compact Hausdorff
+topology](Applications/ProjectiveCompact.lean) and an explicit [identification
+in dimension one](Applications/ProjectiveLine.lean).
 
 ## Verification
 
@@ -119,14 +214,15 @@ lake env lean -j1 --run Replay.lean
 ```
 
 On PowerShell 7, `./Verify.ps1` performs these checks and compares the
-audit and replay counts. It uses one Lean thread. The default Lake
-target contains all six application modules, the selected geometric
-library and the paper modules they import.
+audit and replay counts. It uses one Lean thread. The default Lake target
+imports every local module in both libraries and all applications.
 
-[Audit.lean](Audit.lean) checks every local declaration, including private
-ones, and checks the dependency graph of the final proof. It requires
-explicit references to 23 steps in the compactness route and rejects
-the alternate fixed-ball proof. [Replay.lean](Replay.lean) rebuilds the
+[Audit.lean](Audit.lean) checks the axioms of every local declaration,
+including private ones, and follows dependencies through proof terms.
+The checks include the independent compactness arguments, the simultaneous
+limits, 65 references for Theorem 1.9 and independence of the volume
+uniformization result from both dimension thresholds.
+[Replay.lean](Replay.lean) rebuilds the
 logical declarations in a kernel environment initialized only with the
 external imports. It compares repeated theorem statements and proof
 terms before deduplicating them. The compiler's auxiliary recursion code

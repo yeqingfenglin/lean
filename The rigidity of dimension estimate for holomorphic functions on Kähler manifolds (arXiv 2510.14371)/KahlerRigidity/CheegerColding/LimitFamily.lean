@@ -91,6 +91,39 @@ private theorem independent_at_nodes {F : Fin k → E → ℂ} {z : Fin k → E}
 
 variable [ProperSpace X]
 
+/-- A sequence of subspaces of dimension at least `k` retains `k`
+independent limits. Membership uses the same subsequence as the samples. -/
+theorem varying_limit_family (hc : UniformGradient A) (h : ∀ x, ThreeCircle x A)
+    (p : X) (d : ℕ) (hcont : ∀ f ∈ A, Continuous f)
+    (V : ℕ → Submodule ℂ (X → ℂ)) (hV : ∀ i, V i ≤ growthSpace A p d)
+    (hk : ∀ i, k ≤ Module.finrank ℂ (V i)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∃ (f : Fin k → ℕ → X → ℂ)
+        (F : Fin k → E → ℂ),
+        LinearIndependent ℂ F ∧ (∀ j i, f j i ∈ V (φ i)) ∧
+        (∀ j, TendstoLocallyUniformly (fun i z => f j i (D.sample (φ i) z)) (F j) atTop) ∧
+        (∀ j, Continuous (F j)) ∧ (∀ j x, ‖F j x‖ ≤ (2+‖x‖)^d) ∧
+        (∀ j i y, dist (D.center (φ i)) y ≤ D.scale (φ i) → ‖f j i y‖ ≤ 1) := by
+  have normalized (i : ℕ) : ∃ (g : Fin k → X → ℂ) (y : Fin k → X),
+      (∀ j, g j ∈ V i) ∧ (∀ j, dist (D.center i) (y j) ≤ D.scale i) ∧
+      (∀ j x, dist (D.center i) x ≤ D.scale i → ‖g j x‖ ≤ 1) ∧
+      (∀ j, g j (y j) = 1) ∧ (∀ j a, j < a → g j (y a) = 0) := by
+    have hVi : V i ≤ growthSpace A (D.center i) d := by
+      rw [growthSpace_center_eq A (D.center i) p]
+      exact hV i
+    exact normalized_subfamily (h _) hcont (D.pos i) hVi (hk i)
+  choose f y hf hy hb he ht using normalized
+  let g := fun j i => f i j
+  have hg (j : Fin k) (i : ℕ) : g j i ∈ growthSpace A p d := hV i (hf i j)
+  obtain ⟨φ,hφ,F,hF⟩ := D.simultaneous hc h g hg (fun j i => hb i j)
+  have hlim (j : Fin k) := D.limit_estimates hc h hφ (f := g j ∘ φ)
+    (fun i => hg j (φ i)) (fun i => hb (φ i) j) (hF j)
+  obtain ⟨z,hz,hz'⟩ := D.triangular_nodes hc h (g := g) (y := fun j i => y i j)
+    hg (fun j i => hb i j) (fun j i => hy i j) (fun j i => he i j)
+    (fun j a hja i => ht i j a hja) hφ hF (fun j => (hlim j).1)
+  exact ⟨φ,hφ,fun j => g j ∘ φ,F,independent_at_nodes hz hz',fun j i => hf (φ i) j,
+    hF,fun j => (hlim j).1,fun j => (hlim j).2,fun j i => hb (φ i) j⟩
+
 /-- The limiting family retains the full finrank of the fixed growth space
 and a common system of approximating maps. -/
 theorem limit_family (hc : UniformGradient A) (h : ∀ x, ThreeCircle x A)
@@ -101,24 +134,8 @@ theorem limit_family (hc : UniformGradient A) (h : ∀ x, ThreeCircle x A)
         LinearIndependent ℂ F ∧ (∀ j i, f j i ∈ growthSpace A p d) ∧
         (∀ j, TendstoLocallyUniformly (fun i z => f j i (D.sample (φ i) z)) (F j) atTop) ∧
         (∀ j, Continuous (F j)) ∧ (∀ j x, ‖F j x‖ ≤ (2+‖x‖)^d) ∧
-        (∀ j i y, dist (D.center (φ i)) y ≤ D.scale (φ i) → ‖f j i y‖ ≤ 1) := by
-  let k := Module.finrank ℂ (growthSpace A p d)
-  have normalized (i : ℕ) : ∃ (g : Fin k → X → ℂ) (y : Fin k → X),
-      (∀ j, g j ∈ growthSpace A p d) ∧ (∀ j, dist (D.center i) (y j) ≤ D.scale i) ∧
-      (∀ j x, dist (D.center i) x ≤ D.scale i → ‖g j x‖ ≤ 1) ∧
-      (∀ j, g j (y j) = 1) ∧ (∀ j a, j < a → g j (y a) = 0) := by
-    rw [growthSpace_center_eq A p (D.center i)]
-    exact normalized_family (h _) hcont (D.pos i) (by
-      rw [growthSpace_center_eq A (D.center i) p])
-  choose f y hf hy hb he ht using normalized
-  let g := fun j i => f i j
-  obtain ⟨φ,hφ,F,hF⟩ := D.simultaneous hc h g (fun j i => hf i j) (fun j i => hb i j)
-  have hlim (j : Fin k) := D.limit_estimates hc h hφ (f := g j ∘ φ)
-    (fun i => hf (φ i) j) (fun i => hb (φ i) j) (hF j)
-  obtain ⟨z,hz,hz'⟩ := D.triangular_nodes hc h (g := g) (y := fun j i => y i j)
-    (fun j i => hf i j) (fun j i => hb i j) (fun j i => hy i j) (fun j i => he i j)
-    (fun j a hja i => ht i j a hja) hφ hF (fun j => (hlim j).1)
-  exact ⟨φ,hφ,fun j => g j ∘ φ,F,independent_at_nodes hz hz',fun j i => hf (φ i) j,
-    hF,fun j => (hlim j).1,fun j => (hlim j).2,fun j i => hb (φ i) j⟩
+        (∀ j i y, dist (D.center (φ i)) y ≤ D.scale (φ i) → ‖f j i y‖ ≤ 1) :=
+  D.varying_limit_family hc h p d hcont (fun _ => growthSpace A p d)
+    (fun _ => le_rfl) (fun _ => le_rfl)
 
 end KahlerRigidity.CheegerColding.BlowDown

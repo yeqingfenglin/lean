@@ -36,12 +36,12 @@ theorem realConstant_pos (m : ℕ) : 0 < realConstant m := by
   positivity
 
 /-- Scale-invariant interior Lipschitz estimate for a real harmonic function. -/
-theorem abs_sub_le (D : LeviCivitaData g) (hm : 0 < m) (hc : MetricComplete g)
+theorem abs_sub_le_on (D : LeviCivitaData g) (hm : 0 < m) (hc : MetricComplete g)
     (hd : ∀ x y, dist x y = (g.edist x y).toReal)
     (hRic : ∀ z (v : TangentSpace (𝓡 (m+1)) z), 0 ≤ D.ricci z v v)
     {u : X → ℝ} (hu : ContMDiff (𝓡 (m+1)) 𝓘(ℝ, ℝ) ∞ u)
-    (hΔ : ∀ z, D.laplacian u z = 0)
-    {p x y : X} {r M : ℝ} (hr : 0 < r) (hM : 0 < M)
+    {p x y : X} {r M : ℝ} (hΔ : ∀ z, dist p z < 2*r → D.laplacian u z = 0)
+    (hr : 0 < r) (hM : 0 < M)
     (hbound : ∀ z, dist p z ≤ 2*r → |u z| ≤ M)
     (hx : dist p x ≤ r) (hy : dist p y ≤ r) :
     |u x - u y| ≤ realConstant m * M * (dist x y / r) := by
@@ -54,7 +54,10 @@ theorem abs_sub_le (D : LeviCivitaData g) (hm : 0 < m) (hc : MetricComplete g)
         rw [dist_comm] at hz
         linarith only [dist_triangle p x z, hx, hz, hnear]
       apply gradient_le_of_abs_le D hm hc hRic (p := z) (by positivity : 0 < r/4)
-        hM hu.contMDiffOn (fun w _ => hΔ w)
+        hM hu.contMDiffOn
+      · intro w hw
+        rw [← hd z w] at hw
+        exact hΔ w (by linarith only [dist_triangle p z w, hpz, hw])
       · intro w hw
         rw [← hd z w] at hw
         exact hbound w (by linarith only [dist_triangle p z w, hpz, hw])
@@ -76,6 +79,17 @@ theorem abs_sub_le (D : LeviCivitaData g) (hm : 0 < m) (hc : MetricComplete g)
       (hbound y (by linarith))).trans (le_trans ?_ hlow))
     unfold realConstant
     nlinarith only [mul_pos hC hM]
+
+theorem abs_sub_le (D : LeviCivitaData g) (hm : 0 < m) (hc : MetricComplete g)
+    (hd : ∀ x y, dist x y = (g.edist x y).toReal)
+    (hRic : ∀ z (v : TangentSpace (𝓡 (m+1)) z), 0 ≤ D.ricci z v v)
+    {u : X → ℝ} (hu : ContMDiff (𝓡 (m+1)) 𝓘(ℝ, ℝ) ∞ u)
+    (hΔ : ∀ z, D.laplacian u z = 0)
+    {p x y : X} {r M : ℝ} (hr : 0 < r) (hM : 0 < M)
+    (hbound : ∀ z, dist p z ≤ 2*r → |u z| ≤ M)
+    (hx : dist p x ≤ r) (hy : dist p y ≤ r) :
+    |u x - u y| ≤ realConstant m * M * (dist x y / r) :=
+  abs_sub_le_on D hm hc hd hRic hu (fun z _ => hΔ z) hr hM hbound hx hy
 
 end ChengYau
 

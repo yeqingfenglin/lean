@@ -53,7 +53,7 @@ def main : IO Unit := do
       else
         constants := constants.insert ci.name ci
   let count := seen.toList.length
-  unless count == 495 do throw <| IO.userError s!"Unexpected number of modules {count}"
+  unless count == 1158 do throw <| IO.userError s!"Unexpected number of modules {count}"
   for n in compiled do
     unless constants.contains n.getPrefix do
       throw <| IO.userError s!"No logical definition for {n}"

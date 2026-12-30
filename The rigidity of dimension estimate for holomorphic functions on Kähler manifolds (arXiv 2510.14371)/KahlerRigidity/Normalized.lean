@@ -55,10 +55,11 @@ variable [ProperSpace X]
 /-- At every scale, choose functions bounded by one on the normalized ball,
 with a triangular matrix of values and ones on its diagonal. This avoids
 assuming independence of the eventual limit family. -/
-theorem normalized_family (h : ThreeCircle p A) (hc : ∀ f ∈ A, Continuous f)
-    (hr : 0 < r) (hk : k ≤ Module.finrank ℂ (growthSpace A p d)) :
+theorem normalized_subfamily (h : ThreeCircle p A) (hc : ∀ f ∈ A, Continuous f)
+    (hr : 0 < r) {V : Submodule ℂ (X → ℂ)} (hV : V ≤ growthSpace A p d)
+    (hk : k ≤ Module.finrank ℂ V) :
     ∃ (g : Fin k → X → ℂ) (y : Fin k → X),
-      (∀ i, g i ∈ growthSpace A p d) ∧ (∀ i, dist p (y i) ≤ r) ∧
+      (∀ i, g i ∈ V) ∧ (∀ i, dist p (y i) ≤ r) ∧
       (∀ i x, dist p x ≤ r → ‖g i x‖ ≤ 1) ∧
       (∀ i, g i (y i) = 1) ∧ (∀ i j, i < j → g i (y j) = 0) := by
   induction k with
@@ -66,11 +67,11 @@ theorem normalized_family (h : ThreeCircle p A) (hc : ∀ f ∈ A, Continuous f)
     refine ⟨Fin.elim0, Fin.elim0, ?_, ?_, ?_, ?_, ?_⟩ <;> intro i <;> exact Fin.elim0 i
   | succ k ih =>
     obtain ⟨g,y,hg,hy,hb,he,ht⟩ := ih (by omega)
-    obtain ⟨f,hf,hne,hz⟩ := zero_at_nodes (growthSpace A p d) y hk
-    obtain ⟨w,hw,hw'⟩ := h.detects hr hf hne
+    obtain ⟨f,hf,hne,hz⟩ := zero_at_nodes V y hk
+    obtain ⟨w,hw,hw'⟩ := h.detects hr (hV hf) hne
     have hw₀ : w ∈ Metric.closedBall p r := by rw [Metric.mem_closedBall,dist_comm]; exact hw
     obtain ⟨z,hz',hmax⟩ := (isCompact_closedBall p r).exists_isMaxOn ⟨w,hw₀⟩
-      (hc f hf.1).norm.continuousOn
+      (hc f (hV hf).1).norm.continuousOn
     have hp : 0 < ‖f z‖ := (norm_pos_iff.mpr hw').trans_le (hmax hw₀)
     have hzn := norm_pos_iff.mp hp
     let u := (f z)⁻¹ • f
@@ -81,7 +82,7 @@ theorem normalized_family (h : ThreeCircle p A) (hc : ∀ f ∈ A, Continuous f)
     refine ⟨Fin.cons u g, Fin.cons z y, ?_, ?_, ?_, ?_, ?_⟩
     · intro i
       cases i using Fin.cases with
-      | zero => exact (growthSpace A p d).smul_mem _ hf
+      | zero => exact V.smul_mem _ hf
       | succ i => simpa using hg i
     · intro i
       cases i using Fin.cases with
@@ -102,6 +103,15 @@ theorem normalized_family (h : ThreeCircle p A) (hc : ∀ f ∈ A, Continuous f)
         cases i using Fin.cases with
         | zero => simp [u,hz]
         | succ i => simpa using ht i j (Fin.succ_lt_succ_iff.mp hij)
+
+/-- Normalization on the full growth space. -/
+theorem normalized_family (h : ThreeCircle p A) (hc : ∀ f ∈ A, Continuous f)
+    (hr : 0 < r) (hk : k ≤ Module.finrank ℂ (growthSpace A p d)) :
+    ∃ (g : Fin k → X → ℂ) (y : Fin k → X),
+      (∀ i, g i ∈ growthSpace A p d) ∧ (∀ i, dist p (y i) ≤ r) ∧
+      (∀ i x, dist p x ≤ r → ‖g i x‖ ≤ 1) ∧
+      (∀ i, g i (y i) = 1) ∧ (∀ i j, i < j → g i (y j) = 0) :=
+  normalized_subfamily h hc hr le_rfl hk
 
 /-- Triangular values at limit points prevent a drop of dimension. -/
 theorem independent_of_triangular {P : Fin k → MvPolynomial σ ℂ} {z : Fin k → σ → ℂ}

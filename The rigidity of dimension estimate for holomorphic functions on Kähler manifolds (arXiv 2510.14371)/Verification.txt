@@ -1,25 +1,57 @@
-The rigidity of dimension estimate for holomorphic functions on Kähler manifolds (arXiv 2510.14371)
-Local check on 2026-12-14 (Asia/Shanghai)
-Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+The rigidity of dimension estimate for holomorphic functions on Kähler manifolds
+Chu, Deng, Hao and Li, arXiv 2510.14371v2
+
+This check covers the parent library. It includes the splitting proof
+of Theorem 1.6, the fixed-ball proof of Theorem 1.8, the examples
+and the sectional curvature result. The compactness proof, the general
+Theorem 1.9 and the precise least thresholds are checked together in
+Compactness/Verification.txt.
+
+Checked in the project directory on 2026-12-30 (Asia/Shanghai).
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
 mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 PoincareConjecture 62db01af9388dc1d9b56b66d6674f4c09b2318a2
+PshLines 0f659d78f788b34592f4df1d951174ecdc3d88e4
 
-The paper includes conditional results. Theorem 1.9 for general d still
-requires uniformization. See the theorem signatures and README.md.
+Command
+pwsh -NoProfile -NonInteractive -File ./Verify.ps1 -ParentOnly
 
-Lake used the pinned local dependency cache and a single worker.
-Unchanged modules were reused from the local build cache.
-The build summary omits dependency warnings and routine progress output.
-The audit checks transitive dependencies of private, generated and public
-declarations with their explicit hypotheses. Counts include definitions.
+The single-worker Lake build reused matching artifacts. It reported
+103 warnings in the pinned external PoincareLib and none in local modules.
+Routine build progress and external warnings are omitted below.
+The audit checks local declarations, including private and generated
+ones. Replay begins with external dependencies only. Duplicate theorem
+bodies are compared before deduplication. Compiler recursion helpers
+are excluded from replay in favor of their logical definitions.
 
-$ lake build
-Build completed successfully (3876 jobs).
+Verification output
 
-$ lake env lean -j1 Audit.lean
-Checked 1809 declarations across 154 local modules.
-KahlerRigidity.CheegerColding contains 809 declarations across 93 modules.
+Build completed successfully (10141 jobs).
+Checked 10600 declarations across 665 local modules.
+KahlerRigidity.CheegerColding contains 811 declarations across 93 modules.
 Allowed axioms are propext, Classical.choice and Quot.sound.
+Found 10575 distinct names, including 7 executable recursion helpers.
+Verified 12 proof references for Theorem 1.5.
+Verified 23 proof references for Theorem 1.6.
+Excluded the conditional splitting and uniformization routes from equality and the first rigidity gap.
+Verified 24 proof references for finite holomorphic projection.
+Verified 5 proof references for curve uniformization.
+Verified 12 proof references for the strictly plurisubharmonic envelope.
+Verified 12 proof references for the smooth strictly plurisubharmonic weight.
+Verified 18 proof references for first jet interpolation.
+Verified 15 proof references for the Section 3 splitting argument.
+Verified 13 proof references for local weighted approximation.
+Verified 14 proof references for the translation argument in Section 3.
+Verified 5 proof references for the sectional curvature theorem.
+Verified 6 proof references for holomorphicity of weak tangent fields.
+Verified 15 proof references for the Euler operator and weighted contraction.
+Verified 6 proof references for strictification of the logarithmic exhaustion.
+Verified 7 proof references for the real dimension calculation.
+Verified 6 proof references for the covariant formulation of Theorem 2.5.
+The splitting and translation proof is independent of the contact proof.
+Verified 9 proof references for the real case in Section 4.2.
+Verified 9 proof references for the mixed cases in Section 4.2.
 'KahlerRigidity.CheegerColding.exists_radial_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.CheegerColding.exponentialVolume_map' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.CheegerColding.exponentialVolume_dilation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -197,3 +229,805 @@ KahlerRigidity.flat_cover_rigidity.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Met
 'KahlerRigidity.centeredCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.dimension_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahlerRigidity.flat_cover_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.curvature_zero_of_maximal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.flat_holomorphic_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.flat_of_holomorphic_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_growth_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_dimension_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.curve_dimension_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.exists_universal_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.orderBound_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.dimension_le_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.extremal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.extremal_growth_at_every_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.maximal_jet_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.prescribed_extremal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.extremal_avoiding_subspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.null_tangent_of_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.null_chart_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.chart_surjective_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.dimension_gap_of_positive_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_metric_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_holomorphic_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.linear_biholomorphic_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.biholomorphic_product_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_of_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.dimension_gap_of_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.threshold_iff_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.varying_holomorphic_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.KahlerLift.flat_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerLift.dimension_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.Decomposition.residual_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1_of_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.KahlerFactor.realized_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.linear_extremal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.Extremal.affine_jacobi_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ParallelTranslation.preserves_complex_structure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.ParallelTranslation.holomorphic_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ParallelTranslation.dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.radial_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.normalized_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.BlowDown.varying_limit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.varying_limit_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CheegerColding.GrowthFieldGenerators.open_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CheegerColding.GrowthFieldGenerators.rational_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.product_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CompactFactor.volume_ratio_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.coordinate_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.global_bisectional_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.ExampleMetric.ProductGeometry.proposition_5_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.ExampleMetric.ProductGeometry.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_5.{u_1} {m n d : ℕ} {Y : Type u_1} [MetricSpace Y]
+  [ConnectedSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin m)) Y]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) Y] [ChartedSpace (Fin n → ℂ) Y]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 Y] {g : PoincareMT.RiemannianMetric m Y}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n) (hdim : m = 2 * n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : Y), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hpos : 1 ≤ d) (p : Y) : Module.finrank ℂ ↥(O n p d) ≤ N₁ n d ∧ (Module.finrank ℂ ↥(O n p d) = N₁ n d ↔ FlatAt n p)
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_linear.{u_1} {m n : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : N₂ n 1 + 1 ≤ Module.finrank ℂ ↥(O n p 1)) : FlatAt n p
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_curve.{u_1} {X : Type u_1} [MetricSpace X] [ConnectedSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))) (↑⊤) X]
+  [ChartedSpace (Fin 1 → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin 1 → ℂ)) 1 X]
+  {g : PoincareMT.RiemannianMetric 2 X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X}
+  {d : ℕ} (ha : K.AtlasCompatible 1) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional) (hpos : 1 ≤ d)
+  (hsize : N₂ 1 d + 1 ≤ Module.finrank ℂ ↥(O 1 p d)) : FlatAt 1 p
+KahlerRigidity.Liu.ParallelComplexStructure.curve_dimension_gap.{u_1} {X : Type u_1} [MetricSpace X] [ConnectedSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))) (↑⊤) X]
+  [ChartedSpace (Fin 1 → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin 1 → ℂ)) 1 X]
+  {g : PoincareMT.RiemannianMetric 2 X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {d : ℕ}
+  (ha : K.AtlasCompatible 1) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hpos : 1 ≤ d) (p : X) :
+  Module.finrank ℂ ↥(O 1 p d) ≤ N₁ 1 d ∧
+    (Module.finrank ℂ ↥(O 1 p d) = N₁ 1 d ↔ FlatAt 1 p) ∧ (¬FlatAt 1 p → Module.finrank ℂ ↥(O 1 p d) ≤ N₂ 1 d)
+KahlerRigidity.Liu.ParallelComplexStructure.null_chart_span.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {p : X}
+  [ChartedSpace (EuclideanSpace ℝ (Fin m)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X]
+  {g : PoincareMT.RiemannianMetric m X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D)
+  (ha : K.AtlasCompatible n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hn : 1 ≤ n) (hpos : 1 ≤ d) (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d))
+  (q : X) :
+  Submodule.span ℂ (⇑(d% ↑(chartAt (Fin n → ℂ) q) q) '' {u | u ≠ 0 ∧ D.sectionalCurvature q u ((K.J q) u) = 0}) = ⊤
+KahlerRigidity.Liu.ParallelComplexStructure.chart_surjective_of_threshold.{u_1} {m n d : ℕ} {X : Type u_1}
+  [MetricSpace X] [ConnectedSpace X] [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X]
+  {p : X} [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hn : 1 ≤ n) (hpos : 1 ≤ d) (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d)) (q : X) :
+  Function.Surjective ⇑(d% ↑(chartAt (Fin n → ℂ) q) q)
+KahlerRigidity.Liu.ParallelComplexStructure.dimension_gap_of_positive_point.{u_1} {m n d : ℕ} {X : Type u_1}
+  [MetricSpace X] [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hn : 1 ≤ n) (hpos : 1 ≤ d) {q : X}
+  (hq :
+    ∀ (u : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) q),
+      u ≠ 0 → 0 < D.sectionalCurvature q u ((K.J q) u))
+  (p : X) : Module.finrank ℂ ↥(O n p d) ≤ N₂ n d
+KahlerRigidity.Liu.ParallelComplexStructure.biholomorphic_product_of_threshold.{u_1} {m n d : ℕ} {X : Type u_1}
+  [MetricSpace X] [ConnectedSpace X] [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X]
+  {p : X} [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X]
+  {g : PoincareMT.RiemannianMetric (m + 1) X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D)
+  {f : X → ℂ} {r : ℕ} (ha : K.AtlasCompatible n) (hdim : m + 1 = 2 * n) (hn : n = r + 1)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hpos : 1 ≤ d) (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d)) (hf : f ∈ O n p 1) (hne : ∃ q, f q ≠ f p) :
+  ∃ c,
+    0 < c ∧
+      ∃ e,
+        (∀ (x : { x // f x = f p }), e (x, 0) = ↑x) ∧
+          (∀ (x : { x // f x = f p }) (z : ℂ), ↑c * (f (e (x, z)) - f p) = z) ∧
+            (∀ (x y : { x // f x = f p }) (z w : ℂ), dist (e (x, z)) (e (y, w)) ^ 2 = dist x y ^ 2 + dist z w ^ 2) ∧
+              ∃ a, IsManifold (modelWithCornersSelf ℂ (Fin r → ℂ)) 1 { x // f x = f p } ∧ MDiff ⇑e ∧ MDiff ⇑e.symm
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_of_splitting.{u} {m n d : ℕ} {X : Type u} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} {p : X} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hdim : m = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hn : 1 ≤ n) (hpos : 1 ≤ d) (split : KahlerFactor.SplittingThrough n)
+  (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d)) : SimplyConnectedSpace X ∧ FlatAt n p
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {p : X}
+  [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X]
+  {g : PoincareMT.RiemannianMetric (m + 1) X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D)
+  [MeasurableSpace X] [BorelSpace X] (ha : K.AtlasCompatible n) (hdim : m + 1 = 2 * n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  {c : ℝ} (hl : 2 ^ (n - 1) < c * ↑d) (hsize : c * ↑d ^ n ≤ ↑(Module.finrank ℂ ↥(O n p d))) :
+  MaximalVolumeGrowth g.volumeMeasure n
+KahlerRigidity.Liu.ParallelComplexStructure.varying_holomorphic_limit.{u_1} {m n k d r : ℕ} {X : Type u_1}
+  [MetricSpace X] [ConnectedSpace X] [NoncompactSpace X] [MeasurableSpace X] [BorelSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n) (hdim : m + 1 = 2 * n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (B : BlowDown X 0) (p : X) (V : ℕ → Submodule ℂ (X → ℂ)) (hV : ∀ (i : ℕ), V i ≤ O n p d)
+  (hr : ∀ (i : ℕ), r ≤ Module.finrank ℂ ↥(V i)) :
+  ∃ φ,
+    StrictMono φ ∧
+      ∃ W,
+        Module.finrank ℂ ↥W = r ∧
+          (∀ P ∈ W, ∀ Q ∈ W, BallMeanValue fun z => (realEval z) (P * Q)) ∧
+            ∀ P ∈ W,
+              P.totalDegree ≤ d ∧
+                (BallMeanValue fun z => (realEval z) P) ∧
+                  (BallMeanValue fun z => (realEval z) (P ^ 2)) ∧
+                    ∃ f,
+                      (∀ (i : ℕ), f i ∈ V (φ i)) ∧
+                        (∀ (i : ℕ), f i ^ 2 ∈ O n p (2 * d)) ∧
+                          TendstoLocallyUniformly (fun i z => f i (B.sample (φ i) z)) (fun z => (realEval z) P)
+                              Filter.atTop ∧
+                            TendstoLocallyUniformly (fun i z => f i (B.sample (φ i) z) ^ 2)
+                              (fun z => (realEval z) (P ^ 2)) Filter.atTop
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_coordinates.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  ∃ f,
+    (∀ (j : Fin n), (fun y => f y j) ∈ O n p d) ∧
+      IsOpen (HolomorphicImage.regular f) ∧
+        Dense (HolomorphicImage.regular f) ∧
+          (AlgebraicIndependent ℂ fun j y => f y j) ∧
+            (∀ (b : ℕ), ∀ u ∈ O n p b, ∃ P, P ≠ 0 ∧ ∀ (y : X), ∑ i, (MvPolynomial.eval (f y)) (P i) * u y ^ ↑i = 0) ∧
+              ∀ (k : ℕ) (a : Fin k → X) (z : Fin n → ℂ),
+                (∀ (i : Fin k), f (a i) = z) →
+                  (∀ (i : Fin k), a i ∈ HolomorphicImage.regular f) →
+                    (∀ (i j : Fin k), i ≠ j → ∃ b, ∃ u ∈ O n p b, u (a i) ≠ u (a j)) → k ≤ d ^ n
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_field.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  Nonempty (GrowthFieldGenerators n d p)
+KahlerRigidity.KahlerFactor.linear_extremal_factor.{u_1} {n : ℕ} (Y : KahlerFactor (n + 1))
+  (f : ↥(holomorphicAlgebra (n + 1))) (hf : f ≠ 0) (ho : HasOrder Y.coords.taylor f 1)
+  (he : sInf (exponents Y.p ↑f) = 1) :
+  let Z := { x // ↑f x = 0 };
+  CompleteSpace Z ∧
+    SimplyConnectedSpace Z ∧
+      ∃ c,
+        0 < c ∧
+          ∃ e,
+            (∀ (x : Z), e (x, 0) = ↑x) ∧
+              (∀ (x : Z) (z : ℂ), ↑c * ↑f (e (x, z)) = z) ∧
+                (∀ (x : Z), MDiff fun z => e (x, z)) ∧
+                  ∀ (x y : Z) (z w : ℂ), dist (e (x, z)) (e (y, w)) ^ 2 = dist x y ^ 2 + dist z w ^ 2
+KahlerRigidity.CompactFactor.ProjectiveLine.coordinate_sharpness (m : ℕ) :
+  IsManifold (modelWithCornersSelf ℂ (Fin (m + 1) → ℂ)) ⊤ (CompactFactor.Base m × OnePoint ℂ) ∧
+    ConnectedSpace (CompactFactor.Base m × OnePoint ℂ) ∧
+      CompleteSpace (CompactFactor.Base m × OnePoint ℂ) ∧
+        (0 < m → NoncompactSpace (CompactFactor.Base m × OnePoint ℂ)) ∧
+          (∀ (d : ℕ), Module.finrank ℂ ↥(O (m + 1) (0, OnePoint.infty) d) = N₃ (m + 1) d) ∧
+            ¬BiholomorphicToSpace (m + 1) (CompactFactor.Base m × OnePoint ℂ) ∧
+              ¬MaximalVolumeGrowth (MeasureTheory.volume.prod CompactFactor.ProjectiveLine.area) (m + 1)
+KahlerRigidity.ExampleMetric.ProductGeometry.sharpness {m d : ℕ} (hm : 1 ≤ m) (hd : 1 ≤ d) :
+  ∃ X x,
+    ∃ (_ : ConnectedSpace X) (_ : NoncompactSpace X),
+      ∃ x_3,
+        ∃ (x_4 : IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (2 * m)))) (↑⊤) X),
+          ∃ x_5,
+            ∃ (_ : IsManifold (modelWithCornersSelf ℂ (Fin m → ℂ)) (↑⊤) X),
+              ∃ g D K,
+                K.AtlasCompatible m ∧
+                  PoincareMT.MetricComplete g ∧
+                    (∀ (x_7 y : X), dist x_7 y = (g.edist x_7 y).toReal) ∧
+                      K.NonnegativeBisectional ∧
+                        (∀ (x_7 : X), ∃ u, 0 < D.curvatureTensor x_7 u ((K.J x_7) u) u ((K.J x_7) u)) ∧
+                          BiholomorphicToSpace m X ∧ ∀ (p : X), Module.finrank ℂ ↥(O m p d) = N₂ m d ∧ ¬FlatAt m p
+'KahlerRigidity.CompactFactor.ProjectiveLine.projective_product_kahler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.horizontal_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.intrinsic_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.global_cylinder_volume_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.global_not_maximal_volume_growth_of_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.CompactFactor.ProjectiveLine.intrinsic_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.CompactFactor.ProjectiveLine.intrinsic_sharpness (m : ℕ) :
+  have c := ExampleMetric.ProductGeometry.coordinates (Fin m);
+  have g := CompactFactor.ProjectiveLine.globalMetric c;
+  have K := CompactFactor.ProjectiveLine.globalStructure c;
+  IsManifold (modelWithCornersSelf ℂ (Fin (m + 1) → ℂ)) ⊤ (CompactFactor.Base m × OnePoint ℂ) ∧
+    ConnectedSpace (CompactFactor.Base m × OnePoint ℂ) ∧
+      (0 < m → NoncompactSpace (CompactFactor.Base m × OnePoint ℂ)) ∧
+        K.AtlasCompatible (m + 1) ∧
+          K.NonnegativeBisectional ∧
+            PoincareMT.MetricComplete g ∧
+              (∀ (x y : CompactFactor.Base m × OnePoint ℂ), dist x y = (g.edist x y).toReal) ∧
+                (∀ (p : CompactFactor.Base m × OnePoint ℂ) (d : ℕ), Module.finrank ℂ ↥(O (m + 1) p d) = N₃ (m + 1) d) ∧
+                  ¬BiholomorphicToSpace (m + 1) (CompactFactor.Base m × OnePoint ℂ) ∧
+                    ¬MaximalVolumeGrowth g.volumeMeasure (m + 1)
+'KahlerRigidity.Liu.ParallelComplexStructure.contact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.LogContact.max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.LogContact.curvature_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.contact_bianchi_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.ContactSet.vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.curvature_zero_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.dimension_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_curve_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hn : 1 ≤ n) (hpos : 1 ≤ d) (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d)) : SimplyConnectedSpace X ∧ FlatAt n p
+KahlerRigidity.Liu.ParallelComplexStructure.dimension_gap.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hn : 1 ≤ n) (hpos : 1 ≤ d) (p : X) :
+  Module.finrank ℂ ↥(O n p d) ≤ N₁ n d ∧
+    (Module.finrank ℂ ↥(O n p d) = N₁ n d ↔ FlatAt n p) ∧ (¬FlatAt n p → Module.finrank ℂ ↥(O n p d) ≤ N₂ n d)
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_curve_quadratic.{u_1} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))) (↑⊤) X] [ChartedSpace (Fin 1 → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin 1 → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric 2 X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {q : X} {d : ℕ} (ha : K.AtlasCompatible 1)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hpos : 1 ≤ d) (hle : d ≤ 2) (hsize : N₃ 1 d + 1 ≤ Module.finrank ℂ ↥(O 1 q d)) : BiholomorphicToSpace 1 X
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.finite_fundamental_group_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_of_simply_connected_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_finite_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.weak_weighted_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.in_energy_of_test_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_9_curve.{u_1} {X : Type u_1} [MetricSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))) (↑⊤) X]
+  [ChartedSpace (Fin 1 → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin 1 → ℂ)) 1 X]
+  {g : PoincareMT.RiemannianMetric 2 X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {q : X}
+  {d : ℕ} [ConnectedSpace X] (ha : K.AtlasCompatible 1) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hsize : N₃ 1 d + 1 ≤ Module.finrank ℂ ↥(O 1 q d)) : BiholomorphicToSpace 1 X
+'KahlerRigidity.Liu.ParallelComplexStructure.holomorphic_of_smooth_and_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.weak_harmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.smooth_harmonic_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.local_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.smooth_weighted_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.holomorphic_weighted_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.regular_sheet_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_finite_fibers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_open_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_finite_fibers.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  ∃ B,
+    (∀ (z : Fin n → ℂ),
+        (HolomorphicImage.regular B.f ∩ B.f ⁻¹' {z}).Finite ∧
+          (HolomorphicImage.regular B.f ∩ B.f ⁻¹' {z}).ncard ≤ B.k) ∧
+      (∀ᵐ (z : Fin n → ℂ), (B.f ⁻¹' {z}).Finite ∧ (B.f ⁻¹' {z}).ncard ≤ B.k) ∧
+        IsOpen B.sheetLocus ∧
+          Dense B.sheetLocus ∧
+            Dense (B.f ⁻¹' B.sheetLocus) ∧
+              B.f ⁻¹' B.sheetLocus ⊆ HolomorphicImage.regular B.f ∧
+                IsCoveringMapOn B.f B.sheetLocus ∧
+                  IsProperMap (B.sheetLocus.restrictPreimage B.f) ∧
+                    Set.InjOn B.graphMap (B.f ⁻¹' B.sheetLocus) ∧
+                      ∃ e, ∀ (x : ↑(B.f ⁻¹' B.sheetLocus)), e x = B.pointOnSheets x
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_open_embedding.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  ∃ B M,
+    B.equationsIdeal.IsPrime ∧
+      IsOpen M.good ∧
+        Dense M.good ∧
+          Topology.IsOpenEmbedding M.affineMap ∧
+            ∀ (P : MvPolynomial (Fin n ⊕ Fin B.k) ℂ),
+              (∀ x ∈ M.good, (MvPolynomial.eval (B.values x)) P = 0) ↔ P ∈ B.equationsIdeal
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_finite_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.polynomial_growth_of_division' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.polynomial_growth_of_division_ricci' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.polynomial_growth_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.Jacobian.jacSq_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.Jacobian.jacSq_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.Jacobian.density_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.exists_strict_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.KahlerFactor.split_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.split_of_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.splittingThrough_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+KahlerRigidity.KahlerFactor.split_of_order_one.{u} {n : ℕ} (Y : KahlerFactor (n + 1))
+  (f : ↥(holomorphicAlgebra (n + 1))) (hf : f ≠ 0) (ho : HasOrder Y.coords.taylor f 1)
+  (he : sInf (exponents Y.p ↑f) = 1) : Nonempty (Y.Split n)
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_envelope.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  ∃ V A,
+    Continuous V ∧ (∀ (x : X), V x ≤ A + ↑(4 * n * (d - 1) + 2 * d) * Real.log (1 + dist p x)) ∧ K.StrictViscosity V
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_strict_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.realInverseCharts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.localSmoothable_of_strictViscosity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.exists_global_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.LocalPSH.smooth_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.LocalPSH.StrictOn.submean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.Jacobian.area_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.Jacobian.surface_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.weak_weighted_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.uniform_complex_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_strict_weight.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) :
+  ∃ W A,
+    ContMDiff (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (modelWithCornersSelf ℝ ℝ) (↑⊤) W ∧
+      (∀ (x : X), W x ≤ A + ↑(4 * n * (d - 1) + 2 * d) * Real.log (1 + dist p x)) ∧
+        ∀ (x : X) (v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) x),
+          v ≠ 0 → 0 < K.planeTrace W x v
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_coordinates_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.polynomial_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_separates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.high_growth_surface_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.OuterPotentials.extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.GrowthApproximation.holomorphic_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.GrowthApproximation.proper_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.high_growth_on_compact.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric (m + 1) X}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) {p : X} (ha : K.AtlasCompatible n)
+  (hdim : m + 1 = 2 * n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (hsize : (n - 1 + d).choose d + 1 ≤ Module.finrank ℂ ↥(O n p d)) {S : Set X}
+  (hS : IsCompact S) :
+  ∃ e,
+    (∀ x ∈ S, ∀ y ∈ S, (∀ f ∈ O n p e, f x = f y) → x = y) ∧
+      ∀ q ∈ S, ∃ F, (∀ (i : Fin n), (fun x => F x i) ∈ O n p e) ∧ MDiff F ∧ q ∈ HolomorphicImage.regular F
+'KahlerRigidity.KahlerFactor.theorem_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.corollary_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerFactor.splittingThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_by_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.domain_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.UniformWeight.DomainSolution.smooth_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.KahlerFactor.theorem_2_5.{u} {n : ℕ} (Y : KahlerFactor n) (hn : 1 ≤ n) (h : Y.Extremal) :
+  Nonempty (Y.Split (n - 1))
+KahlerRigidity.KahlerFactor.Decomposition.theorem_3_1.{u} {n k d : ℕ} {F : KahlerFactor n} (S : F.Decomposition k)
+  (hk : k < n) (hd : 1 ≤ d) (h : splitThreshold n k d + 1 ≤ Module.finrank ℂ ↥(O n F.p d)) : ∃ T S', S'.Y = T.Z
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_by_splitting.{u} {m n d : ℕ} {X : Type u} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} {p : X} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hn : 1 ≤ n) (hpos : 1 ≤ d) (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d)) : SimplyConnectedSpace X ∧ FlatAt n p
+'KahlerRigidity.Liu.ParallelComplexStructure.ball_weighted_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.global_weighted_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.VectorWeight.bochner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.VectorWeight.local_energy_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.VectorWeight.field_from_test_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.real_weight_family_of_preserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_eigenfunctions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.GrowthApproximation.growth_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.GrowthApproximation.real_projection_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_large_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.remark_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.strict_weight_of_proper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.VectorWeight.weak_holomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.VectorWeight.weak_tangent_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.VectorWeight.holomorphic_operator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.euler_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.uniformization_of_control_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.KahlerFactor.theorem_2_5_of_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerLift.lemma_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.theorem_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.theorem_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.biholomorphic_isometry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.mixed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.lemma_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.remark_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.remark_2_11_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.remark_2_11_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.KahlerLift.theorem_3_3_by_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.lemma_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperDeck.isometry_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.candidate_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.liuThreshold_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.ExampleMetric.ProductGeometry.rotational_symmetry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.ExampleMetric.ProductGeometry.infinitely_many_sharp_metrics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.ExampleMetric.ProductGeometry.parameter_eq_of_biholomorphic_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_6_paper.{u} {m n d : ℕ} {X : Type u} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin m)) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X] [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] {g : PoincareMT.RiemannianMetric m X}
+  {D : PoincareMT.LeviCivitaData g} {p : X} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (hn : 1 ≤ n) (hpos : 1 ≤ d) (hsize : N₂ n d + 1 ≤ Module.finrank ℂ ↥(O n p d)) : SimplyConnectedSpace X ∧ FlatAt n p
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_6_2.{u_1} {m n d : ℕ} {Y : Type u_1} [MetricSpace Y]
+  [ConnectedSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin m)) Y]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) Y] [ChartedSpace (Fin n → ℂ) Y]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 Y] {g : PoincareMT.RiemannianMetric m Y}
+  {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D) (ha : K.AtlasCompatible n) (hdim : m = 2 * n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : Y), dist x y = (g.edist x y).toReal)
+  (hsec :
+    ∀ (x : Y) (u : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) x),
+      u ≠ 0 → 0 ≤ D.sectionalCurvature x u ((K.J x) u))
+  (hpos : 1 ≤ d) (p : Y) : Module.finrank ℂ ↥(O n p d) ≤ N₁ n d ∧ (Module.finrank ℂ ↥(O n p d) = N₁ n d ↔ FlatAt n p)
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_1_7_real.{u_1} {m n : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) X]
+  [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1)))) (↑⊤) X]
+  {g : PoincareMT.RiemannianMetric (m + 1) X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D)
+  [MeasurableSpace X] [BorelSpace X] (ha : K.AtlasCompatible n) (hdim : m + 1 = 2 * n)
+  (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional)
+  (c : ℝ) :
+  0 < c →
+    ∃ d₀,
+      1 ≤ d₀ ∧
+        ∀ d ≥ d₀,
+          ∀ (p : X),
+            c * d ^ n ≤ ↑(Module.finrank ℂ ↥(GrowthApproximation.realGrowth (holomorphicAlgebra n) p d)) →
+              MaximalVolumeGrowth g.volumeMeasure n
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4_real.{u_1} {m n : ℕ} {X : Type u_1} [MetricSpace X]
+  [ConnectedSpace X] [ChartedSpace (Fin n → ℂ) X] [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin m)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X]
+  {g : PoincareMT.RiemannianMetric m X} {D : PoincareMT.LeviCivitaData g} (K : ParallelComplexStructure D)
+  (ha : K.AtlasCompatible n) (hc : PoincareMT.MetricComplete g) (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal)
+  (hb : K.NonnegativeBisectional) (p : X) {d : ℝ} (hd' : 0 ≤ d) :
+  Function.Injective ⇑((K.coordinates ha hd p).realPoincareSiegelPolynomial d) ∧
+    Module.finrank ℂ ↥(GrowthApproximation.realGrowth (holomorphicAlgebra n) p d) ≤ (n + ⌊d⌋₊).choose ⌊d⌋₊ ∧
+      Module.finrank ℂ ↥(GrowthApproximation.realGrowth (holomorphicAlgebra n) p d) ≤
+        Module.finrank ℂ
+          ↥(GrowthApproximation.realGrowth
+              (holAlgebra (modelWithCornersSelf ℂ (EuclideanSpace ℂ (Fin n))) (EuclideanSpace ℂ (Fin n))) 0 d)
+KahlerRigidity.KahlerFactor.theorem_2_5_of_equality.{u} {n : ℕ} (Y : KahlerFactor n) (f : ↥(holomorphicAlgebra n))
+  (hg : (exponents Y.p ↑f).Nonempty) (hne : ∃ x, ↑f x ≠ ↑f Y.p)
+  (he : ↑(Y.coords.vanishingOrder f) = sInf (exponents Y.p ↑f)) : Nonempty (Y.Split (n - 1))
+KahlerRigidity.PaperMixed.mixed_dimension (p q d : ℕ) :
+  Module.finrank ℂ ↥(PaperMixed.mixedSpace p q d) =
+    if q = 0 then (p + d).choose d else (p + q + d).choose (p + q) - (p + q + d - 2).choose (p + q)
+KahlerRigidity.KahlerLift.theorem_3_3_by_translation.{u_1} {m n d : ℕ} {X : Type u_1} [MetricSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin m)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X]
+  [ChartedSpace (Fin n → ℂ) X] {g : PoincareMT.RiemannianMetric m X} {D : PoincareMT.LeviCivitaData g}
+  {K : ParallelComplexStructure D} (L : KahlerLift n K) [PreconnectedSpace X] (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) {q : L.V} (hf : FlatAt n q) (hpos : 1 ≤ d)
+  (hsize : (n + d).choose d - (n + d - 1).choose (d - 1) + 1 ≤ Module.finrank ℂ ↥(O n (L.proj q) d)) :
+  SimplyConnectedSpace X ∧ FlatAt n (L.proj q)
+KahlerRigidity.ExampleMetric.ProductGeometry.parameter_eq_of_biholomorphic_isometry.{u_1} {n : ℕ} {σ : Type u_1}
+  [Fintype σ] (e : ExampleMetric.ProductGeometry.RealModel n ≃L[ℝ] Option σ → ℂ) {a b : ℝ} (ha : 0 < a) (ha' : a < 1)
+  (hb : 0 < b) (hb' : b < 1) (H : ExampleMetric.ProductGeometry.RealModel n ≃ ExampleMetric.ProductGeometry.RealModel n)
+  (hd :
+    ∀ (x y : ExampleMetric.ProductGeometry.RealModel n),
+      (ExampleMetric.ProductGeometry.metric e b).edist (H x) (H y) =
+        (ExampleMetric.ProductGeometry.metric e a).edist x y) :
+  MDiff ⇑H → MDiff ⇑H.symm → a = b
+'KahlerRigidity.Liu.ParallelComplexStructure.real_dimension_of_atlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.covariantVanishing_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.hasOrder_iff_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.covariantOrder_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahlerRigidity.KahlerFactor.theorem_2_5_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+KahlerRigidity.Liu.ParallelComplexStructure.theorem_2_4_covariant.{u_1} {m n : ℕ} {X : Type u_1} [MetricSpace X]
+  [ChartedSpace (EuclideanSpace ℝ (Fin m)) X] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m))) (↑⊤) X]
+  {g : PoincareMT.RiemannianMetric m X} {D : PoincareMT.LeviCivitaData g} [ChartedSpace (Fin n → ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 X] (K : ParallelComplexStructure D) [ConnectedSpace X]
+  (ha : K.AtlasCompatible n) (hdim : m = 2 * n) (hc : PoincareMT.MetricComplete g)
+  (hd : ∀ (x y : X), dist x y = (g.edist x y).toReal) (hb : K.NonnegativeBisectional) (p : X) (d : ℕ) :
+  (∀ (f : ↥(holomorphicAlgebra n)),
+      f ≠ 0 →
+        (exponents p ↑f).Nonempty →
+          IsGreatest {k | CovariantVanishing D p (↑f) k} (covariantOrder D p ↑f) ∧
+            ↑(covariantOrder D p ↑f) ≤ sInf (exponents p ↑f)) ∧
+    Function.Injective ⇑((K.coordinates ha hd p).poincareSiegelPolynomial d) ∧
+      Function.Injective ⇑((K.coordinates ha hd p).poincareSiegel d) ∧
+        Module.finrank ℂ ↥(O n p d) ≤ Module.finrank ℂ ↥(euclideanSpaceO 0 d)
+KahlerRigidity.KahlerFactor.theorem_2_5_covariant.{u} {n : ℕ} (Y : KahlerFactor n) (f : ↥(holomorphicAlgebra n))
+  (hg : (exponents Y.p ↑f).Nonempty) (hne : ∃ x, ↑f x ≠ ↑f Y.p)
+  (he : ↑(covariantOrder Y.D Y.p ↑f) = sInf (exponents Y.p ↑f)) : Nonempty (Y.Split (n - 1))
+'KahlerRigidity.PaperMixed.lemma_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.lemma_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.intersection_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.real_space_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahlerRigidity.PaperMixed.mixed_space_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+KahlerRigidity.PaperMixed.lemma_4_4 {q d : ℕ} {U : Submodule ℂ (EuclideanSpace ℝ (Fin q) → ℂ)}
+  (h : U ≤ PaperMixed.harmonicSpace q d) (hsq : ∀ f ∈ U, f ^ 2 ∈ PaperMixed.harmonicSpace q (2 * d))
+  {f : EuclideanSpace ℝ (Fin q) → ℂ} (hf : f ∈ U) (ht : (fun x => (starRingEnd ℂ) (f x)) ∈ U) :
+  ∃ c, ∀ (x : EuclideanSpace ℝ (Fin q)), f x = c
+KahlerRigidity.PaperMixed.lemma_4_5 {p q d : ℕ} {f : EuclideanSpace ℂ (Fin p) → EuclideanSpace ℝ (Fin q) → ℂ}
+  (hf : f ∈ PaperMixed.mixedSpace p q d) (hsq : f ^ 2 ∈ PaperMixed.mixedSpace p q (2 * d)) (hT : PaperMixed.T f = f) :
+  ∃ g ∈ euclideanSpaceO 0 d, ∀ (z : EuclideanSpace ℂ (Fin p)) (x : EuclideanSpace ℝ (Fin q)), f z x = g z
+All six paper library statements passed.
+Independently replayed 6 theorems also present in the external environment.
+Replayed 10568 distinct declarations in 665 modules.
+Checked 25 identical theorem copies and excluded 7 executable recursion helpers.
+The paper library source, audit and kernel replay counts agree.

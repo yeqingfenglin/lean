@@ -1,16 +1,82 @@
+import KahlerRigidity.AtlasDimension
 import KahlerRigidity.CheegerColding.LinearUniformization
-import KahlerRigidity.CoverMetric
 import KahlerRigidity.Collapsed
+import KahlerRigidity.CompactFactorSharpness
 import KahlerRigidity.Conjugation
+import KahlerRigidity.CoverMetric
+import KahlerRigidity.CurveRigidity
+import KahlerRigidity.CurveUniformization
+import KahlerRigidity.Division
+import KahlerRigidity.DomainBall
+import KahlerRigidity.DomainSmooth
+import KahlerRigidity.DomainSolution
+import KahlerRigidity.ExampleConnectionSharpness
 import KahlerRigidity.ExampleCurvature
+import KahlerRigidity.ExampleFamilySeparation
 import KahlerRigidity.ExampleManifold
+import KahlerRigidity.ExtremalFactor
+import KahlerRigidity.FiniteCoordinates
+import KahlerRigidity.FiniteFibers
+import KahlerRigidity.FiniteFibersLogVolume
+import KahlerRigidity.FiniteFibersScalar
+import KahlerRigidity.FiniteFibersSurfaceDegree
+import KahlerRigidity.FiniteFibersTest
+import KahlerRigidity.FiniteFibersVolume
+import KahlerRigidity.FirstRigidity
+import KahlerRigidity.GlobalPole
+import KahlerRigidity.GrowthExponent
+import KahlerRigidity.GrowthExtension
+import KahlerRigidity.GrowthProper
+import KahlerRigidity.GrowthRealProjection
 import KahlerRigidity.HarmonicDimension
+import KahlerRigidity.HighGrowthCompact
+import KahlerRigidity.HighGrowthEnvelope
+import KahlerRigidity.HighGrowthFibers
+import KahlerRigidity.HighGrowthField
+import KahlerRigidity.HighGrowthStrictWeight
 import KahlerRigidity.LineSplitting
+import KahlerRigidity.LinearFactor
+import KahlerRigidity.MaximalRigidity
+import KahlerRigidity.MixedLaplacian
+import KahlerRigidity.MixedLimitGram
+import KahlerRigidity.MixedLimitPolynomial
+import KahlerRigidity.MixedLimitSlices
+import KahlerRigidity.PaperAuxiliary
+import KahlerRigidity.PaperCovariant
+import KahlerRigidity.PaperDeckRigidity
+import KahlerRigidity.PaperIntersection
+import KahlerRigidity.PaperLiuThreshold
+import KahlerRigidity.PaperSplitting
+import KahlerRigidity.PaperStatements
+import KahlerRigidity.PlaneLaplacian
+import KahlerRigidity.ProperWeight
 import KahlerRigidity.Radial
+import KahlerRigidity.SectionalRigidity
+import KahlerRigidity.UniformCover
+import KahlerRigidity.UniformDerivation
+import KahlerRigidity.UniformDynamics
+import KahlerRigidity.UniformEuler
+import KahlerRigidity.UniformWeightBridge
 import KahlerRigidity.Unitary
+import KahlerRigidity.VaryingLimits
+import KahlerRigidity.VectorBochner
+import KahlerRigidity.VectorClosed
+import KahlerRigidity.VectorEnergy
+import KahlerRigidity.VectorEstimate
+import KahlerRigidity.VectorHolomorphic
+import KahlerRigidity.VectorProduct
+import KahlerRigidity.VectorSolution
+import KahlerRigidity.WeightedCompact
+import KahlerRigidity.WeightedComplex
+import KahlerRigidity.WeightedLocalEnergy
+import KahlerRigidity.WeightedSolution
 
 /-! # Holomorphic dimension rigidity
 
-The root imports the paper modules, including the fixed-ball proof of
-Theorem 1.8 and the example in Section 5. See README.md for the hypotheses.
+This library includes the sharp dimension bound, the extremal splitting
+theorem, the two proofs of first rigidity, the fixed-ball proof of
+maximal volume growth, and both sharpness examples. It also provides
+the interpolation, weighted estimates and dynamics used for the second
+rigidity theorem. The measured limits and the full second rigidity
+proof are in the companion entry point `Compactness/RigidityCompactness.lean`.
 -/
